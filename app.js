@@ -18,8 +18,8 @@ const fallback = {
       "name": "macOS Apple Silicon",
       "file": "wow-voice-1.0.4-arm64.dmg",
       "requirements": "macOS 12+ · Apple Silicon（M1–M4）",
-      "bytes": 119862639,
-      "sha256": "bfb7c7125e3a5929705d10f2098ec9abbb548ff9ce9d90d2b472bb305d5f4776",
+      "bytes": 130611626,
+      "sha256": "0ff76590c64e4f7ec06d7328207fbf3de755e47acbfaa2c5563ef6e11dc87e32",
       "downloadUrl": "https://github.com/Oldning418/wow-voice-releases/releases/download/v1.0.4/wow-voice-1.0.4-arm64.dmg"
     }
   },

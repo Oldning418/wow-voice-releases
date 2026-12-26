@@ -3,27 +3,37 @@
 // 离线副本与 releases.json 同步。通过站点访问时优先读取 JSON。
 const fallback = {
   "_hostNote": "发布时将各平台的 downloadUrl 填为 GitHub Releases、R2 或 dl.ningye.win 的真实 HTTPS 文件直链。留空时显示「下载链接待挂载」。如需直接预览同步更新，请将本文件内容同步到 app.js 的 fallback。跨域托管请配置附件下载响应头，允许跨域 HEAD 请求可启用失效链接提示。",
-  "latest": "1.0.9",
+  "latest": "1.0.10",
   "channel": "stable",
   "platforms": {
     "win32-x64": {
       "name": "Windows x64",
-      "file": "wow-voice-win-x64-1.0.9.exe",
+      "file": "wow-voice-win-x64-1.0.10.exe",
       "requirements": "Windows 10 / 11 · x64 便携单文件（免安装）",
-      "bytes": 89431066,
-      "sha256": "4d2d19f66ef6ddd732ea77ae74a31c9efaf17c5c6d812b7bf7cc5cc81143e19e",
-      "downloadUrl": "https://dl.ningye.win/v1.0.9/wow-voice-win-x64-1.0.9.exe"
+      "bytes": 89436765,
+      "sha256": "311939048acfb937cbda8d11387df61cd1c0bcc53efccca711bba561a178f2d1",
+      "downloadUrl": "https://dl.ningye.win/v1.0.10/wow-voice-win-x64-1.0.10.exe"
     },
     "darwin-arm64": {
       "name": "macOS Apple Silicon",
-      "file": "wow-voice-1.0.9-arm64.dmg",
+      "file": "wow-voice-1.0.10-arm64.dmg",
       "requirements": "macOS 12+ · Apple Silicon（M1–M4）",
-      "bytes": 130634584,
-      "sha256": "3d8289f2e9bfdfaf407ae6cd8506efd601a7700466fa026314edc4c075385c74",
-      "downloadUrl": "https://dl.ningye.win/v1.0.9/wow-voice-1.0.9-arm64.dmg"
+      "bytes": 130640349,
+      "sha256": "099db5be9f290ae23ef7b48309cad6714df20d105e6b15fc98fcbbd4b7b3f8cc",
+      "downloadUrl": "https://dl.ningye.win/v1.0.10/wow-voice-1.0.10-arm64.dmg"
     }
   },
   "releases": [
+    {
+      "version": "1.0.10",
+      "date": "2026-12-26",
+      "changes": [
+        ["优化", "频道传图/传文件升级为「先入发送栏待发预览」：支持缩略图与文件信息预览、随时点 × 取消重选，可配文字说明，点击发送或按回车才真正发出"],
+        ["新增", "自定义进场音效与退场音效新增「▶ 试听」按钮，上传后可随时本地试听效果（不吵频道其他人）"],
+        ["新增", "成员提交「反馈与建议」时，在线院长立即收到顶部弹窗提示、轻柔提示音与左侧「房主管理台」未读红点，点开自动刷出最新列表"],
+        ["修复", "修复动态 Emoji 面板切换分类标签（情绪/开黑/手势/魔兽梗）或点表情时自动收起的问题，现已支持丝滑常开连续选表情；服务端同步上线优雅重启会话热交接，后续服务端升级零踢人不断麦"]
+      ]
+    },
     {
       "version": "1.0.9",
       "date": "2026-12-26",

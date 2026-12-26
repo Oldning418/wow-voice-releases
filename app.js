@@ -12,7 +12,7 @@ const fallback = {
       "requirements": "Windows 10 / 11 · x64 便携单文件（免安装）",
       "bytes": 89426690,
       "sha256": "21f6f25c3600cc2ed95a9e4e8c0b33a93b99da10c51d7e5d1636e822ecb4d086",
-      "downloadUrl": "https://github.com/Oldning418/wow-voice-releases/releases/download/v1.0.7/wow-voice-win-x64-1.0.7.exe"
+      "downloadUrl": "https://dl.ningye.win/v1.0.7/wow-voice-win-x64-1.0.7.exe"
     },
     "darwin-arm64": {
       "name": "macOS Apple Silicon",
@@ -20,7 +20,7 @@ const fallback = {
       "requirements": "macOS 12+ · Apple Silicon（M1–M4）",
       "bytes": 130598396,
       "sha256": "79c108539f70a1cddb0fac709224ffb6dd64b9e1c447aa9e77bd410de13452e2",
-      "downloadUrl": "https://github.com/Oldning418/wow-voice-releases/releases/download/v1.0.7/wow-voice-1.0.7-arm64.dmg"
+      "downloadUrl": "https://dl.ningye.win/v1.0.7/wow-voice-1.0.7-arm64.dmg"
     }
   },
   "releases": [

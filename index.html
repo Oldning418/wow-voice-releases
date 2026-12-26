@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050a14">
+  <title>不正常人类病情交流中心 · 版本发布站</title>
+  <meta name="description" content="魔兽开黑私有语音桌面客户端。下载 Windows 便携版与 macOS Apple Silicon 版，查看文件校验值、更新说明与安装指引。">
+  <link rel="icon" href="./assets/app-icon.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body id="top">
+  <svg class="symbols" aria-hidden="true">
+    <symbol id="windows" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M1 3.9 10 2.65V11H1zM11.4 2.45 23 1v10H11.4zM1 12.4h9v8.95L1 20.1zM11.4 12.4H23V23l-11.6-1.45z"/>
+    </symbol>
+    <symbol id="apple" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M17.2.6c.1 1.4-.5 2.9-1.4 3.9-.9 1.1-2.4 1.9-3.8 1.8-.2-1.4.5-2.9 1.4-3.9A6 6 0 0 1 17.2.6ZM21.5 17.4c-.5 1.4-1.2 2.6-2 3.7-1 1.4-1.9 2.4-3.4 2.4-1.3 0-2.1-.9-3.9-.9s-2.7.9-3.9.9c-1.4 0-2.4-1.2-3.4-2.6C1.4 16 .7 9.6 5.2 7.1c1-.6 2-.8 3.1-.8 1.5 0 3 1 3.9 1 .9 0 2.7-1.2 4.5-1.1 1.8.1 3.4.7 4.5 2.4-3.8 2.2-3.6 7.1.3 8.8Z"/>
+    </symbol>
+    <symbol id="get" viewBox="0 0 24 24"><path d="M12 2.5v13m-5-5 5 5 5-5M3 15.5V19q0 2 2 2h14q2 0 2-2v-3.5"/></symbol>
+    <symbol id="mic-off" viewBox="0 0 24 24"><path d="m3 3 18 18M9 9v2a3 3 0 0 0 5 2M9 4a3 3 0 0 1 6 1v4M5 10v1a7 7 0 0 0 12 5m2-4v-2M12 18v3m-3 0h6"/></symbol>
+    <symbol id="ear-off" viewBox="0 0 24 24"><path d="M3 3l18 18M5.3 7A9 9 0 0 0 3 13v5a2 2 0 0 0 2 2h2q1 0 1-1v-5q0-1-1-1H3M9 4a9 9 0 0 1 12 9v3m0-3h-4l-1 1"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v1.5"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5q0-2-2-2H6Q3 3 3 6v7q0 2 2 2"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="terminal" viewBox="0 0 24 24"><path d="m4 6 6 6-6 6m9 0h7"/></symbol>
+    <symbol id="history" viewBox="0 0 24 24"><path d="M3 4v5h5M3.5 9a9 9 0 1 1 0 6M12 7v5l3 2"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6q-4-3-10-1v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
+    <symbol id="keyboard" viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="14" rx="3"/><path d="M5 9h.1M9 9h.1M13 9h.1M18 9h.1M5 12h.1M9 12h.1M13 12h.1M18 12h.1M8 15h8"/></symbol>
+  </svg>
+
+  <header class="glass bar">
+    <a class="brand" href="#top">
+      <img src="./assets/app-icon.png" width="38" height="38" alt="">
+      不正常人类病情交流中心
+      <span class="version" data-version></span>
+    </a>
+    <nav aria-label="站内导航">
+      <a href="#download">下载</a>
+      <a href="#changelog">更新说明</a>
+      <a href="#guide">安装指引</a>
+      <a href="#verify">校验</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="product">
+      <div class="sky" aria-hidden="true"><canvas></canvas></div>
+      <div class="intro">
+        <div class="app-icon glass"><img src="./assets/app-icon.png" alt="" width="96" height="96"></div>
+        <h1 id="product">不正常人类病情交流中心</h1>
+        <p class="tagline">纯净零广告 · 零后台驻留 · 魔兽开黑私有语音</p>
+        <div class="release"><span data-version></span> · <time></time> · <span id="channel"></span></div>
+        <div id="actions"></div>
+        <p class="notice"><svg aria-hidden="true"><use href="#lock"/></svg>首次进入需向院长获取一次性邀请口令（绑定首台设备） · 内置自动检测更新</p>
+      </div>
+      <figure aria-label="游戏语音悬浮窗示意">
+        <div class="overlay-demo">
+          <div class="member speaking">
+            <div class="orb"><i></i></div>
+            <span class="status"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>正在说话</span>
+          </div>
+          <div class="member muted">
+            <div class="orb"><i></i></div>
+            <span class="status" role="img" aria-label="闭麦"><svg aria-hidden="true"><use href="#mic-off"/></svg></span>
+          </div>
+          <div class="member deafened">
+            <div class="orb"><i></i></div>
+            <span class="status" role="img" aria-label="闭耳机"><svg aria-hidden="true"><use href="#ear-off"/></svg></span>
+          </div>
+        </div>
+        <figcaption>示意图 · 非真实成员</figcaption>
+      </figure>
+    </section>
+
+    <section id="download">
+      <h2><svg aria-hidden="true"><use href="#get"/></svg>客户端下载</h2>
+      <div id="packages"></div>
+      <details id="verify" class="glass">
+        <summary><svg aria-hidden="true"><use href="#terminal"/></svg>文件校验命令<svg class="arrow" aria-hidden="true"><use href="#chevron"/></svg></summary>
+        <div class="verify-body">
+          <div class="switch" id="shell" role="group" aria-label="校验环境">
+            <button data-os="win32-x64">PowerShell</button><button data-os="darwin-arm64">macOS</button>
+          </div>
+          <p>在安装包所在目录执行命令，核对输出与上方 SHA-256 是否一致。</p>
+          <div class="command"><code></code><button class="copy"><svg aria-hidden="true"><use href="#copy"/></svg>复制命令</button></div>
+        </div>
+      </details>
+    </section>
+
+    <section id="changelog">
+      <div class="heading">
+        <h2><svg aria-hidden="true"><use href="#history"/></svg>版本更新说明</h2>
+        <div class="switch" id="filters" role="group" aria-label="按类型筛选">
+          <button aria-pressed="true">全部</button><button>新增</button><button>优化</button><button>安全</button><button>修复</button>
+        </div>
+      </div>
+      <div id="timeline" aria-live="polite"></div>
+    </section>
+
+    <section id="guide">
+      <div class="heading">
+        <h2><svg aria-hidden="true"><use href="#book"/></svg>安装指引</h2>
+        <div class="switch" id="system" role="group" aria-label="安装平台">
+          <button data-os="win32-x64">Windows</button><button data-os="darwin-arm64">macOS</button>
+        </div>
+      </div>
+      <div class="glass steps">
+        <ol id="win32-x64">
+          <li>下载 Windows 便携版，核对文件大小与 SHA-256 后，双击 EXE 运行，无需安装。</li>
+          <li>若遇 Defender SmartScreen 蓝框，仅在确认来源可信且校验一致后，选择「更多信息 → 仍要运行」。</li>
+          <li>允许客户端使用麦克风。首次进入需向院长获取开黑口令。</li>
+        </ol>
+        <ol id="darwin-arm64" hidden>
+          <li>下载并校验 DMG，打开后将客户端拖入「应用程序」。</li>
+          <li>从「应用程序」启动。仅在确认来源可信、校验一致且遇到隔离提示时，才在终端执行以下命令。它会递归清除该应用的所有扩展属性，包括隔离标记。
+            <div class="command"><code>xattr -cr /Applications/不正常人类病情交流中心.app</code><button class="copy"><svg aria-hidden="true"><use href="#copy"/></svg>复制命令</button></div>
+          </li>
+          <li>按系统提示授权麦克风，或在系统隐私设置的「麦克风」中开启权限。首次进入需向院长获取开黑口令。</li>
+        </ol>
+      </div>
+      <div class="glass shortcuts">
+        <h3><svg aria-hidden="true"><use href="#keyboard"/></svg>快捷键速查</h3>
+        <dl>
+          <div><dt>解锁拖动</dt><dd><kbd>Alt+F8</kbd><kbd>Option+F8</kbd></dd></div>
+          <div><dt>闭麦</dt><dd><kbd>Ctrl+Alt+M</kbd><kbd>Cmd+Option+M</kbd></dd></div>
+          <div><dt>闭耳机</dt><dd><kbd>Ctrl+Alt+D</kbd><kbd>Cmd+Option+D</kbd></dd></div>
+          <div><dt>显隐悬浮窗</dt><dd><kbd>Ctrl+Alt+O</kbd><kbd>Cmd+Option+O</kbd></dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div>不正常人类病情交流中心 · 版本发布站<p>仅用于客户端下载与更新日志 · 无广告 · 无追踪 · ningye.win</p></div>
+    <div><span data-version></span> · <time></time></div>
+  </footer>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

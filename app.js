@@ -1,0 +1,424 @@
+'use strict';
+
+// 离线副本与 releases.json 同步。通过站点访问时优先读取 JSON。
+const fallback = {
+  "_hostNote": "发布时将各平台的 downloadUrl 填为 GitHub Releases、R2 或 dl.ningye.win 的真实 HTTPS 文件直链。留空时显示「下载链接待挂载」。如需直接预览同步更新，请将本文件内容同步到 app.js 的 fallback。跨域托管请配置附件下载响应头，允许跨域 HEAD 请求可启用失效链接提示。",
+  "latest": "1.0.4",
+  "channel": "stable",
+  "platforms": {
+    "win32-x64": {
+      "name": "Windows x64",
+      "file": "不正常人类病情交流中心-Portable-1.0.4.exe",
+      "requirements": "Windows 10 / 11 · x64 便携单文件（免安装）",
+      "bytes": 89435210,
+      "sha256": "d4256e6f0710788d282b6221a015867077bb3a77b8551371e6b8e852f97a2a78",
+      "downloadUrl": ""
+    },
+    "darwin-arm64": {
+      "name": "macOS Apple Silicon",
+      "file": "不正常人类病情交流中心-1.0.4-arm64.dmg",
+      "requirements": "macOS 12+ · Apple Silicon（M1–M4）",
+      "bytes": 119862639,
+      "sha256": "bfb7c7125e3a5929705d10f2098ec9abbb548ff9ce9d90d2b472bb305d5f4776",
+      "downloadUrl": ""
+    }
+  },
+  "releases": [
+    {
+      "version": "1.0.4",
+      "date": "2026-12-26",
+      "changes": [
+        ["安全", "新增「一次性随机邀请口令」并绑定首台设备，首次使用后立即失效，换电脑或他人冒用一律拒绝"],
+        ["安全", "默认关闭通用共享口令，已绑定老设备凭借系统加密凭证（DPAPI / Keychain）无感直连"],
+        ["新增", "房主管理台支持一键生成随机口令（附备注与自动复制）、查看绑定状态及「解绑踢下线」"],
+        ["安全", "发布站与下载包自带使用说明均不再包含任何房间口令"],
+        ["新增", "同步发布 Windows x64 与 macOS Apple Silicon 双端 v1.0.4 安装包"]
+      ]
+    },
+    {
+      "version": "1.0.3",
+      "date": "2026-12-26",
+      "changes": [
+        ["新增", "左下角常驻当前版本号徽标，发现新版本时自动高亮提示（如 v1.0.3 → vX.Y.Z）"],
+        ["新增", "设置内增加「自动检测并更新版本」开关（默认开启）与手动「检测更新 / 立即更新」按钮"],
+        ["安全", "更新包下载强制走钉扎 TLS 通道，并执行精确字节数与 SHA-256 双重校验"],
+        ["优化", "Windows 便携版支持后台无感替换重启升级，macOS 更新完成后自动打开 DMG"],
+        ["新增", "侧边栏左下角新增「反馈与建议」投递入口（15 秒冷却限速），院长可在管理面板统一查看"],
+        ["新增", "同步发布 Windows x64 与 macOS Apple Silicon 双端 v1.0.3 安装包"]
+      ]
+    },
+    {
+      "version": "1.0.2",
+      "date": "2026-12-26",
+      "changes": [
+        ["优化", "频道交互重构为「单击查看 · 双击进入」。身处开黑队内也能单击预览大厅签到进度与成员状态，不中断语音、不隐藏悬浮窗"],
+        ["新增", "2队下方新增院长专属「小黑屋」频道，普通成员仅可预览，院长可随时从任意频道跨房拖入成员"],
+        ["修复", "修复设置弹窗多行挤压裁切、按钮文字换行及侧边栏「在房」徽标折行问题"]
+      ]
+    },
+    {
+      "version": "1.0.1",
+      "date": "2026-12-26",
+      "changes": [
+        ["安全", "完成全链路安全加固（A− 评级），包括服务端 HMAC 设备凭证绑定、系统级加密保存登录态（DPAPI / Keychain）、CSP 策略与证书指纹强校验、连续输错口令指数级锁定（5次锁1分钟 / 10次锁10分钟）"],
+        ["修复", "彻底修复频道切换与退出时的独立静音、音轨幂等挂载及离房专属音效偶发 404 问题"],
+        ["优化", "优化自定义背景图默认清晰度与毛玻璃透光比例，告别过度模糊"],
+        ["优化", "重做悬浮头像「右 → 左」流光彗尾与星尘进场特效，消除硬边裁切"]
+      ]
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-12-25",
+      "changes": [
+        ["新增", "首个私有开黑正式版，采用苹果液态玻璃桌面主界面，支持可鼠标穿透的游戏悬浮窗"],
+        ["新增", "AudioWorklet 纯人声过滤（屏蔽机械键盘敲击）与魔兽拍卖行风格提示音"],
+        ["新增", "固定大厅（默认闭麦闭耳）+ 1队 / 2队（5人开黑满血开启）频道结构"],
+        ["新增", "大厅每日打卡领随机经验（+4~+15）与 6 阶解锁，100 自定义头像裁切 / 200 六色旋转棱镜光环 / 500 自定义背景图与彗尾进场 / 666 拍一拍 15 字文案 / 888 自定义进场音效 / 1000 自定义退场音效"],
+        ["新增", "同步完成 macOS Apple Silicon（arm64）原生客户端适配"]
+      ]
+    }
+  ]
+};
+
+const $ = selector => document.querySelector(selector);
+const $$ = selector => document.querySelectorAll(selector);
+const preferred = /Macintosh/i.test(navigator.userAgent) ? 'darwin-arm64' : 'win32-x64';
+
+function element(tag, className, label) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (label !== undefined) node.textContent = label;
+  return node;
+}
+
+function icon(id) {
+  const svg = $('.notice svg').cloneNode(true);
+  svg.firstElementChild.setAttribute('href', '#' + id);
+  return svg;
+}
+
+let toastTimeout;
+function notify(message) {
+  const toast = $('#toast');
+  toast.textContent = message;
+  toast.classList.add('visible');
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(() => toast.classList.remove('visible'), 3200);
+}
+
+async function copyText(node, label) {
+  try {
+    await navigator.clipboard.writeText(node.textContent);
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents(node);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    try {
+      if (!document.execCommand('copy')) throw new Error();
+      selection.removeAllRanges();
+    } catch {
+      notify('已选中文字，请使用系统复制功能');
+      return;
+    }
+  }
+  notify(label + '已复制');
+}
+
+function directUrl(value) {
+  if (typeof value !== 'string' || !/^https:\/\//i.test(value)) return '';
+  try {
+    const url = new URL(value);
+    return url.username || url.password ? '' : url.href;
+  } catch {
+    return '';
+  }
+}
+
+// 仅在点击时探测。部分跨域文件托管不允许 HEAD，此时保留浏览器原生下载。
+async function checkDownload(event) {
+  const link = event.currentTarget;
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  if (link.hasAttribute('aria-busy')) return;
+  link.setAttribute('aria-busy', 'true');
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 3000);
+  let response;
+  try {
+    response = await fetch(link.href, {
+      method: 'HEAD', credentials: 'omit', referrerPolicy: 'no-referrer', signal: controller.signal
+    });
+  } catch {
+    // CORS 限制或超时无法判断文件状态。
+  } finally {
+    clearTimeout(timer);
+    link.removeAttribute('aria-busy');
+  }
+  if (response && [404, 410].includes(response.status)) {
+    notify('暂时找不到该安装包，请稍后重试或联系院长');
+    return;
+  }
+  link.cloneNode(true).click();
+}
+
+function downloadButton(pkg, os, hero) {
+  const url = directUrl(pkg.downloadUrl);
+  const action = element(url ? 'a' : 'button', 'action');
+  if (os === preferred) action.classList.add('preferred');
+  const label = url ? '下载安装包' : '下载链接待挂载';
+  if (hero) {
+    const words = element('span');
+    words.append(element('strong', '', pkg.name.split(' ')[0]), element('small', '', label));
+    action.append(icon(os === 'win32-x64' ? 'windows' : 'apple'), words, icon('get'));
+  } else {
+    action.append(icon('get'), element('span', '', label));
+  }
+  action.setAttribute('aria-label', pkg.name + ' ' + label);
+  if (url) {
+    action.href = url;
+    action.download = pkg.file;
+    action.rel = 'noreferrer noopener';
+    action.addEventListener('click', checkDownload);
+  } else {
+    action.addEventListener('click', () => notify('管理员挂载 R2 或 GitHub Releases 下载链接后立即启用'));
+  }
+  return action;
+}
+
+function packageCard(pkg, os) {
+  const card = element('article', 'glass package');
+  const head = element('div', 'package-head');
+  const title = element('div');
+  title.append(element('h3', '', pkg.name), element('p', '', pkg.requirements));
+  const size = element('div', 'size', (pkg.bytes / 1048576).toFixed(1) + ' MB');
+  size.append(element('p', '', pkg.bytes.toLocaleString('en-US') + ' 字节'));
+  head.append(icon(os === 'win32-x64' ? 'windows' : 'apple'), title, size);
+  const hashHead = element('div', 'hash-head', 'SHA-256');
+  const hash = element('code', 'hash', pkg.sha256);
+  const copy = element('button', 'copy', '复制校验值');
+  copy.prepend(icon('copy'));
+  copy.addEventListener('click', () => copyText(hash, '校验值'));
+  hashHead.append(copy);
+  card.append(head, element('p', 'filename', pkg.file), downloadButton(pkg, os, false), hashHead, hash);
+  return card;
+}
+
+function renderChanges(data, filter) {
+  const timeline = $('#timeline');
+  const entries = [];
+  for (const release of data.releases) {
+    const changes = release.changes.filter(([tag]) => filter === '全部' || tag === filter);
+    if (!changes.length) continue;
+    const latest = release.version === data.latest;
+    const item = element('details', 'entry');
+    item.open = latest || filter !== '全部';
+    const head = element('summary');
+    head.append(element('strong', '', 'v' + release.version));
+    if (latest) head.append(element('span', 'badge', '最新'));
+    const arrow = icon('chevron');
+    arrow.classList.add('arrow');
+    head.append(element('time', '', release.date), arrow);
+    const list = element('ul');
+    for (const [tag, text] of changes) {
+      const line = element('li');
+      const badge = element('span', 'badge', tag);
+      badge.dataset.type = tag;
+      line.append(badge, element('span', '', text));
+      list.append(line);
+    }
+    item.append(head, list);
+    entries.push(item);
+  }
+  timeline.replaceChildren(...(entries.length ? entries : [element('p', '', '暂无对应更新')]));
+}
+
+function switchGroup(selector, initial, render) {
+  const buttons = [...$$(selector + ' button')];
+  function choose(value) {
+    for (const button of buttons) {
+      button.setAttribute('aria-pressed', String((button.dataset.os || button.textContent) === value));
+    }
+    render(value);
+  }
+  for (const button of buttons) {
+    button.addEventListener('click', () => choose(button.dataset.os || button.textContent));
+  }
+  choose(initial);
+}
+
+function showVerifier() {
+  if (location.hash === '#verify') $('#verify').open = true;
+}
+
+function render(data) {
+  const current = data.releases.find(item => item.version === data.latest);
+  $$('[data-version]').forEach(node => { node.textContent = 'v' + data.latest; });
+  $$('.release time, footer time').forEach(node => { node.textContent = current.date; });
+  $('#channel').textContent = data.channel === 'stable' ? '稳定版' : data.channel;
+  for (const os of ['win32-x64', 'darwin-arm64']) {
+    const pkg = data.platforms[os];
+    $('#actions').append(downloadButton(pkg, os, true));
+    $('#packages').append(packageCard(pkg, os));
+  }
+  switchGroup('#shell', preferred, os => {
+    const command = os === 'win32-x64' ? 'Get-FileHash -Algorithm SHA256 -LiteralPath ' : 'shasum -a 256 ';
+    $('#verify code').textContent = command + "'" + data.platforms[os].file + "'";
+  });
+  switchGroup('#system', preferred, os => {
+    $$('.steps ol').forEach(list => { list.hidden = list.id !== os; });
+    $('.shortcuts').classList.toggle('mac', os === 'darwin-arm64');
+  });
+  $$('.command button').forEach(button => {
+    button.addEventListener('click', () => copyText(button.previousElementSibling, '命令'));
+  });
+  switchGroup('#filters', '全部', filter => renderChanges(data, filter));
+  $('nav a[href="#verify"]').addEventListener('click', () => { $('#verify').open = true; });
+  window.addEventListener('hashchange', showVerifier);
+  showVerifier();
+  const target = [...$$('nav a')].find(link => link.hash === location.hash);
+  if (target) $(target.hash).scrollIntoView({ behavior: 'instant' });
+}
+
+async function getReleases() {
+  if (location.protocol === 'file:') return fallback;
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 4000);
+  try {
+    const response = await fetch('./releases.json', { cache: 'no-cache', signal: controller.signal });
+    if (!response.ok) return fallback;
+    const data = await response.json();
+    if (data.releases.some(entry => entry.version === data.latest) &&
+        data.releases.every(entry => Array.isArray(entry.changes) && entry.changes.every(Array.isArray)) &&
+        Object.keys(fallback.platforms).every(key => typeof data.platforms[key].name === 'string'
+          && Number.isSafeInteger(data.platforms[key].bytes) && /^[a-f0-9]{64}$/i.test(data.platforms[key].sha256))) {
+      return data;
+    }
+  } catch {
+    // 离线、超时或清单格式异常时使用随站发布的完整副本。
+  } finally {
+    clearTimeout(timeout);
+  }
+  return fallback;
+}
+
+function updateBar() {
+  $('.bar').classList.toggle('scrolled', window.scrollY > 12);
+}
+window.addEventListener('scroll', updateBar, { passive: true });
+updateBar();
+getReleases().then(data => {
+  render(data);
+  drawSky();
+});
+
+// 在本地按可视宽度绘制一次星空与极光，缓动只移动整层画布。
+function drawSky() {
+  const canvas = $('.sky canvas');
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  const w = canvas.clientWidth;
+  const h = canvas.clientHeight;
+  const scale = Math.min(devicePixelRatio, 2, 3200 / w);
+  canvas.width = w * scale;
+  canvas.height = h * scale;
+  ctx.scale(scale, scale);
+  ctx.globalCompositeOperation = 'lighter';
+  let seed = 127;
+  const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const mobile = matchMedia('(max-width: 760px)').matches;
+  const demo = $('.overlay-demo');
+  const center = demo.getBoundingClientRect().top - canvas.parentElement.getBoundingClientRect().top
+    + demo.clientHeight * .51;
+  const span = demo.clientWidth;
+  const left = demo.getBoundingClientRect().left;
+  const at = f => left + f * span;
+
+  function star(x, y, r, alpha, color) {
+    ctx.fillStyle = color;
+    ctx.globalAlpha = alpha;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+    if (r < 1.15) return;
+    const halo = ctx.createRadialGradient(x, y, 0, x, y, r * 8);
+    halo.addColorStop(0, color);
+    halo.addColorStop(1, 'transparent');
+    ctx.globalAlpha *= .35;
+    ctx.fillStyle = halo;
+    ctx.fillRect(x - r * 8, y - r * 8, r * 16, r * 16);
+    ctx.fillStyle = color;
+    ctx.fillRect(x - .4, y - r * 4, .8, r * 8);
+    ctx.fillRect(x - r * 3, y - .4, r * 6, .8);
+  }
+  for (let i = 0; i < w * h / 910; i++) {
+    const x = random() * w;
+    const y = random() * h;
+    const quiet = mobile ? y < center - span * .4 : x < left && y < center + span * .43;
+    star(x, y, .22 + Math.pow(random(), 6) * 1.24, (.16 + random() * .68) * (quiet ? .44 : .82), '#c1eaff');
+  }
+
+  // 用低分辨率的连续亮度场绘制柔光，避免低透明度笔触累加产生网纹。
+  const glow = document.createElement('canvas');
+  glow.width = Math.ceil(w / 2);
+  glow.height = Math.ceil(h / 2);
+  const brush = glow.getContext('2d');
+  const pixels = brush.createImageData(glow.width, glow.height);
+  const mix = (a, b, t) => a + (b - a) * Math.max(0, Math.min(1, t));
+  const beam = (dist, radius) => 1 / (1 + (dist / radius) ** 2);
+  for (let x = 0; x < glow.width; x++) {
+    const f = (x * 2 - left) / span;
+    const fade = mobile ? .82 : mix(.14, .94, (f + .38) * 1.7);
+    const blue = (f - .12) * 2.6;
+    const purple = (f - .56) * 2.2;
+    const red = mix(34, 163, purple);
+    const green = mix(mix(212, 147, blue), 116, purple);
+    const main = .18 - .48 * f + .083 * Math.sin(f * 6.8 + 2.1);
+    const split = .1 * Math.sin(f * 5.6 + .5);
+    for (let y = 0; y < glow.height; y++) {
+      const d = (y * 2 - center) / span - main;
+      const light = fade * (.2 * beam(d, .23) + .17 * beam(d, .06) +
+        .19 * beam(d + split, .033) + .14 * beam(d - split * .72, .016) +
+        .25 * beam(d, .008) + .15 * beam(d - .065 + split, .11));
+      const i = (y * glow.width + x) * 4;
+      pixels.data[i] = red * light;
+      pixels.data[i + 1] = green * light;
+      pixels.data[i + 2] = 234 * light;
+      pixels.data[i + 3] = 255;
+    }
+  }
+  brush.putImageData(pixels, 0, 0);
+  ctx.globalAlpha = 1;
+  ctx.drawImage(glow, 0, 0, w, h);
+  const spectrum = ctx.createLinearGradient(at(-.5), 0, at(1.2), 0);
+  spectrum.addColorStop(0, 'transparent');
+  spectrum.addColorStop(.3, '#35cbdd');
+  spectrum.addColorStop(.6, '#6fbfff');
+  spectrum.addColorStop(1, '#b793ff');
+  ctx.strokeStyle = spectrum;
+  for (let i = 0; i < 48; i++) {
+    const offset = (random() - .5) * .22;
+    const fan = (random() - .5) * .35;
+    ctx.beginPath();
+    ctx.moveTo(at(-.5), center + span * (.51 + offset));
+    ctx.bezierCurveTo(at(.28), center + span * (.47 + fan),
+      at(.12), center + span * (-.09 + offset), at(.67), center + span * (-.12 + offset));
+    ctx.bezierCurveTo(at(.93), center + span * (-.14 + offset),
+      at(1.12), center + span * (-.36 + fan), at(1.65), center + span * (-.73 + fan));
+    ctx.lineWidth = random() + .25;
+    ctx.globalAlpha = .04 + random() * .16;
+    ctx.stroke();
+  }
+  for (let i = 0; i < span * 1.65; i++) {
+    const f = random() * 1.55 - .36;
+    const scatter = (random() - .5) * random() * .47;
+    const y = center + span * (.18 - .48 * f + Math.sin(f * 6.8 + 2.1) * .083 + scatter);
+    star(at(f), y, .2 + random() ** 4 * 1.2, .2 + random() * .65, random() < .2 ? '#ffe4ad' : '#95eaff');
+  }
+}
+let resizeTimeout;
+window.addEventListener('resize', () => {
+  clearTimeout(resizeTimeout);
+  resizeTimeout = setTimeout(drawSky, 140);
+});

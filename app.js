@@ -3,27 +3,36 @@
 // 离线副本与 releases.json 同步。通过站点访问时优先读取 JSON。
 const fallback = {
   "_hostNote": "发布时将各平台的 downloadUrl 填为 GitHub Releases、R2 或 dl.ningye.win 的真实 HTTPS 文件直链。留空时显示「下载链接待挂载」。如需直接预览同步更新，请将本文件内容同步到 app.js 的 fallback。跨域托管请配置附件下载响应头，允许跨域 HEAD 请求可启用失效链接提示。",
-  "latest": "1.0.5",
+  "latest": "1.0.6",
   "channel": "stable",
   "platforms": {
     "win32-x64": {
       "name": "Windows x64",
-      "file": "wow-voice-win-x64-1.0.5.exe",
+      "file": "wow-voice-win-x64-1.0.6.exe",
       "requirements": "Windows 10 / 11 · x64 便携单文件（免安装）",
-      "bytes": 89436811,
-      "sha256": "9aa663aaa53345027bb5a57b3d092448e6c60dfdfbe6c61f06197721b031a75d",
-      "downloadUrl": "https://github.com/Oldning418/wow-voice-releases/releases/download/v1.0.5/wow-voice-win-x64-1.0.5.exe"
+      "bytes": 89426235,
+      "sha256": "dfd5e6cd4d32ae18061fafab7727208f54ff6c711c8942ddd47f1749ddb0c981",
+      "downloadUrl": "https://github.com/Oldning418/wow-voice-releases/releases/download/v1.0.6/wow-voice-win-x64-1.0.6.exe"
     },
     "darwin-arm64": {
       "name": "macOS Apple Silicon",
-      "file": "wow-voice-1.0.5-arm64.dmg",
+      "file": "wow-voice-1.0.6-arm64.dmg",
       "requirements": "macOS 12+ · Apple Silicon（M1–M4）",
-      "bytes": 130612141,
-      "sha256": "b9d958e8a272fa3ba10056716b4080490bed7b7050fad1cef1d84a8541ac8087",
-      "downloadUrl": "https://github.com/Oldning418/wow-voice-releases/releases/download/v1.0.5/wow-voice-1.0.5-arm64.dmg"
+      "bytes": 130608463,
+      "sha256": "13d2acf6c4d6908760b7fd17a77857914c5fa7a4fa44d9142d4d884004f23b92",
+      "downloadUrl": "https://github.com/Oldning418/wow-voice-releases/releases/download/v1.0.6/wow-voice-1.0.6-arm64.dmg"
     }
   },
   "releases": [
+    {
+      "version": "1.0.6",
+      "date": "2026-12-26",
+      "changes": [
+        ["优化", "打本安全在线更新：在线每 3 分钟静默巡检并后台预下载校验新版本，绝不自动重启或踢人，仅在玩家手动点击左下角「已就绪 · 手动更新」后才重启替换"],
+        ["修复", "彻底修复 macOS 升级或重开时因 ad-hoc 签名变化触发「系统安全存储不可用，请解锁钥匙串后重试」的问题，改用本机 0600 权限独立 AES-256-GCM 密钥库（平滑兼容旧凭据迁移）"],
+        ["新增", "同步发布 Windows x64 与 macOS Apple Silicon 双端 v1.0.6 安装包"]
+      ]
+    },
     {
       "version": "1.0.5",
       "date": "2026-12-26",

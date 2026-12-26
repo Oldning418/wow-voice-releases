@@ -1,26 +1,37 @@
 {
   "_hostNote": "发布时将各平台的 downloadUrl 填为 GitHub Releases、R2 或 dl.ningye.win 的真实 HTTPS 文件直链。留空时显示「下载链接待挂载」。如需直接预览同步更新，请将本文件内容同步到 app.js 的 fallback。跨域托管请配置附件下载响应头，允许跨域 HEAD 请求可启用失效链接提示。",
-  "latest": "1.0.8",
+  "latest": "1.0.9",
   "channel": "stable",
   "platforms": {
     "win32-x64": {
       "name": "Windows x64",
-      "file": "wow-voice-win-x64-1.0.8.exe",
+      "file": "wow-voice-win-x64-1.0.9.exe",
       "requirements": "Windows 10 / 11 · x64 便携单文件（免安装）",
-      "bytes": 89420100,
-      "sha256": "7d8475b7ff72db08285ff4d1d93de0e9fb5ecf355dc6cbbedc0cecbd9176dc77",
-      "downloadUrl": "https://dl.ningye.win/v1.0.8/wow-voice-win-x64-1.0.8.exe"
+      "bytes": 89431066,
+      "sha256": "4d2d19f66ef6ddd732ea77ae74a31c9efaf17c5c6d812b7bf7cc5cc81143e19e",
+      "downloadUrl": "https://dl.ningye.win/v1.0.9/wow-voice-win-x64-1.0.9.exe"
     },
     "darwin-arm64": {
       "name": "macOS Apple Silicon",
-      "file": "wow-voice-1.0.8-arm64.dmg",
+      "file": "wow-voice-1.0.9-arm64.dmg",
       "requirements": "macOS 12+ · Apple Silicon（M1–M4）",
-      "bytes": 130609182,
-      "sha256": "4a3fd7dc891965abcc4eca60b8e8c4b263be9356da1a4b025cadc42f714629a0",
-      "downloadUrl": "https://dl.ningye.win/v1.0.8/wow-voice-1.0.8-arm64.dmg"
+      "bytes": 130634584,
+      "sha256": "3d8289f2e9bfdfaf407ae6cd8506efd601a7700466fa026314edc4c075385c74",
+      "downloadUrl": "https://dl.ningye.win/v1.0.9/wow-voice-1.0.9-arm64.dmg"
     }
   },
   "releases": [
+    {
+      "version": "1.0.9",
+      "date": "2026-12-26",
+      "changes": [
+        ["新增", "每个频道新增独立液态玻璃文字聊天室（大厅 / 1队 / 2队 / 小黑屋各自独立历史与未读红点，小黑屋隐私硬隔离，右上角可随时收起/展开）"],
+        ["新增", "频道聊天支持传图（≤ 3 MB，支持 Ctrl+V 贴截图与点击看大图灯箱）与传文件（≤ 10 MB，支持拖拽上传与一键保存），全链路走钉扎 TLS 并经 Claude Opus 5.5 独立安全审核"],
+        ["新增", "WhatsApp & Discord 风格丝滑动态 Emoji 面板（5 大分类含开黑/魔兽梗、中文搜索、纯表情自动大号弹簧动效）与消息快捷表态 Reaction（🔥 😂 👍 💀 ❤️ 🎉）"],
+        ["优化", "1队 / 2队开黑频道人数上限从 5 人全面升级为 10 人（双列紧凑卡片，满员 10 人清晰不挤）"],
+        ["修复", "彻底修复悬浮窗「横排切回竖排失效」、Windows 在线更新进度 99% 倒退回弹（升级标准 HTTP Range 断点续传）及 Windows 更新助手被安全软件误拦异常退出问题（改用原生 cmd 替换脚本并自动兜底打开安装包目录）"]
+      ]
+    },
     {
       "version": "1.0.8",
       "date": "2026-12-26",

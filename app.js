@@ -3,27 +3,37 @@
 // 离线副本与 releases.json 同步。通过站点访问时优先读取 JSON。
 const fallback = {
   "_hostNote": "发布时将各平台的 downloadUrl 填为 GitHub Releases、R2 或 dl.ningye.win 的真实 HTTPS 文件直链。留空时显示「下载链接待挂载」。如需直接预览同步更新，请将本文件内容同步到 app.js 的 fallback。跨域托管请配置附件下载响应头，允许跨域 HEAD 请求可启用失效链接提示。",
-  "latest": "1.0.7",
+  "latest": "1.0.8",
   "channel": "stable",
   "platforms": {
     "win32-x64": {
       "name": "Windows x64",
-      "file": "wow-voice-win-x64-1.0.7.exe",
+      "file": "wow-voice-win-x64-1.0.8.exe",
       "requirements": "Windows 10 / 11 · x64 便携单文件（免安装）",
-      "bytes": 89426690,
-      "sha256": "21f6f25c3600cc2ed95a9e4e8c0b33a93b99da10c51d7e5d1636e822ecb4d086",
-      "downloadUrl": "https://dl.ningye.win/v1.0.7/wow-voice-win-x64-1.0.7.exe"
+      "bytes": 89420100,
+      "sha256": "7d8475b7ff72db08285ff4d1d93de0e9fb5ecf355dc6cbbedc0cecbd9176dc77",
+      "downloadUrl": "https://dl.ningye.win/v1.0.8/wow-voice-win-x64-1.0.8.exe"
     },
     "darwin-arm64": {
       "name": "macOS Apple Silicon",
-      "file": "wow-voice-1.0.7-arm64.dmg",
+      "file": "wow-voice-1.0.8-arm64.dmg",
       "requirements": "macOS 12+ · Apple Silicon（M1–M4）",
-      "bytes": 130598396,
-      "sha256": "79c108539f70a1cddb0fac709224ffb6dd64b9e1c447aa9e77bd410de13452e2",
-      "downloadUrl": "https://dl.ningye.win/v1.0.7/wow-voice-1.0.7-arm64.dmg"
+      "bytes": 130609182,
+      "sha256": "4a3fd7dc891965abcc4eca60b8e8c4b263be9356da1a4b025cadc42f714629a0",
+      "downloadUrl": "https://dl.ningye.win/v1.0.8/wow-voice-1.0.8-arm64.dmg"
     }
   },
   "releases": [
+    {
+      "version": "1.0.8",
+      "date": "2026-12-26",
+      "changes": [
+        ["修复", "彻底修复 macOS（尤其罗技 PRO X / G HUB 等 USB 耳机）开麦说话无反应问题：恢复自动增益（AGC）、适配原生采样率并修复 WebAudio 静音拉取时钟与 macOS interrupted 状态自动恢复"],
+        ["优化", "重构 VoiceGate 人声门控：放宽低电平人声门槛至 -62 dBFS 并增加持续人声兜底；取消勾选「强力键盘声过滤」时语音 100% 原始直通绝不消音"],
+        ["新增", "音频设置页新增「实时收音电平条（dB）」与所选麦克风持久化记忆（拔麦自动降级回系统默认设备）；Electron 显式放行本地音频权限并禁止摄像头授权"],
+        ["优化", "发布站全面切换至国内免梯直连加速通道 dl.ningye.win，同步发布双端 v1.0.8 安装包"]
+      ]
+    },
     {
       "version": "1.0.7",
       "date": "2026-12-26",

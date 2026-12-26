@@ -334,6 +334,22 @@ h2 svg { color: var(--accent); width: 27px; height: 27px; stroke-width: 1.9; }
 .size { margin-left: auto; white-space: nowrap; text-align: right; font-size: 16px; font-weight: 600; }
 .size p { font-size: 12px; font-weight: 400; font-family: system-ui, sans-serif; }
 .package .filename { margin: 24px 0 15px; font-size: 14px; overflow-wrap: anywhere; color: #dbe7f8; }
+.pkg-tip {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #cfe4ff;
+  background: rgba(111, 255, 233, 0.08);
+  border: 1px solid rgba(111, 255, 233, 0.24);
+}
+.pkg-tip a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 500;
+}
 .hash-head { display: flex; justify-content: space-between; align-items: center; margin: 21px 0 6px; font: 600 14px var(--mono); }
 .copy { color: #a6dffd; font: 500 13px/1.6 system-ui, sans-serif; padding: 6px 0; gap: 6px; flex-shrink: 0; }
 code { color: #c3d4ea; font-size: 14px; display: block; overflow-wrap: anywhere; user-select: all; }

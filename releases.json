@@ -1,26 +1,36 @@
 {
   "_hostNote": "发布时将各平台的 downloadUrl 填为 GitHub Releases、R2 或 dl.ningye.win 的真实 HTTPS 文件直链。留空时显示「下载链接待挂载」。如需直接预览同步更新，请将本文件内容同步到 app.js 的 fallback。跨域托管请配置附件下载响应头，允许跨域 HEAD 请求可启用失效链接提示。",
-  "latest": "1.0.4",
+  "latest": "1.0.5",
   "channel": "stable",
   "platforms": {
     "win32-x64": {
       "name": "Windows x64",
-      "file": "wow-voice-win-x64-1.0.4.exe",
+      "file": "wow-voice-win-x64-1.0.5.exe",
       "requirements": "Windows 10 / 11 · x64 便携单文件（免安装）",
-      "bytes": 89435210,
-      "sha256": "d4256e6f0710788d282b6221a015867077bb3a77b8551371e6b8e852f97a2a78",
-      "downloadUrl": "https://github.com/Oldning418/wow-voice-releases/releases/download/v1.0.4/wow-voice-win-x64-1.0.4.exe"
+      "bytes": 89436811,
+      "sha256": "9aa663aaa53345027bb5a57b3d092448e6c60dfdfbe6c61f06197721b031a75d",
+      "downloadUrl": "https://github.com/Oldning418/wow-voice-releases/releases/download/v1.0.5/wow-voice-win-x64-1.0.5.exe"
     },
     "darwin-arm64": {
       "name": "macOS Apple Silicon",
-      "file": "wow-voice-1.0.4-arm64.dmg",
+      "file": "wow-voice-1.0.5-arm64.dmg",
       "requirements": "macOS 12+ · Apple Silicon（M1–M4）",
-      "bytes": 130611626,
-      "sha256": "0ff76590c64e4f7ec06d7328207fbf3de755e47acbfaa2c5563ef6e11dc87e32",
-      "downloadUrl": "https://github.com/Oldning418/wow-voice-releases/releases/download/v1.0.4/wow-voice-1.0.4-arm64.dmg"
+      "bytes": 130612141,
+      "sha256": "b9d958e8a272fa3ba10056716b4080490bed7b7050fad1cef1d84a8541ac8087",
+      "downloadUrl": "https://github.com/Oldning418/wow-voice-releases/releases/download/v1.0.5/wow-voice-1.0.5-arm64.dmg"
     }
   },
   "releases": [
+    {
+      "version": "1.0.5",
+      "date": "2026-12-26",
+      "changes": [
+        ["优化", "将底部 5 个语音控制按钮整体上移并居中对齐至顶部标题栏，不挡上下边线，满员时下方视野更清爽"],
+        ["修复", "macOS DMG 固化为「先 ad-hoc 签名并挂载核验、再封包」流程，彻底避免未签名旧资源报错"],
+        ["优化", "发布站 macOS 下载卡片直接加入「首次打不开一键复制 xattr 命令」提示与直达指引"],
+        ["新增", "同步发布 Windows x64 与 macOS Apple Silicon 双端 v1.0.5 安装包"]
+      ]
+    },
     {
       "version": "1.0.4",
       "date": "2026-12-26",

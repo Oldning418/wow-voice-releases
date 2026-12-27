@@ -1,26 +1,52 @@
 {
   "_hostNote": "发布时将各平台的 downloadUrl 填为 GitHub Releases、R2 或 dl.ningye.win 的真实 HTTPS 文件直链。留空时显示「下载链接待挂载」。如需直接预览同步更新，请将本文件内容同步到 app.js 的 fallback。跨域托管请配置附件下载响应头，允许跨域 HEAD 请求可启用失效链接提示。",
-  "latest": "2.0.1",
+  "latest": "2.1.0",
   "channel": "stable",
   "platforms": {
     "win32-x64": {
       "name": "Windows x64",
-      "file": "wow-voice-win-x64-2.0.1.exe",
+      "file": "wow-voice-win-x64-2.1.0.exe",
       "requirements": "Windows 10 / 11 · x64 便携单文件（免安装）",
-      "bytes": 92189824,
-      "sha256": "efd8457a882732308aed5b1d3ffdcac1e12fb94eb27a5950070027929f541a65",
-      "downloadUrl": "https://dl.ningye.win/v2.0.1/wow-voice-win-x64-2.0.1.exe"
+      "bytes": 99493452,
+      "sha256": "4abef4a0cbbb099067273a2687093be7f2d25eb17e1fb9f1dff43023197ed945",
+      "downloadUrl": "https://dl.ningye.win/v2.1.0/wow-voice-win-x64-2.1.0.exe"
     },
     "darwin-arm64": {
       "name": "macOS Apple Silicon",
-      "file": "wow-voice-2.0.1-arm64.dmg",
+      "file": "wow-voice-2.1.0-arm64.dmg",
       "requirements": "macOS 12+ · Apple Silicon（M1–M4）",
-      "bytes": 131197115,
-      "sha256": "d8c2d71d5d12176216e75dde010d7e6f7530b3aeea67f9904e635c1035979e24",
-      "downloadUrl": "https://dl.ningye.win/v2.0.1/wow-voice-2.0.1-arm64.dmg"
+      "bytes": 138354121,
+      "sha256": "4bc9293d7abeb396e5c5301ad491107ffe5711918238ae6cb8c2e97f61bf4542",
+      "downloadUrl": "https://dl.ningye.win/v2.1.0/wow-voice-2.1.0-arm64.dmg"
     }
   },
   "releases": [
+    {
+      "version": "2.1.0",
+      "date": "2026-12-27",
+      "changes": [
+        [
+          "新增",
+          "上线 12 款立体手绘动态头像框（配套 60fps 专属元素动效）与 12 款 Discord 风格动态铭牌"
+        ],
+        [
+          "优化",
+          "装扮中心支持顶部实时预览区滚动吸顶固定，并新增「一键配当前铭牌同款」快捷搭配"
+        ],
+        [
+          "新增",
+          "聊天室接入 121 款 Telegram 矢量动态特效表情（本地离线渲染，轻量化不卡顿）"
+        ],
+        [
+          "升级",
+          "进场「星穹彗尾」特效升级为 2D 物理粒子流光引擎（支持多元素拖尾质感）"
+        ],
+        [
+          "新增",
+          "正式支持全功能 Android 客户端（钉扎 TLS、Ed25519 设备签名与后台语音保活）"
+        ]
+      ]
+    },
     {
       "version": "2.0.1",
       "date": "2026-12-27",

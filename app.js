@@ -398,7 +398,7 @@ async function checkDownload(event) {
     link.removeAttribute('aria-busy');
   }
   if (response && [404, 410].includes(response.status)) {
-    notify('暂时找不到该安装包，请稍后重试或联系院长');
+    notify('暂时找不到该安装包，请稍后重试或联系会长');
     return;
   }
   link.cloneNode(true).click();
@@ -616,10 +616,10 @@ function drawSky() {
     const x = random() * w;
     const y = random() * h;
     const quiet = mobile ? y < center - span * .4 : x < left && y < center + span * .43;
-    star(x, y, .22 + Math.pow(random(), 6) * 1.24, (.16 + random() * .68) * (quiet ? .44 : .82), '#c1eaff');
+    star(x, y, .22 + Math.pow(random(), 6) * 1.24, (.16 + random() * .68) * (quiet ? .44 : .82), random() < .35 ? '#fde68a' : '#ffd1e3');
   }
 
-  // 用低分辨率的连续亮度场绘制柔光，避免低透明度笔触累加产生网纹。
+  // 用低分辨率的连续亮度场绘制柔光，避免低透明度笔触累加产生网纹（绯红 -> 玫瑰金 -> 暮紫）。
   const glow = document.createElement('canvas');
   glow.width = Math.ceil(w / 2);
   glow.height = Math.ceil(h / 2);
@@ -629,11 +629,12 @@ function drawSky() {
   const beam = (dist, radius) => 1 / (1 + (dist / radius) ** 2);
   for (let x = 0; x < glow.width; x++) {
     const f = (x * 2 - left) / span;
-    const fade = mobile ? .82 : mix(.14, .94, (f + .38) * 1.7);
-    const blue = (f - .12) * 2.6;
-    const purple = (f - .56) * 2.2;
-    const red = mix(34, 163, purple);
-    const green = mix(mix(212, 147, blue), 116, purple);
+    const fade = mobile ? .82 : mix(.14, .92, (f + .38) * 1.7);
+    const goldBand = (f - .16) * 2.4;
+    const violetBand = (f - .58) * 2.2;
+    const red = mix(mix(242, 250, goldBand), 192, violetBand);
+    const green = mix(mix(54, 136, goldBand), 98, violetBand);
+    const blue = mix(mix(108, 128, goldBand), 240, violetBand);
     const main = .18 - .48 * f + .083 * Math.sin(f * 6.8 + 2.1);
     const split = .1 * Math.sin(f * 5.6 + .5);
     for (let y = 0; y < glow.height; y++) {
@@ -644,7 +645,7 @@ function drawSky() {
       const i = (y * glow.width + x) * 4;
       pixels.data[i] = red * light;
       pixels.data[i + 1] = green * light;
-      pixels.data[i + 2] = 234 * light;
+      pixels.data[i + 2] = blue * light;
       pixels.data[i + 3] = 255;
     }
   }
@@ -653,9 +654,9 @@ function drawSky() {
   ctx.drawImage(glow, 0, 0, w, h);
   const spectrum = ctx.createLinearGradient(at(-.5), 0, at(1.2), 0);
   spectrum.addColorStop(0, 'transparent');
-  spectrum.addColorStop(.3, '#35cbdd');
-  spectrum.addColorStop(.6, '#6fbfff');
-  spectrum.addColorStop(1, '#b793ff');
+  spectrum.addColorStop(.3, '#ff3366');
+  spectrum.addColorStop(.62, '#fb923c');
+  spectrum.addColorStop(1, '#c084fc');
   ctx.strokeStyle = spectrum;
   for (let i = 0; i < 48; i++) {
     const offset = (random() - .5) * .22;
@@ -674,7 +675,7 @@ function drawSky() {
     const f = random() * 1.55 - .36;
     const scatter = (random() - .5) * random() * .47;
     const y = center + span * (.18 - .48 * f + Math.sin(f * 6.8 + 2.1) * .083 + scatter);
-    star(at(f), y, .2 + random() ** 4 * 1.2, .2 + random() * .65, random() < .2 ? '#ffe4ad' : '#95eaff');
+    star(at(f), y, .2 + random() ** 4 * 1.2, .2 + random() * .65, random() < .28 ? '#fde68a' : '#ff9ebb');
   }
 }
 let resizeTimeout;

@@ -392,7 +392,6 @@ figure { container-type: inline-size; position: relative; }
 }
 .pill-crimson i::before { width: 7px; height: 2px; }
 .pill-crimson i::after { width: 2px; height: 7px; }
-.pill-violet { color: #e9d5ff; border-color: rgba(192, 132, 252, 0.34) !important; }
 
 figcaption { text-align: center; font-size: 12px; color: var(--dim); letter-spacing: .06em; margin-top: 12px; }
 
@@ -473,7 +472,6 @@ summary::-webkit-details-marker { display: none; }
 
 .badge { font: 600 12px/1.8 system-ui, sans-serif; flex: none; color: #ff8fae; background: rgba(255, 77, 125, 0.16); border-radius: 999px; padding: 1px 11px; }
 .badge[data-type="优化"] { color: #d8b4fe; background: rgba(192, 132, 252, 0.16); }
-.badge[data-type="安全"] { color: var(--gold-soft); background: rgba(245, 158, 11, 0.18); }
 .badge[data-type="修复"] { color: #fda4af; background: rgba(244, 63, 94, 0.18); }
 
 .steps { padding: 28px 32px; color: rgba(248, 232, 238, 0.90); }

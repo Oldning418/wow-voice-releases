@@ -18,6 +18,14 @@
       "bytes": 138354121,
       "sha256": "4bc9293d7abeb396e5c5301ad491107ffe5711918238ae6cb8c2e97f61bf4542",
       "downloadUrl": "https://dl.ningye.win/v2.1.0/wow-voice-2.1.0-arm64.dmg"
+    },
+    "android-apk": {
+      "name": "Android APK",
+      "file": "wow-voice-android-2.1.0.apk",
+      "requirements": "Android 10+ · 手机与平板通用（正式签名版）",
+      "bytes": 17737667,
+      "sha256": "7b0a58cc211deabcc1f1c2a12ba1b7292a2eef92b7d3bed6e342e7fe0d2057ac",
+      "downloadUrl": "https://github.com/Oldning418/wow-voice-releases/releases/download/v2.1.0/wow-voice-android-2.1.0.apk"
     }
   },
   "releases": [

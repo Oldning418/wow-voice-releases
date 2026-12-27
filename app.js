@@ -21,6 +21,14 @@ const fallback = {
       "bytes": 138354121,
       "sha256": "4bc9293d7abeb396e5c5301ad491107ffe5711918238ae6cb8c2e97f61bf4542",
       "downloadUrl": "https://dl.ningye.win/v2.1.0/wow-voice-2.1.0-arm64.dmg"
+    },
+    "android-apk": {
+      "name": "Android APK",
+      "file": "wow-voice-android-2.1.0.apk",
+      "requirements": "Android 10+ · 手机与平板通用（正式签名版）",
+      "bytes": 17737667,
+      "sha256": "7b0a58cc211deabcc1f1c2a12ba1b7292a2eef92b7d3bed6e342e7fe0d2057ac",
+      "downloadUrl": "https://github.com/Oldning418/wow-voice-releases/releases/download/v2.1.0/wow-voice-android-2.1.0.apk"
     }
   },
   "releases": [
@@ -311,7 +319,15 @@ const fallback = {
 
 const $ = selector => document.querySelector(selector);
 const $$ = selector => document.querySelectorAll(selector);
-const preferred = /Macintosh/i.test(navigator.userAgent) ? 'darwin-arm64' : 'win32-x64';
+const PLATFORM_ORDER = ['win32-x64', 'darwin-arm64', 'android-apk'];
+const preferred = /Android/i.test(navigator.userAgent)
+  ? 'android-apk'
+  : /Macintosh/i.test(navigator.userAgent)
+    ? 'darwin-arm64'
+    : 'win32-x64';
+function platformIcon(os) {
+  return os === 'win32-x64' ? 'windows' : os === 'darwin-arm64' ? 'apple' : 'android';
+}
 
 function element(tag, className, label) {
   const node = document.createElement(tag);
@@ -402,7 +418,7 @@ function downloadButton(pkg, os, hero) {
   if (hero) {
     const words = element('span');
     words.append(element('strong', '', pkg.name.split(' ')[0]), element('small', '', label));
-    action.append(icon(os === 'win32-x64' ? 'windows' : 'apple'), words, icon('get'));
+    action.append(icon(platformIcon(os)), words, icon('get'));
   } else {
     action.append(icon('get'), element('span', '', label));
   }
@@ -425,7 +441,7 @@ function packageCard(pkg, os) {
   title.append(element('h3', '', pkg.name), element('p', '', pkg.requirements));
   const size = element('div', 'size', (pkg.bytes / 1048576).toFixed(1) + ' MB');
   size.append(element('p', '', pkg.bytes.toLocaleString('en-US') + ' 字节'));
-  head.append(icon(os === 'win32-x64' ? 'windows' : 'apple'), title, size);
+  head.append(icon(platformIcon(os)), title, size);
   const hashHead = element('div', 'hash-head', 'SHA-256');
   const hash = element('code', 'hash', pkg.sha256);
   const copy = element('button', 'copy', '复制校验值');
@@ -443,6 +459,10 @@ function packageCard(pkg, os) {
       if (macBtn) macBtn.click();
     });
     tip.append(guideLink, ' 一键复制 xattr 命令执行一次即可永久正常打开。');
+    card.append(tip);
+  } else if (os === 'android-apk') {
+    const tip = element('p', 'pkg-tip');
+    tip.append('下载完成后在手机/平板「文件管理 → 下载」中点击安装即可，覆盖升级保留原登录状态。');
     card.append(tip);
   }
   card.append(hashHead, hash);
@@ -501,17 +521,25 @@ function render(data) {
   $$('[data-version]').forEach(node => { node.textContent = 'v' + data.latest; });
   $$('.release time, footer time').forEach(node => { node.textContent = current.date; });
   $('#channel').textContent = data.channel === 'stable' ? '稳定版' : data.channel;
-  for (const os of ['win32-x64', 'darwin-arm64']) {
+  for (const os of PLATFORM_ORDER) {
     const pkg = data.platforms[os];
+    if (!pkg) continue;
     $('#actions').append(downloadButton(pkg, os, true));
     $('#packages').append(packageCard(pkg, os));
   }
   switchGroup('#shell', preferred, os => {
-    const command = os === 'win32-x64' ? 'Get-FileHash -Algorithm SHA256 -LiteralPath ' : 'shasum -a 256 ';
-    $('#verify code').textContent = command + "'" + data.platforms[os].file + "'";
+    const pkg = data.platforms[os];
+    if (!pkg) return;
+    const command = os === 'darwin-arm64'
+      ? 'shasum -a 256 '
+      : os === 'android-apk'
+        ? 'sha256sum '
+        : 'Get-FileHash -Algorithm SHA256 -LiteralPath ';
+    $('#verify code').textContent = command + "'" + pkg.file + "'";
   });
   switchGroup('#system', preferred, os => {
     $$('.steps ol').forEach(list => { list.hidden = list.id !== os; });
+    $('.shortcuts').hidden = os === 'android-apk';
     $('.shortcuts').classList.toggle('mac', os === 'darwin-arm64');
   });
   $$('.command button').forEach(button => {
@@ -537,7 +565,7 @@ async function getReleases() {
         data.releases.every(entry => Array.isArray(entry.changes) && entry.changes.every(Array.isArray)) &&
         Object.keys(fallback.platforms).every(key => {
           const p = data.platforms?.[key];
-          const ext = key === 'win32-x64' ? '\\.exe' : '\\.dmg';
+          const ext = key === 'win32-x64' ? '\\.exe' : key === 'darwin-arm64' ? '\\.dmg' : '\\.apk';
           return p && typeof p.name === 'string' && typeof p.file === 'string'
             && new RegExp(`^[A-Za-z0-9._-]{1,120}${ext}$`).test(p.file)
             && Number.isSafeInteger(p.bytes) && p.bytes > 0

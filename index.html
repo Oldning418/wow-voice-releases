@@ -2,9 +2,10 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#050a14">
-  <title>不正常人类病情交流中心 · 版本发布站</title>
+  <title>Debuff · 版本发布站</title>
   <meta name="description" content="魔兽开黑私有语音桌面客户端。下载 Windows 便携版与 macOS Apple Silicon 版，查看文件校验值、更新说明与安装指引。">
   <link rel="icon" href="./assets/app-icon.png">
   <link rel="stylesheet" href="./styles.css">
@@ -33,7 +34,7 @@
   <header class="glass bar">
     <a class="brand" href="#top">
       <img src="./assets/app-icon.png" width="38" height="38" alt="">
-      不正常人类病情交流中心
+      Debuff
       <span class="version" data-version></span>
     </a>
     <nav aria-label="站内导航">
@@ -49,11 +50,11 @@
       <div class="sky" aria-hidden="true"><canvas></canvas></div>
       <div class="intro">
         <div class="app-icon glass"><img src="./assets/app-icon.png" alt="" width="96" height="96"></div>
-        <h1 id="product">不正常人类病情交流中心</h1>
-        <p class="tagline">纯净零广告 · 零后台驻留 · 魔兽开黑私有语音</p>
+        <h1 id="product">Debuff</h1>
+        <p class="tagline">纯净无广告，会长纯手搓 · 魔兽开黑私有语音</p>
         <div class="release"><span data-version></span> · <time></time> · <span id="channel"></span></div>
         <div id="actions"></div>
-        <p class="notice"><svg aria-hidden="true"><use href="#lock"/></svg>首次进入需向院长获取一次性邀请口令（绑定首台设备） · 内置自动检测更新</p>
+        <p class="notice"><svg aria-hidden="true"><use href="#lock"/></svg>首次进入需向会长获取一次性邀请口令（绑定首台设备） · 内置自动检测更新</p>
       </div>
       <figure aria-label="游戏语音悬浮窗示意">
         <div class="overlay-demo">
@@ -110,20 +111,20 @@
         <ol id="win32-x64">
           <li>下载 Windows 便携版，核对文件大小与 SHA-256 后，双击 EXE 运行，无需安装。</li>
           <li>若遇 Defender SmartScreen 蓝框，仅在确认来源可信且校验一致后，选择「更多信息 → 仍要运行」。</li>
-          <li>允许客户端使用麦克风。首次进入需向院长获取开黑口令。</li>
+          <li>允许客户端使用麦克风。首次进入需向会长获取开黑口令。</li>
         </ol>
         <ol id="darwin-arm64" hidden>
           <li>下载并校验 DMG，打开后将客户端拖入「应用程序」。</li>
           <li>从「应用程序」启动。仅在确认来源可信、校验一致且遇到隔离提示时，才在终端执行以下命令。它会递归清除该应用的所有扩展属性，包括隔离标记。
-            <div class="command"><code>xattr -cr /Applications/不正常人类病情交流中心.app</code><button class="copy"><svg aria-hidden="true"><use href="#copy"/></svg>复制命令</button></div>
+            <div class="command"><code>xattr -cr /Applications/Debuff.app</code><button class="copy"><svg aria-hidden="true"><use href="#copy"/></svg>复制命令</button></div>
           </li>
-          <li>按系统提示授权麦克风，或在系统隐私设置的「麦克风」中开启权限。首次进入需向院长获取一次性邀请口令（绑定首台设备）。</li>
+          <li>按系统提示授权麦克风，或在系统隐私设置的「麦克风」中开启权限。首次进入需向会长获取一次性邀请口令（绑定首台设备）。</li>
         </ol>
       </div>
       <div class="glass shortcuts">
         <h3><svg aria-hidden="true"><use href="#keyboard"/></svg>快捷键速查</h3>
         <dl>
-          <div><dt>解锁拖动</dt><dd><kbd>Alt+F8</kbd><kbd>Option+F8</kbd></dd></div>
+          <div><dt>拖动悬浮窗</dt><dd><kbd>Win: Alt+左键</kbd><kbd>Mac: Option+F8</kbd></dd></div>
           <div><dt>闭麦</dt><dd><kbd>Ctrl+Alt+M</kbd><kbd>Cmd+Option+M</kbd></dd></div>
           <div><dt>闭耳机</dt><dd><kbd>Ctrl+Alt+D</kbd><kbd>Cmd+Option+D</kbd></dd></div>
           <div><dt>显隐悬浮窗</dt><dd><kbd>Ctrl+Alt+O</kbd><kbd>Cmd+Option+O</kbd></dd></div>
@@ -132,7 +133,7 @@
     </section>
   </main>
   <footer>
-    <div>不正常人类病情交流中心 · 版本发布站<p>仅用于客户端下载与更新日志 · 无广告 · 无追踪 · ningye.win</p></div>
+    <div>Debuff · 版本发布站<p>仅用于客户端下载与更新日志 · 无广告 · 无追踪 · ningye.win</p></div>
     <div><span data-version></span> · <time></time></div>
   </footer>
   <div id="toast" role="status" aria-live="polite"></div>

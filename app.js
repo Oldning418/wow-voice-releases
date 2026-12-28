@@ -12,7 +12,7 @@ const fallback = {
       "requirements": "Windows 10 / 11 · x64 一键安装版（免管理员 · 秒开）",
       "bytes": 112823255,
       "sha256": "fcdf974beb00df2a05ec8c4683ce569c286d3a562e9f2d7b72990d8247322290",
-      "downloadUrl": "undefined/wow-voice-win-x64-setup-2.1.6.exe"
+      "downloadUrl": "https://nyx-594a.obs.cn-north-4.myhuaweicloud.com/releases/v2.1.6/wow-voice-win-x64-setup-2.1.6.exe"
     },
     "darwin-arm64": {
       "name": "macOS Apple Silicon",
@@ -20,15 +20,15 @@ const fallback = {
       "requirements": "macOS 12+ · Apple Silicon",
       "bytes": 139765037,
       "sha256": "05ae03bd4e2832dccac638c448f18dc8d1548da4e71c625576cf4a7ea22083d0",
-      "downloadUrl": "undefined/wow-voice-2.1.6-arm64.dmg"
+      "downloadUrl": "https://nyx-594a.obs.cn-north-4.myhuaweicloud.com/releases/v2.1.6/wow-voice-2.1.6-arm64.dmg"
     },
     "android-apk": {
       "name": "Android APK",
-      "file": "wow-voice-android-2.1.5.apk",
+      "file": "wow-voice-android-2.1.6.apk",
       "requirements": "Android 10+ · 手机与平板通用（正式签名版）",
-      "bytes": 17899691,
-      "sha256": "48297b276be1fdd288a7ae2f12f00c01dea4c7b625eda8d9dd270d07e49c3d18",
-      "downloadUrl": "https://github.com/Oldning418/wow-voice-releases/releases/download/v2.1.5/wow-voice-android-2.1.5.apk"
+      "bytes": 20382825,
+      "sha256": "fc1380a698cf79cac44024922d893cde256a127fa6b3d0cebd587553f05d6da4",
+      "downloadUrl": "https://github.com/Oldning418/wow-voice-releases/releases/download/v2.1.6/wow-voice-android-2.1.6.apk"
     }
   },
   "releases": [

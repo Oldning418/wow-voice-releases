@@ -3,24 +3,24 @@
 // 离线副本与 releases.json 同步。通过站点访问时优先读取 JSON。
 const fallback = {
   "_hostNote": "发布时将各平台的 downloadUrl 填为 GitHub Releases、R2 或 dl.ningye.win 的真实 HTTPS 文件直链。留空时显示「下载链接待挂载」。如需直接预览同步更新，请将本文件内容同步到 app.js 的 fallback。跨域托管请配置附件下载响应头，允许跨域 HEAD 请求可启用失效链接提示。",
-  "latest": "2.1.4",
+  "latest": "2.1.5",
   "channel": "stable",
   "platforms": {
     "win32-x64": {
       "name": "Windows x64",
-      "file": "wow-voice-win-x64-setup-2.1.4.exe",
+      "file": "wow-voice-win-x64-setup-2.1.5.exe",
       "requirements": "Windows 10 / 11 · x64 一键安装版（免管理员 · 秒开）",
-      "bytes": 110215740,
-      "sha256": "5926822ade11c35e1a61d670898ecf4edaa9dfe0d91492f6afcb7d8e9046c159",
-      "downloadUrl": "https://nyx-594a.obs.cn-north-4.myhuaweicloud.com/releases/v2.1.4/wow-voice-win-x64-setup-2.1.4.exe"
+      "bytes": 110216035,
+      "sha256": "838db40b5acab7a86b8df79641122809476927afb75ffe26f818a9a110d082d6",
+      "downloadUrl": "https://nyx-594a.obs.cn-north-4.myhuaweicloud.com/releases/v2.1.5/wow-voice-win-x64-setup-2.1.5.exe"
     },
     "darwin-arm64": {
       "name": "macOS Apple Silicon",
-      "file": "wow-voice-2.1.4-arm64.dmg",
+      "file": "wow-voice-2.1.5-arm64.dmg",
       "requirements": "macOS 12+ · Apple Silicon",
-      "bytes": 137147881,
-      "sha256": "5a7fadc7ed760292050728152696b20f5e33a0175ab3291fdfb027ccd5969b2d",
-      "downloadUrl": "https://nyx-594a.obs.cn-north-4.myhuaweicloud.com/releases/v2.1.4/wow-voice-2.1.4-arm64.dmg"
+      "bytes": 137097562,
+      "sha256": "dc17750cd035fd9a68153ad2c6fa5303921e541184a50e8f2a0dc4fadbe87a79",
+      "downloadUrl": "https://nyx-594a.obs.cn-north-4.myhuaweicloud.com/releases/v2.1.5/wow-voice-2.1.5-arm64.dmg"
     },
     "android-apk": {
       "name": "Android APK",
@@ -32,6 +32,20 @@ const fallback = {
     }
   },
   "releases": [
+    {
+      "version": "2.1.5",
+      "date": "2026-12-28",
+      "changes": [
+        [
+          "提速",
+          "客户端在线更新正式接入华为云 OBS 国内高速直链（23 MB Windows 增量包实测 34+ MB/s、不到 1 秒下完，全程 2 秒完成更新且完全不占语音服务器带宽）"
+        ],
+        [
+          "安全",
+          "双端严格锁死 OBS 白名单域名与路径前缀，更新清单与双层 SHA-256 校验仍走钉扎 TLS 控制面，镜像异常时自动无感回退主服务器"
+        ]
+      ]
+    },
     {
       "version": "2.1.4",
       "date": "2026-12-28",

@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#09060c">
   <title>Debuff · 版本发布站</title>
-  <meta name="description" content="魔兽开黑私有语音客户端。下载 Windows 便携版、macOS Apple Silicon 版与 Android APK，查看文件校验值、更新说明与安装指引。">
+  <meta name="description" content="魔兽开黑私有语音客户端。下载 Windows 一键安装版、macOS Apple Silicon 版与 Android APK，查看文件校验值、更新说明与安装指引。">
   <link rel="icon" href="./assets/app-icon.png">
   <link rel="stylesheet" href="./styles.css">
   <script src="./app.js" defer></script>
@@ -68,7 +68,7 @@
         <h1 id="product">Debuff</h1>
         <p class="tagline">纯净无广告，会长纯手搓 · 魔兽开黑私有语音</p>
         <div id="actions"></div>
-        <p class="notice"><svg aria-hidden="true"><use href="#lock"/></svg>首次进入需向会长获取一次性邀请口令（绑定首台设备） · 内置自动检测更新</p>
+        <p class="notice"><svg aria-hidden="true"><use href="#lock"/></svg>支持账号密码跨端登录（首次需一次性邀请口令） · 同账号单端在线 · 内置自动检测更新</p>
       </div>
 
       <figure class="stage-showcase" aria-label="游戏语音悬浮窗示意">
@@ -128,21 +128,21 @@
       </div>
       <div class="glass steps">
         <ol id="win32-x64">
-          <li>下载 Windows 便携版，核对文件大小与 SHA-256 后，双击 EXE 运行，无需安装。</li>
+          <li>下载 Windows 一键安装版（免管理员权限，可自选安装盘符，秒开），核对文件大小与 SHA-256 后双击安装运行。</li>
           <li>若遇 Defender SmartScreen 蓝框，仅在确认来源可信且校验一致后，选择「更多信息 → 仍要运行」。</li>
-          <li>允许客户端使用麦克风。首次进入需向会长获取一次性邀请口令。</li>
+          <li>允许客户端使用麦克风。新成员凭会长提供的一次性邀请口令注册账号；已有账号直接用用户名与密码跨端登录。</li>
         </ol>
         <ol id="darwin-arm64" hidden>
           <li>下载并校验 DMG，打开后将客户端拖入「应用程序」。</li>
           <li>从「应用程序」启动。仅在确认来源可信、校验一致且遇到隔离提示时，才在终端执行以下命令。它会递归清除该应用的所有扩展属性，包括隔离标记。
             <div class="command"><code>xattr -cr /Applications/Debuff.app</code><button class="copy"><svg aria-hidden="true"><use href="#copy"/></svg>复制命令</button></div>
           </li>
-          <li>按系统提示授权麦克风，或在系统隐私设置的「麦克风」中开启权限。首次进入需向会长获取一次性邀请口令（绑定首台设备）。</li>
+          <li>按系统提示授权麦克风，或在系统隐私设置的「麦克风」中开启权限。新成员凭一次性邀请口令注册账号，已有账号直接用用户名密码跨端登录。</li>
         </ol>
         <ol id="android-apk" hidden>
           <li>下载 Android 正式签名 APK，在手机或平板的「文件管理 → 下载」中找到安装包并点击安装（覆盖升级会保留原登录凭据）。</li>
           <li>若系统提示「禁止安装未知来源应用」，请在系统设置中临时放行当前浏览器或文件管理器的安装权限。</li>
-          <li>首次打开请允许麦克风与通知权限（用于切后台语音保活），输入会长提供的一次性邀请口令即可登录。</li>
+          <li>首次打开请允许麦克风与通知权限（用于切后台语音保活）；新成员凭一次性邀请口令注册，已有账号可直接用户名密码跨端登录。</li>
         </ol>
       </div>
       <div class="glass shortcuts">

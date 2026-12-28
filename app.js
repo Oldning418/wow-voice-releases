@@ -3,35 +3,57 @@
 // 离线副本与 releases.json 同步。通过站点访问时优先读取 JSON。
 const fallback = {
   "_hostNote": "发布时将各平台的 downloadUrl 填为 GitHub Releases、R2 或 dl.ningye.win 的真实 HTTPS 文件直链。留空时显示「下载链接待挂载」。如需直接预览同步更新，请将本文件内容同步到 app.js 的 fallback。跨域托管请配置附件下载响应头，允许跨域 HEAD 请求可启用失效链接提示。",
-  "latest": "2.1.1",
+  "latest": "2.1.2",
   "channel": "stable",
   "platforms": {
     "win32-x64": {
       "name": "Windows x64",
-      "file": "wow-voice-win-x64-2.1.1.exe",
-      "requirements": "Windows 10 / 11 · x64 便携单文件（免安装）",
-      "bytes": 99482624,
-      "sha256": "392fb225b38b7b03f01b18b1d2f752c91b5cddb7fdff3be481d9f93210bee3b3",
-      "downloadUrl": "https://dl.ningye.win/v2.1.1/wow-voice-win-x64-2.1.1.exe"
+      "file": "wow-voice-win-x64-setup-2.1.2.exe",
+      "requirements": "Windows 10 / 11 · x64 一键安装版（免管理员 · 秒开）",
+      "bytes": 110207478,
+      "sha256": "193bee1f21134ce1fe80ad73e509d2692eae614107bebd7496d941f1021eb1a2",
+      "downloadUrl": "https://dl.ningye.win/v2.1.2/wow-voice-win-x64-setup-2.1.2.exe"
     },
     "darwin-arm64": {
       "name": "macOS Apple Silicon",
-      "file": "wow-voice-2.1.1-arm64.dmg",
-      "requirements": "macOS 12+ · Apple Silicon（M1–M4）",
-      "bytes": 138344134,
-      "sha256": "af46737d5657f6ef95d7578e45f296f9aa09b9cc55366a03738d35fab5077af8",
-      "downloadUrl": "https://dl.ningye.win/v2.1.1/wow-voice-2.1.1-arm64.dmg"
+      "file": "wow-voice-2.1.2-arm64.dmg",
+      "requirements": "macOS 12+ · Apple Silicon",
+      "bytes": 137086262,
+      "sha256": "a2338013f16d1c361a72ef19856ef686be59f97864e6e5a746f828b8e3bfb609",
+      "downloadUrl": "https://dl.ningye.win/v2.1.2/wow-voice-2.1.2-arm64.dmg"
     },
     "android-apk": {
       "name": "Android APK",
-      "file": "wow-voice-android-2.1.1.apk",
+      "file": "wow-voice-android-2.1.2.apk",
       "requirements": "Android 10+ · 手机与平板通用（正式签名版）",
-      "bytes": 17738179,
-      "sha256": "bd8e74477582b9a7a162fb293a7d5f4e6f1e0b29749e2e3eff4e4c2f186ccbe0",
-      "downloadUrl": "https://github.com/Oldning418/wow-voice-releases/releases/download/v2.1.1/wow-voice-android-2.1.1.apk"
+      "bytes": 17897238,
+      "sha256": "d02a4b00d8284bcf8a08033c0481a96055de902468a768380c4a373c76fb948e",
+      "downloadUrl": "https://github.com/Oldning418/wow-voice-releases/releases/download/v2.1.2/wow-voice-android-2.1.2.apk"
     }
   },
   "releases": [
+    {
+      "version": "2.1.2",
+      "date": "2026-12-28",
+      "changes": [
+        [
+          "新增",
+          "全新跨端账号体系：新成员注册自动生成可一键复制的一次性找回口令，老成员可在个人设置一键绑定用户名与密码，支持 PC / Mac / Android 跨端登录与同账号单端在线自动顶号"
+        ],
+        [
+          "新增",
+          "在线挂机时长经验引擎：累计有效语音在线时长自动发放经验，个人详情与排行榜同步展示累计在线时长"
+        ],
+        [
+          "升级",
+          "Windows 客户端升级为免管理员权限、可自选安装盘符的一键安装版（同时保留便携版），并修复右键成员详情、进场拖尾、背景图上传与私聊浮窗体验"
+        ],
+        [
+          "安全",
+          "强化多端凭据安全：退出/顶号立即清理找回口令回执并绑定会话校验，Android 强制启用硬件级加密存储（严禁明文降级），并升级 Android 语义版本更新检测"
+        ]
+      ]
+    },
     {
       "version": "2.1.1",
       "date": "2026-12-28",

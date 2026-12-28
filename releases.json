@@ -21,11 +21,11 @@
     },
     "android-apk": {
       "name": "Android APK",
-      "file": "wow-voice-android-2.1.2.apk",
+      "file": "wow-voice-android-2.1.3.apk",
       "requirements": "Android 10+ · 手机与平板通用（正式签名版）",
-      "bytes": 17897238,
-      "sha256": "d02a4b00d8284bcf8a08033c0481a96055de902468a768380c4a373c76fb948e",
-      "downloadUrl": "https://github.com/Oldning418/wow-voice-releases/releases/download/v2.1.2/wow-voice-android-2.1.2.apk"
+      "bytes": 17898731,
+      "sha256": "9b30a81fe074144233f9c195819f14d7bc9eebdcc315036c0387734865bcac23",
+      "downloadUrl": "https://github.com/Oldning418/wow-voice-releases/releases/download/v2.1.3/wow-voice-android-2.1.3.apk"
     }
   },
   "releases": [

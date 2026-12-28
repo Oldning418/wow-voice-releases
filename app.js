@@ -3,35 +3,53 @@
 // 离线副本与 releases.json 同步。通过站点访问时优先读取 JSON。
 const fallback = {
   "_hostNote": "发布时将各平台的 downloadUrl 填为 GitHub Releases、R2 或 dl.ningye.win 的真实 HTTPS 文件直链。留空时显示「下载链接待挂载」。如需直接预览同步更新，请将本文件内容同步到 app.js 的 fallback。跨域托管请配置附件下载响应头，允许跨域 HEAD 请求可启用失效链接提示。",
-  "latest": "2.1.0",
+  "latest": "2.1.1",
   "channel": "stable",
   "platforms": {
     "win32-x64": {
       "name": "Windows x64",
-      "file": "wow-voice-win-x64-2.1.0.exe",
+      "file": "wow-voice-win-x64-2.1.1.exe",
       "requirements": "Windows 10 / 11 · x64 便携单文件（免安装）",
-      "bytes": 99493452,
-      "sha256": "4abef4a0cbbb099067273a2687093be7f2d25eb17e1fb9f1dff43023197ed945",
-      "downloadUrl": "https://dl.ningye.win/v2.1.0/wow-voice-win-x64-2.1.0.exe"
+      "bytes": 99482624,
+      "sha256": "392fb225b38b7b03f01b18b1d2f752c91b5cddb7fdff3be481d9f93210bee3b3",
+      "downloadUrl": "https://dl.ningye.win/v2.1.1/wow-voice-win-x64-2.1.1.exe"
     },
     "darwin-arm64": {
       "name": "macOS Apple Silicon",
-      "file": "wow-voice-2.1.0-arm64.dmg",
+      "file": "wow-voice-2.1.1-arm64.dmg",
       "requirements": "macOS 12+ · Apple Silicon（M1–M4）",
-      "bytes": 138354121,
-      "sha256": "4bc9293d7abeb396e5c5301ad491107ffe5711918238ae6cb8c2e97f61bf4542",
-      "downloadUrl": "https://dl.ningye.win/v2.1.0/wow-voice-2.1.0-arm64.dmg"
+      "bytes": 138344134,
+      "sha256": "af46737d5657f6ef95d7578e45f296f9aa09b9cc55366a03738d35fab5077af8",
+      "downloadUrl": "https://dl.ningye.win/v2.1.1/wow-voice-2.1.1-arm64.dmg"
     },
     "android-apk": {
       "name": "Android APK",
-      "file": "wow-voice-android-2.1.0.apk",
+      "file": "wow-voice-android-2.1.1.apk",
       "requirements": "Android 10+ · 手机与平板通用（正式签名版）",
-      "bytes": 17737667,
-      "sha256": "7b0a58cc211deabcc1f1c2a12ba1b7292a2eef92b7d3bed6e342e7fe0d2057ac",
-      "downloadUrl": "https://github.com/Oldning418/wow-voice-releases/releases/download/v2.1.0/wow-voice-android-2.1.0.apk"
+      "bytes": 17738179,
+      "sha256": "bd8e74477582b9a7a162fb293a7d5f4e6f1e0b29749e2e3eff4e4c2f186ccbe0",
+      "downloadUrl": "https://github.com/Oldning418/wow-voice-releases/releases/download/v2.1.1/wow-voice-android-2.1.1.apk"
     }
   },
   "releases": [
+    {
+      "version": "2.1.1",
+      "date": "2026-12-28",
+      "changes": [
+        [
+          "修复",
+          "聊天室 Telegram 动态特效表情发出即播且置于最顶层（不被表情面板遮挡），消除点击后残留聚焦框，并加固历史加载防误播与连发去重"
+        ],
+        [
+          "优化",
+          "装扮中心 12 款动态铭牌严丝合缝网格对齐，「默认曜石」移至标题栏右上角并新增「⚡ 一键配头像框同款」快捷搭配"
+        ],
+        [
+          "优化",
+          "游戏内透明悬浮窗实时同步 12 款立体手绘动态头像框与 60fps 专属元素动效，并按头像尺寸自适应网格间距防羽翼重叠"
+        ]
+      ]
+    },
     {
       "version": "2.1.0",
       "date": "2026-12-27",

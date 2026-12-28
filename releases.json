@@ -1,23 +1,23 @@
 {
   "_hostNote": "发布时将各平台的 downloadUrl 填为 GitHub Releases、R2 或 dl.ningye.win 的真实 HTTPS 文件直链。留空时显示「下载链接待挂载」。如需直接预览同步更新，请将本文件内容同步到 app.js 的 fallback。跨域托管请配置附件下载响应头，允许跨域 HEAD 请求可启用失效链接提示。",
-  "latest": "2.1.2",
+  "latest": "2.1.3",
   "channel": "stable",
   "platforms": {
     "win32-x64": {
       "name": "Windows x64",
-      "file": "wow-voice-win-x64-setup-2.1.2.exe",
+      "file": "wow-voice-win-x64-setup-2.1.3.exe",
       "requirements": "Windows 10 / 11 · x64 一键安装版（免管理员 · 秒开）",
-      "bytes": 110207478,
-      "sha256": "193bee1f21134ce1fe80ad73e509d2692eae614107bebd7496d941f1021eb1a2",
-      "downloadUrl": "https://dl.ningye.win/v2.1.2/wow-voice-win-x64-setup-2.1.2.exe"
+      "bytes": 110215676,
+      "sha256": "de1dbbd59b0ada8565b061e4dabcb861405c40eff467513ad1add27198c25d84",
+      "downloadUrl": "https://dl.ningye.win/v2.1.3/wow-voice-win-x64-setup-2.1.3.exe"
     },
     "darwin-arm64": {
       "name": "macOS Apple Silicon",
-      "file": "wow-voice-2.1.2-arm64.dmg",
+      "file": "wow-voice-2.1.3-arm64.dmg",
       "requirements": "macOS 12+ · Apple Silicon",
-      "bytes": 137086262,
-      "sha256": "a2338013f16d1c361a72ef19856ef686be59f97864e6e5a746f828b8e3bfb609",
-      "downloadUrl": "https://dl.ningye.win/v2.1.2/wow-voice-2.1.2-arm64.dmg"
+      "bytes": 137093276,
+      "sha256": "696dd05e96f412fc9c9b9203a9160e8d125dcc383fa32e7efc65fdcc465e1423",
+      "downloadUrl": "https://dl.ningye.win/v2.1.3/wow-voice-2.1.3-arm64.dmg"
     },
     "android-apk": {
       "name": "Android APK",
@@ -29,6 +29,24 @@
     }
   },
   "releases": [
+    {
+      "version": "2.1.3",
+      "date": "2026-12-28",
+      "changes": [
+        [
+          "新增",
+          "Windows 安装版支持 app.asar.gz 快速增量热更新（体积仅约 6 MB，支持双层 SHA-256 校验、原子替换、崩溃自动回滚及异常自动切回完整安装包，后续更新提速至 1 分钟内）"
+        ],
+        [
+          "修复",
+          "彻底修复 Android 手机与平板在悬浮小窗、切后台及息屏时的频繁掉线问题：接入原生 MediaSession 前台语音服务、提升 WebView 渲染器优先级防冻结，并补齐 24 秒半开心跳检测与切回自动无感重连"
+        ],
+        [
+          "优化",
+          "优化更新安装体验：大文件完整性校验分片让出主线程不再卡死界面，新增「正在校验并重启…」明确状态提示，并在频道异常回退重连时强制全静音/禁听防误开麦"
+        ]
+      ]
+    },
     {
       "version": "2.1.2",
       "date": "2026-12-28",

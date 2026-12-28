@@ -9,7 +9,7 @@
       "requirements": "Windows 10 / 11 · x64 一键安装版（免管理员 · 秒开）",
       "bytes": 110215740,
       "sha256": "5926822ade11c35e1a61d670898ecf4edaa9dfe0d91492f6afcb7d8e9046c159",
-      "downloadUrl": "https://dl.ningye.win/v2.1.4/wow-voice-win-x64-setup-2.1.4.exe"
+      "downloadUrl": "https://nyx-594a.obs.cn-north-4.myhuaweicloud.com/releases/v2.1.4/wow-voice-win-x64-setup-2.1.4.exe"
     },
     "darwin-arm64": {
       "name": "macOS Apple Silicon",
@@ -17,7 +17,7 @@
       "requirements": "macOS 12+ · Apple Silicon",
       "bytes": 137147881,
       "sha256": "5a7fadc7ed760292050728152696b20f5e33a0175ab3291fdfb027ccd5969b2d",
-      "downloadUrl": "https://dl.ningye.win/v2.1.4/wow-voice-2.1.4-arm64.dmg"
+      "downloadUrl": "https://nyx-594a.obs.cn-north-4.myhuaweicloud.com/releases/v2.1.4/wow-voice-2.1.4-arm64.dmg"
     },
     "android-apk": {
       "name": "Android APK",

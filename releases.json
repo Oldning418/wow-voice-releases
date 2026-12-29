@@ -1,23 +1,23 @@
 {
   "_hostNote": "发布时将各平台的 downloadUrl 填为 GitHub Releases、R2 或 dl.ningye.win 的真实 HTTPS 文件直链。留空时显示「下载链接待挂载」。如需直接预览同步更新，请将本文件内容同步到 app.js 的 fallback。跨域托管请配置附件下载响应头，允许跨域 HEAD 请求可启用失效链接提示。",
-  "latest": "2.1.6",
+  "latest": "2.1.7",
   "channel": "stable",
   "platforms": {
     "win32-x64": {
       "name": "Windows x64",
-      "file": "wow-voice-win-x64-setup-2.1.6.exe",
+      "file": "wow-voice-win-x64-setup-2.1.7.exe",
       "requirements": "Windows 10 / 11 · x64 一键安装版（免管理员 · 秒开）",
-      "bytes": 112823255,
-      "sha256": "fcdf974beb00df2a05ec8c4683ce569c286d3a562e9f2d7b72990d8247322290",
-      "downloadUrl": "https://nyx-594a.obs.cn-north-4.myhuaweicloud.com/releases/v2.1.6/wow-voice-win-x64-setup-2.1.6.exe"
+      "bytes": 112974782,
+      "sha256": "97dac113a444b092a2b00ae382fef0e4c812c721246b37000a3888759f9a1de3",
+      "downloadUrl": "https://nyx-594a.obs.cn-north-4.myhuaweicloud.com/releases/v2.1.7/wow-voice-win-x64-setup-2.1.7.exe"
     },
     "darwin-arm64": {
       "name": "macOS Apple Silicon",
-      "file": "wow-voice-2.1.6-arm64.dmg",
+      "file": "wow-voice-2.1.7-arm64.dmg",
       "requirements": "macOS 12+ · Apple Silicon",
-      "bytes": 139765037,
-      "sha256": "05ae03bd4e2832dccac638c448f18dc8d1548da4e71c625576cf4a7ea22083d0",
-      "downloadUrl": "https://nyx-594a.obs.cn-north-4.myhuaweicloud.com/releases/v2.1.6/wow-voice-2.1.6-arm64.dmg"
+      "bytes": 140493349,
+      "sha256": "619f891aff1fd14365126ba508b97153561ec80b7851f17117554e41782a3ae1",
+      "downloadUrl": "https://nyx-594a.obs.cn-north-4.myhuaweicloud.com/releases/v2.1.7/wow-voice-2.1.7-arm64.dmg"
     },
     "android-apk": {
       "name": "Android APK",
@@ -29,6 +29,24 @@
     }
   },
   "releases": [
+    {
+      "version": "2.1.7",
+      "date": "2026-12-29",
+      "changes": [
+        [
+          "新增",
+          "频道栏新增魔兽悬停对战微场景（ChannelHoverScene，7 张 WebP 美术静止零 GPU 占用并支持系统减少动态效果）；Windows 客户端新增快捷方式图标自动同步（win-icon-sync）。"
+        ],
+        [
+          "优化",
+          "全面升级「Debuff · 暮光液态玻璃」设计系统与无障碍体验：实心主按钮与私信己方气泡统一切至高对比度 --accent-btn（深/浅双端 AA 通过），8 款光环实现色卡/头像环/进场彗尾单一色源同步，自定义壁纸面板在纯黑/纯白极限底色下保持 AA 可读性，全仓字号抬升至 ≥ 11px，坦克/输出职责升级矢量 SVG 图标，并补齐 Toast 与断线重连读屏播报。"
+        ],
+        [
+          "修复",
+          "修复主窗与游戏悬浮窗 prefers-reduced-motion 死选择器、漏保动效与 Canvas/Lottie 未响应系统减弱动态问题；修复浅色模式下状态文字与全装扮特权徽章低对比度，清理 4 个同分类重复表情并移除表情搜索占位符冗余加号。"
+        ]
+      ]
+    },
     {
       "version": "2.1.6",
       "date": "2026-12-28",

@@ -2053,6 +2053,258 @@ body[data-view="ward"] .bento { margin-top: 18px; }
 }
 .focus-pulse { animation: focusPulse .95s var(--ease-out) 2; }
 
+/* ---------- Windows 无商业签名提醒条 & 翡翠处方弹窗 ---------- */
+.win-cert-banner {
+  margin-top: 10px;
+  padding: 11px 14px;
+  border-radius: 14px;
+  background: rgba(223, 242, 234, .72);
+  border: 1px solid rgba(14, 159, 122, .28);
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.62;
+  align-items: flex-start;
+}
+.win-cert-banner .ic { color: var(--emerald-d); margin-top: 3px; }
+.win-cert-banner b { color: var(--deep); font-weight: 800; }
+
+.steps code,
+.win-modal code {
+  font-family: var(--mono);
+  font-size: .92em;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--mint);
+  color: var(--deep);
+}
+
+.win-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .22s var(--ease-out);
+}
+.win-modal[hidden] { display: none; }
+.win-modal.open { opacity: 1; pointer-events: auto; }
+
+.win-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(6, 35, 29, .48);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.win-modal-card {
+  position: relative;
+  z-index: 1;
+  width: min(560px, 100%);
+  max-height: min(88dvh, 720px);
+  overflow-y: auto;
+  border-radius: 26px;
+  padding: 24px 26px 22px;
+  background:
+    radial-gradient(460px 200px at 96% 0%, rgba(14, 159, 122, .11), transparent 62%),
+    var(--paper);
+  border: 1px solid var(--line2);
+  box-shadow: 0 28px 72px rgba(6, 35, 29, .28), 0 6px 20px rgba(6, 35, 29, .12);
+  transform: translateY(16px) scale(.965);
+  transition: transform .36s var(--spring-soft);
+}
+.win-modal-card::before {
+  content: "";
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  top: 0;
+  height: 4px;
+  border-radius: 0 0 6px 6px;
+  background: linear-gradient(90deg, var(--emerald), #14b98a 60%, var(--red));
+}
+.win-modal.open .win-modal-card { transform: none; }
+
+.win-modal-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  margin-bottom: 16px;
+}
+.win-modal-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  background: linear-gradient(135deg, var(--emerald), var(--emerald-d));
+  color: #ffffff;
+  box-shadow: 0 8px 18px rgba(14, 159, 122, .26);
+}
+.win-modal-badge .ic { width: 22px; height: 22px; }
+.win-modal-titles { flex: 1; min-width: 0; }
+.win-modal-kicker {
+  display: block;
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: .16em;
+  color: var(--emerald-d);
+  margin-bottom: 2px;
+}
+.win-modal-titles h3 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 900;
+  line-height: 1.3;
+  color: var(--ink);
+  letter-spacing: -.01em;
+}
+.win-modal-close {
+  width: 34px;
+  height: 34px;
+  min-height: 34px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  background: rgba(11, 61, 51, .06);
+  font-size: 14px;
+  font-weight: 800;
+  transition: background .2s, color .2s, transform .2s var(--spring);
+}
+.win-modal-close:hover { background: #fde8ec; color: var(--red-d); transform: scale(1.06); }
+
+.win-modal-why {
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--mint);
+  border: 1px solid rgba(14, 159, 122, .24);
+  margin-bottom: 16px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--ink);
+}
+.win-modal-why p { margin: 0; }
+.win-modal-why p + p { margin-top: 8px; }
+.win-modal-reassure { color: var(--deep); }
+
+.win-modal-steps {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.win-modal-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 15px;
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+.win-modal-steps .step-no {
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  margin-top: 1px;
+  font-size: 12.5px;
+  font-weight: 900;
+  background: var(--deep);
+  color: #ffffff;
+}
+.win-modal-steps b {
+  display: block;
+  font-size: 14px;
+  font-weight: 850;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+.win-modal-steps p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.win-modal-steps p b { display: inline; font-size: inherit; color: var(--ink); margin: 0; }
+
+.win-modal-file {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 13px;
+  border-radius: 12px;
+  background: rgba(11, 61, 51, .045);
+  border: 1px dashed var(--line2);
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+.win-modal-file code { max-width: 100%; overflow-wrap: anywhere; }
+.win-modal-verify-link {
+  margin-left: auto;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--emerald-d);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  min-height: 28px;
+  padding: 2px 4px;
+}
+.win-modal-verify-link:hover { color: var(--deep); }
+
+.win-modal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.win-modal-cancel {
+  padding: 11px 16px;
+  border-radius: 13px;
+  font-size: 13.5px;
+  font-weight: 750;
+  color: var(--muted);
+  background: var(--card);
+  border: 1px solid var(--line2);
+  transition: background .2s, color .2s;
+}
+.win-modal-cancel:hover { background: var(--bg); color: var(--ink); }
+.win-modal-go {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 850;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--emerald), var(--emerald-d));
+  box-shadow: 0 12px 26px rgba(14, 159, 122, .30);
+  transition: box-shadow .25s, filter .2s;
+}
+.win-modal-go:hover { filter: brightness(1.05); box-shadow: 0 16px 32px rgba(14, 159, 122, .38); }
+
+@media (max-width: 560px) {
+  .win-modal { padding: 12px; }
+  .win-modal-card { padding: 20px 18px 18px; border-radius: 22px; }
+  .win-modal-titles h3 { font-size: 17px; }
+  .win-modal-actions { flex-direction: column-reverse; align-items: stretch; }
+  .win-modal-cancel, .win-modal-go { width: 100%; }
+  .win-modal-verify-link { margin-left: 0; }
+}
+
 /* ---------- 响应式适配 ---------- */
 @media (max-width: 1180px) {
   .brand .bt span { display: none; }

@@ -98,7 +98,7 @@
     <div class="bar-in">
       <a class="brand" href="#top" aria-label="艾泽拉斯异常个体收容分级与精神结构长期不稳定组织，回到顶部">
         <span class="glyph"><svg class="ic fill" aria-hidden="true"><use href="#ic-cross"/></svg></span>
-        <span class="bt"><b>艾泽拉斯异常个体收容站</b><span>Debuff 私有语音 · 当前药方 <b data-version>v2.1.7</b></span></span>
+        <span class="bt"><b>艾泽拉斯异常个体收容站</b><span>Debuff 私有语音 · 当前药方 <b data-version>v2.2.0</b></span></span>
       </a>
       <nav class="radix-nav" id="radix-nav" aria-label="分类导航">
         <div class="rn-list">
@@ -163,13 +163,14 @@
           </h1>
         </div>
         <div class="hero-side">
-          <span class="release"><span>药方版本</span><b data-version>v2.1.7</b><span aria-hidden="true">·</span><time data-date>2026-12-29</time><span class="dot" aria-hidden="true"></span><b id="channel">稳定版</b></span>
+          <span class="release"><span>药方版本</span><b data-version>v2.2.0</b><span aria-hidden="true">·</span><time data-date>2026-12-30</time><span class="dot" aria-hidden="true"></span><b id="channel">稳定版</b></span>
           <p class="tagline">专治<b>魔兽开黑无语音</b>的公会私有语音。纯净无广告，主治医师（会长）纯手搓——挂个号，领药（客户端），今晚准时入院会诊。</p>
           <div class="hero-actions">
             <span id="hero-download"></span>
             <button type="button" class="hero-all" id="hero-all">三端药房</button>
           </div>
           <p class="notice"><svg class="ic" aria-hidden="true"><use href="#ic-lock"/></svg><span>入院须知：账号密码跨端登录（首次需一次性邀请口令） · 同账号单端在线 · 内置自动复诊（静默检测更新）</span></p>
+          <p class="notice win-cert-banner"><svg class="ic" aria-hidden="true"><use href="#ic-shield"/></svg><span><b>Windows 安全提示说明：</b>本客户端为独立开发维护的内部私有工具，未配置商业代码签名证书。下载或安装时若遇浏览器或 Windows Defender 拦截提示，属未签名程序的常规安全机制，<b>程序纯净无害</b>——按指引放行一次即可，后续更新走应用内增量热更新，不再重复提示。</span></p>
         </div>
       </div>
       <div class="hero-ecg" aria-hidden="true">
@@ -335,8 +336,8 @@
       </div>
       <div class="card steps" id="steps">
         <ol id="win32-x64">
-          <li>下载 Windows 一键安装版（免管理员权限，可自选安装盘符，秒开），核对文件大小与 SHA-256 后双击安装运行。</li>
-          <li>若遇 Defender SmartScreen 蓝框，仅在确认来源可信且校验一致后，选择「更多信息 → 仍要运行」。</li>
+          <li>下载 Windows 一键安装版（免管理员权限，支持自选安装路径）。因本客户端为独立开发、未配置商业代码签名证书，Edge / Chrome 下载时可能触发常规安全提醒：Edge 点击下载项右侧 <code>···</code> →「保留」→「显示更多」→「仍然保留」；Chrome 按 <code>Ctrl+J</code> →「保留危险文件」→「仍要保留」。</li>
+          <li>双击运行若遇 Defender SmartScreen 保护提示，属未签名安装包的常规拦截，程序本身纯净无害；核对下方化验单 SHA-256 一致后，选择「更多信息 → 仍要运行」即可完成安装（后续版本采用应用内增量热更新，不再触发弹窗）。</li>
           <li>允许客户端使用麦克风。新成员凭会长提供的一次性邀请口令注册账号；已有账号直接用用户名与密码跨端登录。</li>
         </ol>
         <ol id="darwin-arm64" hidden>
@@ -370,8 +371,52 @@
       <p>本终端仅用于客户端下载与更新日志 · 无广告 · 无追踪 · debuff.ningye.win</p>
       <p>温馨提示：本页诊断纯属娱乐，真正的病请去正规医院；开黑的瘾，请来这里治。</p>
     </div>
-    <div class="mono">药方 <span data-version>v2.1.7</span> · <time data-date>2026-12-29</time></div>
+    <div class="mono">药方 <span data-version>v2.2.0</span> · <time data-date>2026-12-30</time></div>
   </footer>
+  <div class="win-modal" id="win-notice-modal" role="dialog" aria-modal="true" aria-labelledby="win-modal-title" hidden>
+    <div class="win-modal-backdrop" data-close-win-modal></div>
+    <div class="win-modal-card" role="document">
+      <div class="win-modal-head">
+        <span class="win-modal-badge" aria-hidden="true"><svg class="ic"><use href="#ic-shield"/></svg></span>
+        <div class="win-modal-titles">
+          <span class="win-modal-kicker">安 全 提 示 · WINDOWS INSTALL NOTICE</span>
+          <h3 id="win-modal-title">Windows 首次安装安全提示</h3>
+        </div>
+        <button type="button" class="win-modal-close" id="win-modal-close" aria-label="关闭提示" data-close-win-modal>✕</button>
+      </div>
+      <div class="win-modal-why">
+        <p>本客户端为独立开发维护的内部私有语音工具，未购置企业级商业代码签名证书。Windows 与主流浏览器对缺少商业签名、分发范围较小的可执行文件，会默认展示「可能会损害你的设备」或「Windows 已保护你的电脑」拦截提示。</p>
+        <p class="win-modal-reassure"><b>程序纯净无广告，不会对电脑造成任何损害。</b>首次放行安装完成后，后续升级均采用应用内增量热更新，不再重复触发拦截。</p>
+      </div>
+      <ol class="win-modal-steps">
+        <li>
+          <span class="step-no" aria-hidden="true">1</span>
+          <div>
+            <b>浏览器下载拦截</b>
+            <p><b>Edge</b>：点击下载项右侧 <code>···</code> →「保留」→「显示更多」→「仍然保留」<br><b>Chrome</b>：按 <code>Ctrl+J</code> →「保留危险文件」→「仍要保留」</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-no" aria-hidden="true">2</span>
+          <div>
+            <b>SmartScreen 安装拦截</b>
+            <p>双击安装包若弹出蓝色保护窗口，点击<b>「更多信息」</b>→<b>「仍要运行」</b>即可完成安装。</p>
+          </div>
+        </li>
+      </ol>
+      <div class="win-modal-file">
+        <span>即将下载：</span><code class="mono" id="win-modal-filename">wow-voice-win-x64-setup-2.2.0.exe</code>
+        <button type="button" class="win-modal-verify-link" id="win-modal-verify">核对 SHA-256 化验单</button>
+      </div>
+      <div class="win-modal-actions">
+        <button type="button" class="win-modal-cancel" data-close-win-modal>暂不下载</button>
+        <button type="button" class="win-modal-go magnetic" id="win-modal-confirm">
+          <svg class="ic" aria-hidden="true"><use href="#ic-get"/></svg>
+          <span>继续下载 Windows 版</span>
+        </button>
+      </div>
+    </div>
+  </div>
   <div id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

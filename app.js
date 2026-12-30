@@ -692,11 +692,8 @@ function directUrl(value) {
     return "";
   }
 }
-function checkDownload(event) {
-  const link = event.currentTarget;
-  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-  event.preventDefault();
-  if (link.hasAttribute("aria-busy")) return;
+function triggerCheckedDownload(link) {
+  if (!link || link.hasAttribute("aria-busy")) return;
   link.setAttribute("aria-busy", "true");
   link.classList.add("checking");
   const controller = ("AbortController" in window) ? new AbortController() : null;
@@ -721,6 +718,83 @@ function checkDownload(event) {
     link.cloneNode(true).click();
   });
 }
+
+let pendingWinLink = null;
+let winModalReturnFocus = null;
+function openWinNoticeModal(link, pkg) {
+  const modal = $("#win-notice-modal");
+  if (!modal) {
+    triggerCheckedDownload(link);
+    return;
+  }
+  pendingWinLink = link;
+  winModalReturnFocus = document.activeElement;
+  const fn = $("#win-modal-filename");
+  if (fn && pkg) fn.textContent = `${pkg.file} · ${(pkg.bytes / 1048576).toFixed(1)} MB`;
+  modal.hidden = false;
+  requestAnimationFrame(() => {
+    modal.classList.add("open");
+    const confirmBtn = $("#win-modal-confirm");
+    if (confirmBtn) confirmBtn.focus();
+  });
+}
+function closeWinNoticeModal(restoreFocus) {
+  const modal = $("#win-notice-modal");
+  if (!modal || modal.hidden) return;
+  modal.classList.remove("open");
+  pendingWinLink = null;
+  const finalize = () => {
+    modal.hidden = true;
+    if (restoreFocus && winModalReturnFocus && typeof winModalReturnFocus.focus === "function") {
+      try { winModalReturnFocus.focus(); } catch (e) {}
+    }
+    winModalReturnFocus = null;
+  };
+  if (reduced) finalize();
+  else setTimeout(finalize, 230);
+}
+(function initWinNoticeModal() {
+  const modal = $("#win-notice-modal");
+  if (!modal) return;
+  $$("[data-close-win-modal]", modal).forEach((el) => {
+    el.addEventListener("click", () => closeWinNoticeModal(true));
+  });
+  const confirmBtn = $("#win-modal-confirm");
+  if (confirmBtn) {
+    confirmBtn.addEventListener("click", () => {
+      const link = pendingWinLink;
+      closeWinNoticeModal(false);
+      if (link) triggerCheckedDownload(link);
+    });
+  }
+  const verifyBtn = $("#win-modal-verify");
+  if (verifyBtn) {
+    verifyBtn.addEventListener("click", () => {
+      closeWinNoticeModal(false);
+      showView("guide", {
+        focus: "#verify",
+        action: () => {
+          const v = $("#verify");
+          if (v) v.open = true;
+        }
+      });
+    });
+  }
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !modal.hidden) closeWinNoticeModal(true);
+  });
+})();
+
+function checkDownload(event) {
+  const link = event.currentTarget;
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  if (link.dataset.os === "win32-x64" && DATA && DATA.platforms && DATA.platforms["win32-x64"]) {
+    openWinNoticeModal(link, DATA.platforms["win32-x64"]);
+    return;
+  }
+  triggerCheckedDownload(link);
+}
 function downloadButton(pkg, os, cls) {
   const url = directUrl(pkg.downloadUrl);
   const a = el(url ? "a" : "button", cls + (cls === "get" || cls === "hero-get" ? " magnetic" : ""));
@@ -739,6 +813,7 @@ function downloadButton(pkg, os, cls) {
   if (url) {
     a.href = url;
     a.download = pkg.file;
+    a.dataset.os = os;
     a.rel = "noreferrer noopener";
     a.addEventListener("click", checkDownload);
   } else {
@@ -878,7 +953,9 @@ function packageCard(pkg, os) {
   card.appendChild(el("p", "filename mono", pkg.file));
   card.appendChild(downloadButton(pkg, os, "get"));
 
-  if (os === "darwin-arm64") {
+  if (os === "win32-x64") {
+    card.appendChild(el("p", "pkg-tip", "独立开发维护、未配置商业代码签名证书，首次下载或安装若遇浏览器或 SmartScreen 拦截属常规机制，程序纯净无害；放行装好后，后续版本均采用应用内增量热更新，不再重复弹窗。"));
+  } else if (os === "darwin-arm64") {
     const tip = el("p", "pkg-tip");
     tip.appendChild(document.createTextNode("拖进「应用程序」后首次若提示已损坏，前往 "));
     const link = el("a", "", "处方指引 → macOS");

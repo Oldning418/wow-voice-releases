@@ -3,130 +3,337 @@
 <head>
   <meta charset="utf-8">
   <meta name="robots" content="noindex, nofollow, noarchive">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#09060c">
-  <title>Debuff · 版本发布站</title>
-  <meta name="description" content="魔兽开黑私有语音客户端。下载 Windows 一键安装版、macOS Apple Silicon 版与 Android APK，查看文件校验值、更新说明与安装指引。">
-  <link rel="icon" href="./assets/app-icon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#eef6f2">
+  <meta name="description" content="艾泽拉斯异常个体收容分级与精神结构长期不稳定组织 · Debuff 魔兽开黑私有语音。挂号下载 Windows / macOS / Android 客户端，核对 SHA-256 校验值，查看版本病历与处方安装指引。">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Debuff · 异常个体收容站">
+  <meta property="og:title" content="艾泽拉斯异常个体收容分级与精神结构长期不稳定组织 · Debuff">
+  <meta property="og:description" content="魔兽开黑私有语音客户端，纯净无广告，支持 Windows / macOS / Android 三端一键下载与 SHA-256 校验。">
+  <meta property="og:url" content="https://debuff.ningye.win/">
+  <meta property="og:image" content="https://debuff.ningye.win/assets/ward-icon.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="艾泽拉斯异常个体收容分级与精神结构长期不稳定组织 · Debuff">
+  <meta name="twitter:description" content="魔兽开黑私有语音客户端，支持 Windows / macOS / Android 三端一键下载与 SHA-256 校验。">
+  <meta name="twitter:image" content="https://debuff.ningye.win/assets/ward-icon.png">
+  <link rel="icon" type="image/png" href="./assets/ward-icon.png">
+  <link rel="apple-touch-icon" href="./assets/ward-icon.png">
+  <title>艾泽拉斯异常个体收容分级与精神结构长期不稳定组织 · Debuff</title>
   <link rel="stylesheet" href="./styles.css">
   <script src="./app.js" defer></script>
 </head>
-<body id="top">
+<body id="top" data-view="hall">
   <svg class="symbols" aria-hidden="true">
-    <symbol id="windows" viewBox="0 0 24 24">
-      <path fill="currentColor" stroke="none" d="M1 3.9 10 2.65V11H1zM11.4 2.45 23 1v10H11.4zM1 12.4h9v8.95L1 20.1zM11.4 12.4H23V23l-11.6-1.45z"/>
-    </symbol>
-    <symbol id="apple" viewBox="0 0 24 24">
-      <path fill="currentColor" stroke="none" d="M17.2.6c.1 1.4-.5 2.9-1.4 3.9-.9 1.1-2.4 1.9-3.8 1.8-.2-1.4.5-2.9 1.4-3.9A6 6 0 0 1 17.2.6ZM21.5 17.4c-.5 1.4-1.2 2.6-2 3.7-1 1.4-1.9 2.4-3.4 2.4-1.3 0-2.1-.9-3.9-.9s-2.7.9-3.9.9c-1.4 0-2.4-1.2-3.4-2.6C1.4 16 .7 9.6 5.2 7.1c1-.6 2-.8 3.1-.8 1.5 0 3 1 3.9 1 .9 0 2.7-1.2 4.5-1.1 1.8.1 3.4.7 4.5 2.4-3.8 2.2-3.6 7.1.3 8.8Z"/>
-    </symbol>
-    <symbol id="android" viewBox="0 0 24 24">
-      <path fill="currentColor" stroke="none" d="M16.6 5.5 18.1 3a.55.55 0 1 0-.95-.55l-1.56 2.62a9.1 9.1 0 0 0-7.18 0L6.85 2.45a.55.55 0 1 0-.95.55l1.5 2.5A7.6 7.6 0 0 0 3 12.2h18a7.6 7.6 0 0 0-4.4-6.7ZM8.6 9.9a1.05 1.05 0 1 1 0-2.1 1.05 1.05 0 0 1 0 2.1Zm6.8 0a1.05 1.05 0 1 1 0-2.1 1.05 1.05 0 0 1 0 2.1ZM5 13.4h14v5.1a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 5 18.5v-5.1Z"/>
-    </symbol>
-    <symbol id="brand-mark" viewBox="0 0 28 28">
-      <rect x="2" y="2" width="24" height="24" rx="7" fill="url(#dbGrad)" stroke="rgba(255,215,228,0.45)" stroke-width="1.2"/>
-      <path d="M8.5 14h2.1l1.7-5 2.8 10 2-6.2 1.2 1.2h1.2" fill="none" stroke="#fff7fa" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-      <defs>
-        <linearGradient id="dbGrad" x1="2" y1="2" x2="26" y2="26" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#ff2e63"/>
-          <stop offset="55%" stop-color="#be123c"/>
-          <stop offset="100%" stop-color="#4c0519"/>
-        </linearGradient>
-      </defs>
-    </symbol>
-    <symbol id="get" viewBox="0 0 24 24"><path d="M12 2.5v13m-5-5 5 5 5-5M3 15.5V19q0 2 2 2h14q2 0 2-2v-3.5"/></symbol>
-    <symbol id="mic-off" viewBox="0 0 24 24"><path d="m3 3 18 18M9 9v2a3 3 0 0 0 5 2M9 4a3 3 0 0 1 6 1v4M5 10v1a7 7 0 0 0 12 5m2-4v-2M12 18v3m-3 0h6"/></symbol>
-    <symbol id="ear-off" viewBox="0 0 24 24"><path d="M3 3l18 18M5.3 7A9 9 0 0 0 3 13v5a2 2 0 0 0 2 2h2q1 0 1-1v-5q0-1-1-1H3M9 4a9 9 0 0 1 12 9v3m0-3h-4l-1 1"/></symbol>
-    <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v1.5"/></symbol>
-    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5q0-2-2-2H6Q3 3 3 6v7q0 2 2 2"/></symbol>
-    <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
-    <symbol id="terminal" viewBox="0 0 24 24"><path d="m4 6 6 6-6 6m9 0h7"/></symbol>
-    <symbol id="history" viewBox="0 0 24 24"><path d="M3 4v5h5M3.5 9a9 9 0 1 1 0 6M12 7v5l3 2"/></symbol>
-    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6q-4-3-10-1v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
-    <symbol id="keyboard" viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="14" rx="3"/><path d="M5 9h.1M9 9h.1M13 9h.1M18 9h.1M5 12h.1M9 12h.1M13 12h.1M18 12h.1M8 15h8"/></symbol>
-    <symbol id="crown" viewBox="0 0 24 24"><path d="M3 18h18l-1.5-10-4.5 4L12 5l-3 7-4.5-4L3 18z"/></symbol>
+    <symbol id="ic-windows" viewBox="0 0 24 24"><path d="M1 3.9 10 2.65V11H1zM11.4 2.45 23 1v10H11.4zM1 12.4h9v8.95L1 20.1zM11.4 12.4H23V23l-11.6-1.45z"/></symbol>
+    <symbol id="ic-apple" viewBox="0 0 24 24"><path d="M17.2.6c.1 1.4-.5 2.9-1.4 3.9-.9 1.1-2.4 1.9-3.8 1.8-.2-1.4.5-2.9 1.4-3.9A6 6 0 0 1 17.2.6ZM21.5 17.4c-.5 1.4-1.2 2.6-2 3.7-1 1.4-1.9 2.4-3.4 2.4-1.3 0-2.1-.9-3.9-.9s-2.7.9-3.9.9c-1.4 0-2.4-1.2-3.4-2.6C1.4 16 .7 9.6 5.2 7.1c1-.6 2-.8 3.1-.8 1.5 0 3 1 3.9 1 .9 0 2.7-1.2 4.5-1.1 1.8.1 3.4.7 4.5 2.4-3.8 2.2-3.6 7.1.3 8.8Z"/></symbol>
+    <symbol id="ic-android" viewBox="0 0 24 24"><path d="M16.6 5.5 18.1 3a.55.55 0 1 0-.95-.55l-1.56 2.62a9.1 9.1 0 0 0-7.18 0L6.85 2.45a.55.55 0 1 0-.95.55l1.5 2.5A7.6 7.6 0 0 0 3 12.2h18a7.6 7.6 0 0 0-4.4-6.7ZM8.6 9.9a1.05 1.05 0 1 1 0-2.1 1.05 1.05 0 0 1 0 2.1Zm6.8 0a1.05 1.05 0 1 1 0-2.1 1.05 1.05 0 0 1 0 2.1ZM5 13.4h14v5.1a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 5 18.5v-5.1Z"/></symbol>
+    <symbol id="ic-cross" viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></symbol>
+    <symbol id="ic-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c1.2-4.4 4.6-6.6 8.5-6.6s7.3 2.2 8.5 6.6z"/></symbol>
+    <symbol id="ic-get" viewBox="0 0 24 24"><path d="M12 2.5v13m-5-5 5 5 5-5M3 15.5V19q0 2 2 2h14q2 0 2-2v-3.5"/></symbol>
+    <symbol id="ic-history" viewBox="0 0 24 24"><path d="M3 4v5h5M3.5 9a9 9 0 1 1 0 6M12 7v5l3 2"/></symbol>
+    <symbol id="ic-book" viewBox="0 0 24 24"><path d="M12 6q-4-3-10-1v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
+    <symbol id="ic-shield" viewBox="0 0 24 24"><path d="M12 2.5 20 5v6c0 5-3.4 8.6-8 10.5C7.4 19.6 4 16 4 11V5z"/><path d="m8.5 11.5 2.5 2.5 4.5-5"/></symbol>
+    <symbol id="ic-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v1.5"/></symbol>
+    <symbol id="ic-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5q0-2-2-2H6Q3 3 3 6v7q0 2 2 2"/></symbol>
+    <symbol id="ic-check" viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></symbol>
+    <symbol id="ic-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="ic-keyboard" viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="14" rx="3"/><path d="M5 9h.1M9 9h.1M13 9h.1M18 9h.1M5 12h.1M9 12h.1M13 12h.1M18 12h.1M8 15h8"/></symbol>
+    <symbol id="ic-heart" viewBox="0 0 24 24"><path d="M12 20.5S3.5 15.4 3.5 9.3A4.6 4.6 0 0 1 12 6.6a4.6 4.6 0 0 1 8.5 2.7c0 6.1-8.5 11.2-8.5 11.2Z"/></symbol>
+    <symbol id="ic-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></symbol>
+    <symbol id="ic-pause" viewBox="0 0 24 24"><path d="M6.5 4h4v16h-4zM13.5 4h4v16h-4z"/></symbol>
+    <symbol id="ic-prev" viewBox="0 0 24 24"><path d="M6 5v14M19 5.5v13L9.5 12z"/></symbol>
+    <symbol id="ic-next" viewBox="0 0 24 24"><path d="M18 5v14M5 5.5v13L14.5 12z"/></symbol>
+    <symbol id="ic-mic-off" viewBox="0 0 24 24"><path d="m3 3 18 18M9 9v2a3 3 0 0 0 5 2M9 4a3 3 0 0 1 6 1v4M5 10v1a7 7 0 0 0 12 5m2-4v-2M12 18v3m-3 0h6"/></symbol>
+    <symbol id="ic-ear-off" viewBox="0 0 24 24"><path d="M3 3l18 18M5.3 7A9 9 0 0 0 3 13v5a2 2 0 0 0 2 2h2q1 0 1-1v-5q0-1-1-1H3M9 4a9 9 0 0 1 12 9v3m0-3h-4l-1 1"/></symbol>
+    <symbol id="ic-stetho" viewBox="0 0 24 24"><path d="M5 3v5a4.5 4.5 0 0 0 9 0V3M5 3H3.5M14 3h1.5M9.5 12.5V15a5 5 0 0 0 10 0v-1.5"/><circle cx="19.5" cy="10.5" r="2.8"/></symbol>
+    <symbol id="ic-syringe" viewBox="0 0 24 24"><path d="m14 4 6 6M17 3l4 4M15.5 5.5 5 16l3 3L18.5 8.5M5 16l-2.5 5.5L8 19M10 9l5 5"/></symbol>
+    <symbol id="ic-pill" viewBox="0 0 24 24"><path d="m10.5 3.5 10 10a4.95 4.95 0 0 1-7 7l-10-10a4.95 4.95 0 0 1 7-7Zm0 0-7 7 7 7 7-7"/></symbol>
+    <symbol id="ic-clipboard" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="18" rx="2.5"/><path d="M9 4a3 3 0 0 1 6 0M9 11h6M9 15h4"/></symbol>
+    <symbol id="ic-flask" viewBox="0 0 24 24"><path d="M10 2.5h4M10.5 2.5V9L4.8 19a2 2 0 0 0 1.8 3h10.8a2 2 0 0 0 1.8-3L13.5 9V2.5M7.5 15h9"/></symbol>
+    <symbol id="ic-activity" viewBox="0 0 24 24"><path d="M2.5 12h4l2.5-7 4 14 2.5-7h6"/></symbol>
+    <symbol id="ic-arrow-ur" viewBox="0 0 24 24"><path d="M6 18 18 6M9 6h9v9"/></symbol>
+    <symbol id="ic-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="ic-ticket" viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2.5a2.5 2.5 0 0 0 0 5V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2.5a2.5 2.5 0 0 0 0-5Z"/><path d="M14 6v2m0 3.5v3m0 3.5v2"/></symbol>
   </svg>
 
-  <header class="glass bar">
-    <a class="brand" href="#top">
-      <svg class="brand-glyph" aria-hidden="true"><use href="#brand-mark"/></svg>
-      <span>Debuff</span>
-      <span class="version" data-version></span>
-    </a>
-    <nav aria-label="站内导航">
-      <a href="#download">下载</a>
-      <a href="#changelog">更新说明</a>
-      <a href="#guide">安装指引</a>
-      <a href="#verify">校验</a>
-    </nav>
+  <div id="cursor-glow" aria-hidden="true"></div>
+  <div id="syringe-cursor" aria-hidden="true"><div class="syr-state">
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+      <g transform="translate(34 30) rotate(-45)" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M-37 0H-23" stroke="#8aa0a8" stroke-width="2.6"/>
+        <path d="M-36-.8H-25" stroke="#ffffff" stroke-width=".9" opacity=".85"/>
+        <circle class="syr-drop" cx="-39.2" cy="0" r="2.3" fill="#14b98a" stroke="#0b3d33" stroke-width="1"/>
+        <path d="M-25-4-17-7v14l-8-3z" fill="#bfe9dc" stroke="#0b3d33" stroke-width="2.2"/>
+        <rect x="-18" y="-10.5" width="36" height="21" rx="8" fill="#ffffff" fill-opacity=".94" stroke="#0b3d33" stroke-width="2.4"/>
+        <g class="syr-liquid">
+          <rect class="syr-liquid-fill" x="-15.5" y="-8" width="18" height="16" rx="5.5" fill="#14b98a"/>
+          <ellipse cx="2.4" cy="0" rx="2.1" ry="7.6" fill="#a7f3e8" opacity=".5"/>
+          <circle class="syr-bubble" cx="-12" cy="4.6" r="1.5" fill="#ffffff" opacity=".55"/>
+          <circle class="syr-bubble b2" cx="-6" cy="5.6" r="1.05" fill="#ffffff" opacity=".5"/>
+          <circle class="syr-bubble b3" cx="-.5" cy="4.2" r="1.3" fill="#ffffff" opacity=".45"/>
+        </g>
+        <path d="M-14-6.9H12" stroke="#ffffff" stroke-width="2.3" opacity=".5"/>
+        <path d="M-11-8v3.8M-4-8v3.8M3-8v3.8M10-8v3.8" stroke="#0b3d33" stroke-width="1.6" opacity=".42"/>
+        <circle class="syr-cheek" cx="-12.6" cy="3.1" r="2.5" fill="#ff9db0"/>
+        <circle class="syr-cheek" cx="2.6" cy="3.1" r="2.5" fill="#ff9db0"/>
+        <g class="syr-eyes">
+          <circle cx="-9" cy="-1.7" r="2" fill="#0b3d33"/><circle cx="-1" cy="-1.7" r="2" fill="#0b3d33"/>
+          <circle cx="-9.7" cy="-2.4" r=".65" fill="#ffffff"/><circle cx="-1.7" cy="-2.4" r=".65" fill="#ffffff"/>
+        </g>
+        <path d="M-7.6 3.3q2.6 2.5 5.2 0" fill="none" stroke="#0b3d33" stroke-width="1.9"/>
+        <rect x="15" y="-13" width="5" height="26" rx="2.5" fill="#dff2ea" stroke="#0b3d33" stroke-width="2.2"/>
+        <g class="syr-plunger">
+          <rect x="20" y="-2.5" width="10" height="5" fill="#cfe3d8" stroke="#0b3d33" stroke-width="1.8"/>
+          <rect x="29" y="-8" width="6.5" height="16" rx="3.2" fill="#e23a4e" stroke="#0b3d33" stroke-width="2.2"/>
+          <path d="M31.2-5.5v11" stroke="#ffffff" stroke-width="1.6" opacity=".55"/>
+        </g>
+      </g>
+      <path class="syr-spark" d="M14 37.5l1.7 4.1 4.1 1.7-4.1 1.7L14 49.1l-1.7-4.1-4.1-1.7 4.1-1.7z" fill="#f5b83d" stroke="#0b3d33" stroke-width=".8"/>
+    </svg>
+  </div></div>
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <header class="bar" id="bar">
+    <div class="bar-in">
+      <a class="brand" href="#top" aria-label="艾泽拉斯异常个体收容分级与精神结构长期不稳定组织，回到顶部">
+        <span class="glyph"><svg class="ic fill" aria-hidden="true"><use href="#ic-cross"/></svg></span>
+        <span class="bt"><b>艾泽拉斯异常个体收容站</b><span>Debuff 私有语音 · 当前药方 <b data-version>v2.1.7</b></span></span>
+      </a>
+      <nav class="radix-nav" id="radix-nav" aria-label="分类导航">
+        <div class="rn-list">
+          <button class="rn-trigger" data-menu="hall" aria-haspopup="true" aria-expanded="false">门诊大厅<svg class="ic chev" aria-hidden="true"><use href="#ic-chevron"/></svg></button>
+          <button class="rn-trigger" data-menu="pharmacy" aria-haspopup="true" aria-expanded="false">药房发药<svg class="ic chev" aria-hidden="true"><use href="#ic-chevron"/></svg></button>
+          <button class="rn-trigger" data-menu="ward" aria-haspopup="true" aria-expanded="false">语音病房<svg class="ic chev" aria-hidden="true"><use href="#ic-chevron"/></svg></button>
+          <button class="rn-trigger" data-menu="records" aria-haspopup="true" aria-expanded="false">病历档案<svg class="ic chev" aria-hidden="true"><use href="#ic-chevron"/></svg></button>
+          <button class="rn-trigger" data-menu="guide" aria-haspopup="true" aria-expanded="false">处方指引<svg class="ic chev" aria-hidden="true"><use href="#ic-chevron"/></svg></button>
+        </div>
+        <div class="rn-viewport" id="rn-viewport">
+          <div class="rn-panel" data-panel="hall">
+            <div class="rn-panel-head">门诊大厅</div>
+            <button class="rn-item" data-goto="hall" data-focus="#monitor"><span class="tile t-red"><svg class="ic" aria-hidden="true"><use href="#ic-activity"/></svg></span><span class="tx"><b>心电监护与诊断书</b><span>实时心率、剂量调节与确诊印章</span></span><svg class="ic go" aria-hidden="true"><use href="#ic-arrow-ur"/></svg></button>
+            <button class="rn-item" data-goto="hall" data-focus=".admission"><span class="tile t-green"><svg class="ic" aria-hidden="true"><use href="#ic-ticket"/></svg></span><span class="tx"><b>挂号窗口</b><span>三端选号直下，翻看背面化验单</span></span><svg class="ic go" aria-hidden="true"><use href="#ic-arrow-ur"/></svg></button>
+            <button class="rn-item" data-goto="ward" data-focus="#ward"><span class="tile t-violet"><svg class="ic" aria-hidden="true"><use href="#ic-syringe"/></svg></span><span class="tx"><b>语音病房</b><span>悬浮窗状态演示与开黑自测</span></span><svg class="ic go" aria-hidden="true"><use href="#ic-arrow-ur"/></svg></button>
+          </div>
+          <div class="rn-panel" data-panel="pharmacy">
+            <div class="rn-panel-head">药房发药</div>
+            <button class="rn-item" data-goto="pharmacy" data-os="win32-x64"><span class="tile t-green"><svg class="ic" aria-hidden="true"><use href="#ic-windows"/></svg></span><span class="tx"><b>Windows 一键安装版</b><span><span data-menu-size="win32-x64">免管理员 · 秒开</span></span></span><svg class="ic go" aria-hidden="true"><use href="#ic-arrow-ur"/></svg></button>
+            <button class="rn-item" data-goto="pharmacy" data-os="darwin-arm64"><span class="tile t-dark"><svg class="ic" aria-hidden="true"><use href="#ic-apple"/></svg></span><span class="tx"><b>macOS Apple Silicon</b><span><span data-menu-size="darwin-arm64">macOS 12+ · DMG 安装</span></span></span><svg class="ic go" aria-hidden="true"><use href="#ic-arrow-ur"/></svg></button>
+            <button class="rn-item" data-goto="pharmacy" data-os="android-apk"><span class="tile t-orange"><svg class="ic" aria-hidden="true"><use href="#ic-android"/></svg></span><span class="tx"><b>Android APK</b><span><span data-menu-size="android-apk">手机与平板通用 · 正式签名</span></span></span><svg class="ic go" aria-hidden="true"><use href="#ic-arrow-ur"/></svg></button>
+          </div>
+          <div class="rn-panel" data-panel="ward">
+            <div class="rn-panel-head">语音病房</div>
+            <button class="rn-item" data-goto="ward" data-focus="#ward"><span class="tile t-green"><svg class="ic" aria-hidden="true"><use href="#ic-activity"/></svg></span><span class="tx"><b>语音病房床位</b><span>会诊中 / 静养 / 隔离，点按切换</span></span><svg class="ic go" aria-hidden="true"><use href="#ic-arrow-ur"/></svg></button>
+            <button class="rn-item" data-goto="ward" data-focus="#symptom"><span class="tile t-red"><svg class="ic" aria-hidden="true"><use href="#ic-syringe"/></svg></span><span class="tx"><b>症状自测 · 阴暗病区</b><span>测测你的精神崩溃指数</span></span><svg class="ic go" aria-hidden="true"><use href="#ic-arrow-ur"/></svg></button>
+          </div>
+          <div class="rn-panel" data-panel="records">
+            <div class="rn-panel-head">病历档案</div>
+            <button class="rn-item" data-goto="records" data-filter="全部"><span class="tile t-dark"><svg class="ic" aria-hidden="true"><use href="#ic-clipboard"/></svg></span><span class="tx"><b>全部病历</b><span>历次药方调整完整记录</span></span><svg class="ic go" aria-hidden="true"><use href="#ic-arrow-ur"/></svg></button>
+            <button class="rn-item" data-goto="records" data-filter="新增"><span class="tile t-green"><svg class="ic" aria-hidden="true"><use href="#ic-cross"/></svg></span><span class="tx"><b>只看新增</b><span>新功能与新装扮</span></span><svg class="ic go" aria-hidden="true"><use href="#ic-arrow-ur"/></svg></button>
+            <button class="rn-item" data-goto="records" data-filter="优化"><span class="tile t-violet"><svg class="ic" aria-hidden="true"><use href="#ic-history"/></svg></span><span class="tx"><b>只看优化</b><span>体验、升级与提速打磨</span></span><svg class="ic go" aria-hidden="true"><use href="#ic-arrow-ur"/></svg></button>
+            <button class="rn-item" data-goto="records" data-filter="修复"><span class="tile t-orange"><svg class="ic" aria-hidden="true"><use href="#ic-shield"/></svg></span><span class="tx"><b>只看修复</b><span>已治愈的疑难杂症</span></span><svg class="ic go" aria-hidden="true"><use href="#ic-arrow-ur"/></svg></button>
+          </div>
+          <div class="rn-panel" data-panel="guide">
+            <div class="rn-panel-head">处方指引</div>
+            <button class="rn-item" data-goto="guide" data-focus="#steps"><span class="tile t-blue"><svg class="ic" aria-hidden="true"><use href="#ic-book"/></svg></span><span class="tx"><b>安装指引</b><span>Windows / macOS / Android 三步入院</span></span><svg class="ic go" aria-hidden="true"><use href="#ic-arrow-ur"/></svg></button>
+            <button class="rn-item" data-goto="guide" data-focus="#shortcuts"><span class="tile t-violet"><svg class="ic" aria-hidden="true"><use href="#ic-keyboard"/></svg></span><span class="tx"><b>医嘱速查 · 快捷键</b><span>闭麦、隔离、悬浮窗显隐</span></span><svg class="ic go" aria-hidden="true"><use href="#ic-arrow-ur"/></svg></button>
+            <button class="rn-item" data-goto="guide" data-focus="#verify" data-open-verify="1"><span class="tile t-green"><svg class="ic" aria-hidden="true"><use href="#ic-flask"/></svg></span><span class="tx"><b>化验单 · 校验命令</b><span>核对 SHA-256，防药被掉包</span></span><svg class="ic go" aria-hidden="true"><use href="#ic-arrow-ur"/></svg></button>
+          </div>
+          <button class="sheet-heart" id="sheet-heart"><svg aria-hidden="true"><use href="#ic-heart"/></svg>给主治医师送锦旗</button>
+        </div>
+      </nav>
+      <button class="heart" id="heart-btn" aria-label="给主治医师送锦旗" aria-pressed="false">
+        <svg aria-hidden="true"><use href="#ic-heart"/></svg>
+      </button>
+      <button class="cta magnetic" id="cta-admit"><svg class="ic" aria-hidden="true"><use href="#ic-cross"/></svg>立即入院</button>
+      <button class="menu-btn" id="menu-btn" aria-label="打开分类菜单" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="#ic-menu"/></svg></button>
+    </div>
   </header>
 
   <main>
-    <section class="hero" aria-labelledby="product">
-      <div class="sky" aria-hidden="true"><canvas></canvas></div>
-      <div class="intro">
-        <div class="release"><span data-version></span> · <time></time> · <span id="channel"></span></div>
-        <h1 id="product">Debuff</h1>
-        <p class="tagline">纯净无广告，会长纯手搓 · 魔兽开黑私有语音</p>
-        <div id="actions"></div>
-        <p class="notice"><svg aria-hidden="true"><use href="#lock"/></svg>支持账号密码跨端登录（首次需一次性邀请口令） · 同账号单端在线 · 内置自动检测更新</p>
+    <div class="hero" id="hero" data-view="hall">
+      <div class="crosses" id="crosses" aria-hidden="true"></div>
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow"><span class="cross" aria-hidden="true"></span>DEBUFF 私有语音终端 · 夜间高发监测中</span>
+          <h1 class="guild-title" aria-label="艾泽拉斯异常个体收容分级与精神结构长期不稳定组织">
+            <span class="t-line">艾泽拉斯异常个体</span>
+            <span class="t-line accent">收容分级与精神结构</span>
+            <span class="t-line red">长期不稳定组织</span>
+          </h1>
+        </div>
+        <div class="hero-side">
+          <span class="release"><span>药方版本</span><b data-version>v2.1.7</b><span aria-hidden="true">·</span><time data-date>2026-12-29</time><span class="dot" aria-hidden="true"></span><b id="channel">稳定版</b></span>
+          <p class="tagline">专治<b>魔兽开黑无语音</b>的公会私有语音。纯净无广告，主治医师（会长）纯手搓——挂个号，领药（客户端），今晚准时入院会诊。</p>
+          <div class="hero-actions">
+            <span id="hero-download"></span>
+            <button type="button" class="hero-all" id="hero-all">三端药房</button>
+          </div>
+          <p class="notice"><svg class="ic" aria-hidden="true"><use href="#ic-lock"/></svg><span>入院须知：账号密码跨端登录（首次需一次性邀请口令） · 同账号单端在线 · 内置自动复诊（静默检测更新）</span></p>
+        </div>
+      </div>
+      <div class="hero-ecg" aria-hidden="true">
+        <svg viewBox="0 0 1200 54" preserveAspectRatio="none">
+          <path class="base" d="M0 27 H150 l10-14 12 26 10-12 H330 l10-14 12 26 10-12 H510 l10-14 12 26 10-12 H690 l10-14 12 26 10-12 H870 l10-14 12 26 10-12 H1050 l10-14 12 26 10-12 H1200"/>
+          <path class="live" d="M0 27 H150 l10-14 12 26 10-12 H330 l10-14 12 26 10-12 H510 l10-14 12 26 10-12 H690 l10-14 12 26 10-12 H870 l10-14 12 26 10-12 H1050 l10-14 12 26 10-12 H1200"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="view-head" data-view="ward">
+      <div class="heading">
+        <h2><span class="tag" style="background:var(--violet)"><svg class="ic" aria-hidden="true"><use href="#ic-syringe"/></svg></span>语音病房 · 床位与自测</h2>
+        <span class="sub">先查床体验悬浮窗状态同步，再到右侧测测今日精神状态</span>
+      </div>
+    </div>
+
+    <div class="bento">
+      <!-- 心电监护 + 诊断书 -->
+      <div class="monitor reveal" id="monitor" data-view="hall" aria-label="心电监护与诊断书">
+        <div class="mon-head">
+          <span class="live" aria-hidden="true"></span>心电监护 · 语音病房实时监测
+          <span class="hint">把鼠标凑近监护仪，心率会加速</span>
+          <div class="toggle-wrap">
+            <button class="big-toggle" id="monitor-toggle" role="switch" aria-checked="true" aria-label="心电监测开关">
+              <span class="mark" aria-hidden="true"></span>
+              <span class="knob"><svg class="ic" aria-hidden="true"><use href="#ic-activity"/></svg></span>
+            </button>
+            <span>心电监测</span>
+          </div>
+        </div>
+        <div class="mon-main">
+          <div class="ecg-box"><canvas id="ecg" aria-hidden="true"></canvas></div>
+          <div class="bpm-box">
+            <div class="bpm-ring">
+              <svg class="ring" viewBox="0 0 76 76" aria-hidden="true">
+                <circle class="track" cx="38" cy="38" r="32"/>
+                <circle class="arc" id="bpm-arc" cx="38" cy="38" r="32"/>
+              </svg>
+              <svg class="heart-ic" id="bpm-heart" aria-hidden="true"><use href="#ic-heart"/></svg>
+            </div>
+            <div class="bpm-num"><span id="bpm-num">72</span><small> BPM</small></div>
+            <div class="bpm-state" id="bpm-state">静息状态 · 波形平稳</div>
+          </div>
+        </div>
+        <div class="diag">
+          <div class="d-label">诊 断 书 · 阴暗癫狂鉴定 · DIAGNOSIS</div>
+          <p class="d-text"><span id="diag-text"></span><span class="caret" aria-hidden="true"></span></p>
+          <div class="stamp" id="stamp" aria-hidden="true">确诊<br>癫狂</div>
+        </div>
+        <div class="mon-controls">
+          <label class="dose">用药剂量
+            <input type="range" id="dose-range" min="0" max="100" value="30" aria-label="调整用药剂量，影响心电幅度">
+            <span class="dose-val" id="dose-val">30%</span>
+          </label>
+          <span class="spacer"></span>
+          <button class="btn btn-ghost magnetic" id="stamp-btn"><svg class="ic" aria-hidden="true"><use href="#ic-shield"/></svg>盖章确认</button>
+          <button class="btn btn-light magnetic" id="diag-btn"><svg class="ic" aria-hidden="true"><use href="#ic-stetho"/></svg>重新诊断</button>
+        </div>
       </div>
 
-      <figure class="stage-showcase" aria-label="游戏语音悬浮窗示意">
-        <div class="overlay-demo">
-          <div class="member speaking">
-            <div class="orb"><i></i></div>
-            <span class="status"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>正在说话</span>
-          </div>
-          <div class="member muted">
-            <div class="orb"><i></i></div>
-            <span class="status" role="img" aria-label="闭麦"><svg aria-hidden="true"><use href="#mic-off"/></svg></span>
-          </div>
-          <div class="member deafened">
-            <div class="orb"><i></i></div>
-            <span class="status" role="img" aria-label="闭耳机"><svg aria-hidden="true"><use href="#ear-off"/></svg></span>
+      <!-- 挂号窗口 -->
+      <div class="card admission reveal" data-view="hall" aria-label="挂号窗口，选择平台下载">
+        <div class="card-head">
+          <span class="tag"><svg class="ic" aria-hidden="true"><use href="#ic-ticket"/></svg></span>
+          <div><h3>挂号窗口</h3><p>选好科室（平台），直接领药回家</p></div>
+          <span class="hint">三端开放挂号<br>拖动手柄可调序</span>
+        </div>
+        <div class="plist" id="plist"><div class="skeleton" aria-hidden="true"></div><div class="skeleton" aria-hidden="true"></div><div class="skeleton" aria-hidden="true"></div><p class="skel-note">护士正在核对药方…</p></div>
+        <div class="ticket-wrap">
+          <div class="ticket" id="admission-ticket">
+            <div class="ticket-face front">
+              <div class="t-label">挂 号 单 · ADMISSION</div>
+              <p class="fname mono" id="sel-file"></p>
+              <span id="sel-download"></span>
+            </div>
+            <div class="ticket-face back">
+              <div class="t-label">化 验 单 · SHA-256</div>
+              <p class="hash-sm mono" id="sel-hash"></p>
+              <button class="copy" id="sel-hash-copy" style="margin:0"><svg class="ic" aria-hidden="true"><use href="#ic-copy"/></svg><span>复制校验值</span></button>
+            </div>
           </div>
         </div>
-        <div class="feature-strip" aria-hidden="true">
-          <span class="pill-gold"><svg><use href="#crown"/></svg>四级公会权限</span>
-          <span class="pill-crimson"><i></i>红白医疗 / 职业标识</span>
-        </div>
-        <figcaption>游戏悬浮窗与语音状态示意 · 非真实成员</figcaption>
-      </figure>
-    </section>
+        <button class="flip-btn" id="flip-btn" aria-pressed="false">翻看背面化验单 ⟳</button>
+      </div>
 
-    <section id="download">
-      <h2><svg aria-hidden="true"><use href="#get"/></svg>客户端下载</h2>
-      <div id="packages"></div>
-      <details id="verify" class="glass">
-        <summary><svg aria-hidden="true"><use href="#terminal"/></svg>文件校验命令<svg class="arrow" aria-hidden="true"><use href="#chevron"/></svg></summary>
+      <!-- 病房床位 -->
+      <div class="card ward reveal" id="ward" data-view="ward" aria-label="病房床位与语音状态演示">
+        <div class="card-head">
+          <span class="tag"><svg class="ic" aria-hidden="true"><use href="#ic-activity"/></svg></span>
+          <div><h3>语音病房 · 床位一览</h3><p>点任意床位切换状态：会诊中 / 静养 / 隔离</p></div>
+          <span class="hint">悬浮窗状态<br>实时同步示意</span>
+        </div>
+        <div class="beds" id="beds"></div>
+        <div class="waveform live" id="waveform" aria-hidden="true"></div>
+        <div class="ward-controls">
+          <button class="p-btn" id="p-prev" aria-label="查上一张床"><svg class="ic fill" aria-hidden="true"><use href="#ic-prev"/></svg></button>
+          <button class="p-btn play" id="p-play" aria-label="暂停会诊演示" aria-pressed="true"><svg class="ic fill" aria-hidden="true"><use href="#ic-pause" id="p-play-icon"/></svg></button>
+          <button class="p-btn" id="p-next" aria-label="查下一张床"><svg class="ic fill" aria-hidden="true"><use href="#ic-next"/></svg></button>
+          <span class="wc-note" id="ward-note">01 床正在发言，心电活跃</span>
+        </div>
+      </div>
+
+      <!-- 症状自测 -->
+      <div class="card symptom reveal" id="symptom" data-view="ward" aria-label="症状自测">
+        <div class="card-head">
+          <span class="tag"><svg class="ic" aria-hidden="true"><use href="#ic-syringe"/></svg></span>
+          <div><h3>症状自测 · 阴暗病区</h3><p>点选你中招的症状，测测精神崩溃指数</p></div>
+        </div>
+        <div class="sym-grid" id="sym-grid"></div>
+        <div class="gauge">
+          <div class="gauge-top">
+            <span class="g-num"><span id="gauge-num">0</span><small> / 100</small></span>
+            <span class="g-label" id="gauge-label">尚未自测，先点症状</span>
+          </div>
+          <div class="gauge-bar"><i id="gauge-fill"></i></div>
+          <div class="gauge-scale"><span>健康</span><span>阴暗</span><span>癫狂</span><span>精神崩溃</span></div>
+        </div>
+        <button class="pill-btn magnetic" id="pill-btn">
+          <span class="capsule-ic" aria-hidden="true"></span><span id="pill-label">服用 Debuff · 一次见效</span>
+        </button>
+      </div>
+    </div>
+
+    <section class="sec reveal" id="download" data-view="pharmacy">
+      <div class="heading">
+        <h2><span class="tag" style="background:var(--red)"><svg class="ic" aria-hidden="true"><use href="#ic-pill"/></svg></span>药房发药 · 客户端下载</h2>
+        <span class="sub">三端客户端任选其一，文件大小（剂量）与 SHA-256 校验值（成分表）如下</span>
+      </div>
+      <div class="packages" id="packages"><div class="skeleton" aria-hidden="true"></div><div class="skeleton" aria-hidden="true"></div><div class="skeleton" aria-hidden="true"></div></div>
+      <details class="card verify" id="verify">
+        <summary><svg class="ic" aria-hidden="true"><use href="#ic-flask"/></svg>化验单 · 文件校验命令<svg class="ic arrow" aria-hidden="true"><use href="#ic-chevron"/></svg></summary>
         <div class="verify-body">
           <div class="switch" id="shell" role="group" aria-label="校验环境">
+            <span class="thumb" aria-hidden="true"></span>
             <button data-os="win32-x64">PowerShell</button><button data-os="darwin-arm64">macOS</button><button data-os="android-apk">Android</button>
           </div>
-          <p>在安装包所在目录执行命令，核对输出与上方 SHA-256 是否一致。</p>
-          <div class="command"><code></code><button class="copy"><svg aria-hidden="true"><use href="#copy"/></svg>复制命令</button></div>
+          <p>在安装包所在目录执行命令，核对输出与药房成分表的 SHA-256 是否一致——对不上说明药被人掉包了，千万别吃。</p>
+          <div class="command"><code class="mono" id="verify-code"></code><button class="copy" data-copy-target="verify-code" data-copy-label="命令"><svg class="ic" aria-hidden="true"><use href="#ic-copy"/></svg><span>复制命令</span></button></div>
         </div>
       </details>
     </section>
 
-    <section id="changelog">
+    <section class="sec reveal" id="changelog" data-view="records">
       <div class="heading">
-        <h2><svg aria-hidden="true"><use href="#history"/></svg>版本更新说明</h2>
+        <h2><span class="tag" style="background:var(--emerald)"><svg class="ic" aria-hidden="true"><use href="#ic-clipboard"/></svg></span>病历档案 · 版本更新说明</h2>
+        <span class="sub">历次药方调整、体验打磨与问题治愈记录</span>
         <div class="switch" id="filters" role="group" aria-label="按类型筛选">
+          <span class="thumb" aria-hidden="true"></span>
           <button aria-pressed="true">全部</button><button>新增</button><button>优化</button><button>修复</button>
         </div>
       </div>
-      <div id="timeline" aria-live="polite"></div>
+      <div class="card timeline-card"><div id="timeline" aria-live="polite"><div class="skeleton" aria-hidden="true"></div><p class="skel-note">正在调取病历档案…</p></div></div>
     </section>
 
-    <section id="guide">
+    <section class="sec reveal" id="guide" data-view="guide">
       <div class="heading">
-        <h2><svg aria-hidden="true"><use href="#book"/></svg>安装指引</h2>
+        <h2><span class="tag" style="background:var(--deep)"><svg class="ic" aria-hidden="true"><use href="#ic-book"/></svg></span>处方指引 · 安装步骤</h2>
         <div class="switch" id="system" role="group" aria-label="安装平台">
+          <span class="thumb" aria-hidden="true"></span>
           <button data-os="win32-x64">Windows</button><button data-os="darwin-arm64">macOS</button><button data-os="android-apk">Android</button>
         </div>
       </div>
-      <div class="glass steps">
+      <div class="card steps" id="steps">
         <ol id="win32-x64">
           <li>下载 Windows 一键安装版（免管理员权限，可自选安装盘符，秒开），核对文件大小与 SHA-256 后双击安装运行。</li>
           <li>若遇 Defender SmartScreen 蓝框，仅在确认来源可信且校验一致后，选择「更多信息 → 仍要运行」。</li>
@@ -135,7 +342,7 @@
         <ol id="darwin-arm64" hidden>
           <li>下载并校验 DMG，打开后将客户端拖入「应用程序」。</li>
           <li>从「应用程序」启动。仅在确认来源可信、校验一致且遇到隔离提示时，才在终端执行以下命令。它会递归清除该应用的所有扩展属性，包括隔离标记。
-            <div class="command"><code>xattr -cr /Applications/Debuff.app</code><button class="copy"><svg aria-hidden="true"><use href="#copy"/></svg>复制命令</button></div>
+            <div class="command"><code class="mono" id="xattr-code">xattr -cr /Applications/Debuff.app</code><button class="copy" data-copy-target="xattr-code" data-copy-label="命令"><svg class="ic" aria-hidden="true"><use href="#ic-copy"/></svg><span>复制命令</span></button></div>
           </li>
           <li>按系统提示授权麦克风，或在系统隐私设置的「麦克风」中开启权限。新成员凭一次性邀请口令注册账号，已有账号直接用用户名密码跨端登录。</li>
         </ol>
@@ -145,20 +352,25 @@
           <li>首次打开请允许麦克风与通知权限（用于切后台语音保活）；新成员凭一次性邀请口令注册，已有账号可直接用户名密码跨端登录。</li>
         </ol>
       </div>
-      <div class="glass shortcuts">
-        <h3><svg aria-hidden="true"><use href="#keyboard"/></svg>快捷键速查</h3>
+      <div class="card shortcuts" id="shortcuts">
+        <h3><svg class="ic" aria-hidden="true"><use href="#ic-keyboard"/></svg>医嘱速查 · 快捷键</h3>
         <dl>
-          <div><dt>拖动悬浮窗</dt><dd><kbd>Win: Alt+左键</kbd><kbd>Mac: Option+F8</kbd></dd></div>
-          <div><dt>闭麦</dt><dd><kbd>Ctrl+Alt+M</kbd><kbd>Cmd+Option+M</kbd></dd></div>
-          <div><dt>闭耳机</dt><dd><kbd>Ctrl+Alt+D</kbd><kbd>Cmd+Option+D</kbd></dd></div>
-          <div><dt>显隐悬浮窗</dt><dd><kbd>Ctrl+Alt+O</kbd><kbd>Cmd+Option+O</kbd></dd></div>
+          <div><dt>拖动悬浮窗</dt><dd><kbd class="win-key">Win: Alt+左键</kbd><kbd class="mac-key">Mac: Option+F8</kbd></dd></div>
+          <div><dt>闭麦（静养）</dt><dd><kbd class="win-key">Ctrl+Alt+M</kbd><kbd class="mac-key">Cmd+Option+M</kbd></dd></div>
+          <div><dt>闭耳机（隔离）</dt><dd><kbd class="win-key">Ctrl+Alt+D</kbd><kbd class="mac-key">Cmd+Option+D</kbd></dd></div>
+          <div><dt>显隐悬浮窗</dt><dd><kbd class="win-key">Ctrl+Alt+O</kbd><kbd class="mac-key">Cmd+Option+O</kbd></dd></div>
         </dl>
       </div>
     </section>
   </main>
+
   <footer>
-    <div>Debuff · 版本发布站<p>仅用于客户端下载与更新日志 · 无广告 · 无追踪 · debuff.ningye.win</p></div>
-    <div><span data-version></span> · <time></time></div>
+    <div>
+      <span class="f-title">艾泽拉斯异常个体收容分级与精神结构长期不稳定组织</span> · Debuff 版本发布站
+      <p>本终端仅用于客户端下载与更新日志 · 无广告 · 无追踪 · debuff.ningye.win</p>
+      <p>温馨提示：本页诊断纯属娱乐，真正的病请去正规医院；开黑的瘾，请来这里治。</p>
+    </div>
+    <div class="mono">药方 <span data-version>v2.1.7</span> · <time data-date>2026-12-29</time></div>
   </footer>
   <div id="toast" role="status" aria-live="polite"></div>
 </body>

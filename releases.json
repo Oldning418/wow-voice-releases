@@ -1,23 +1,23 @@
 {
   "_hostNote": "发布时将各平台的 downloadUrl 填为 GitHub Releases、R2 或 dl.ningye.win 的真实 HTTPS 文件直链。留空时显示「下载链接待挂载」。如需直接预览同步更新，请将本文件内容同步到 app.js 的 fallback。跨域托管请配置附件下载响应头，允许跨域 HEAD 请求可启用失效链接提示。",
-  "latest": "2.1.7",
+  "latest": "2.2.0",
   "channel": "stable",
   "platforms": {
     "win32-x64": {
       "name": "Windows x64",
-      "file": "wow-voice-win-x64-setup-2.1.7.exe",
+      "file": "wow-voice-win-x64-setup-2.2.0.exe",
       "requirements": "Windows 10 / 11 · x64 一键安装版（免管理员 · 秒开）",
-      "bytes": 112974782,
-      "sha256": "97dac113a444b092a2b00ae382fef0e4c812c721246b37000a3888759f9a1de3",
-      "downloadUrl": "https://nyx-594a.obs.cn-north-4.myhuaweicloud.com/releases/v2.1.7/wow-voice-win-x64-setup-2.1.7.exe"
+      "bytes": 113164089,
+      "sha256": "7340de8d79b863d5090fda464f9f887b570093276f02aeb3ff28f392a56de5b8",
+      "downloadUrl": "https://nyx-594a.obs.cn-north-4.myhuaweicloud.com/releases/v2.2.0/wow-voice-win-x64-setup-2.2.0.exe"
     },
     "darwin-arm64": {
       "name": "macOS Apple Silicon",
-      "file": "wow-voice-2.1.7-arm64.dmg",
+      "file": "wow-voice-2.2.0-arm64.dmg",
       "requirements": "macOS 12+ · Apple Silicon",
-      "bytes": 140493349,
-      "sha256": "619f891aff1fd14365126ba508b97153561ec80b7851f17117554e41782a3ae1",
-      "downloadUrl": "https://nyx-594a.obs.cn-north-4.myhuaweicloud.com/releases/v2.1.7/wow-voice-2.1.7-arm64.dmg"
+      "bytes": 140760202,
+      "sha256": "57cc8b2401ff10fa3c0dce14844c233abdac2ba9474cf0f48468a03587ff781c",
+      "downloadUrl": "https://nyx-594a.obs.cn-north-4.myhuaweicloud.com/releases/v2.2.0/wow-voice-2.2.0-arm64.dmg"
     },
     "android-apk": {
       "name": "Android APK",
@@ -29,6 +29,32 @@
     }
   },
   "releases": [
+    {
+      "version": "2.2.0",
+      "date": "2026-12-30",
+      "changes": [
+        [
+          "新增",
+          "全新 4 号主题美术焕新与「摸鱼 · 闲聊频道」（5 人闲聊独立频道）：上线入院封面、五人酒馆 Veo 动态无缝循环侧栏视频、全套光学饱满缩放螺旋眼图标，窗口标题升级为「艾泽拉斯异常个体收容站」。"
+        ],
+        [
+          "新增",
+          "发布站（debuff.ningye.win）全面焕新为翡翠浅色主题「艾泽拉斯异常个体收容站」，新增五视图导览、心电监护互动、3D 挂号/化验单翻卡、语音病房演示与三端一键校验指引。"
+        ],
+        [
+          "修复",
+          "彻底修复 Windows 任务栏白纸图标与系统托盘图标过小发糊问题：快捷方式图标同步新增引用保护集绝不误删仍在使用的图标，托盘与主窗直连多分辨率原生 ICO；补齐主窗全局「减弱动态效果」兜底与触控端 hover 粘滞修复。"
+        ],
+        [
+          "优化",
+          "统一全端 7 处危险徽章与按钮色源至 --badge-danger / --danger，恢复聊天与私信输入框全局高对比焦点环，登录按钮新增按压反馈，官网小字对比度全面达 WCAG AA 标准。"
+        ],
+        [
+          "安全",
+          "服务端同步平滑升级（零踢人热交接）：state / 聊天历史 / 私聊 / 流量账本四处装载全部升级为先读判错 + 严格 JSON 重复键/禁键校验 + 拒写保护，加固聊天附件配额记账、邀请码一次性消费与热点状态异步防抖落盘（162 项双平台回归测试全绿）。"
+        ]
+      ]
+    },
     {
       "version": "2.1.7",
       "date": "2026-12-29",

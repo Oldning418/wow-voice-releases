@@ -1,26 +1,25 @@
-'use strict';
+"use strict";
 
-// 离线副本与 releases.json 同步。通过站点访问时优先读取 JSON。
 const fallback = {
   "_hostNote": "发布时将各平台的 downloadUrl 填为 GitHub Releases、R2 或 dl.ningye.win 的真实 HTTPS 文件直链。留空时显示「下载链接待挂载」。如需直接预览同步更新，请将本文件内容同步到 app.js 的 fallback。跨域托管请配置附件下载响应头，允许跨域 HEAD 请求可启用失效链接提示。",
-  "latest": "2.1.7",
+  "latest": "2.2.0",
   "channel": "stable",
   "platforms": {
     "win32-x64": {
       "name": "Windows x64",
-      "file": "wow-voice-win-x64-setup-2.1.7.exe",
+      "file": "wow-voice-win-x64-setup-2.2.0.exe",
       "requirements": "Windows 10 / 11 · x64 一键安装版（免管理员 · 秒开）",
-      "bytes": 112974782,
-      "sha256": "97dac113a444b092a2b00ae382fef0e4c812c721246b37000a3888759f9a1de3",
-      "downloadUrl": "https://nyx-594a.obs.cn-north-4.myhuaweicloud.com/releases/v2.1.7/wow-voice-win-x64-setup-2.1.7.exe"
+      "bytes": 113164089,
+      "sha256": "7340de8d79b863d5090fda464f9f887b570093276f02aeb3ff28f392a56de5b8",
+      "downloadUrl": "https://nyx-594a.obs.cn-north-4.myhuaweicloud.com/releases/v2.2.0/wow-voice-win-x64-setup-2.2.0.exe"
     },
     "darwin-arm64": {
       "name": "macOS Apple Silicon",
-      "file": "wow-voice-2.1.7-arm64.dmg",
+      "file": "wow-voice-2.2.0-arm64.dmg",
       "requirements": "macOS 12+ · Apple Silicon",
-      "bytes": 140493349,
-      "sha256": "619f891aff1fd14365126ba508b97153561ec80b7851f17117554e41782a3ae1",
-      "downloadUrl": "https://nyx-594a.obs.cn-north-4.myhuaweicloud.com/releases/v2.1.7/wow-voice-2.1.7-arm64.dmg"
+      "bytes": 140760202,
+      "sha256": "57cc8b2401ff10fa3c0dce14844c233abdac2ba9474cf0f48468a03587ff781c",
+      "downloadUrl": "https://nyx-594a.obs.cn-north-4.myhuaweicloud.com/releases/v2.2.0/wow-voice-2.2.0-arm64.dmg"
     },
     "android-apk": {
       "name": "Android APK",
@@ -32,6 +31,32 @@ const fallback = {
     }
   },
   "releases": [
+    {
+      "version": "2.2.0",
+      "date": "2026-12-30",
+      "changes": [
+        [
+          "新增",
+          "全新 4 号主题美术焕新与「摸鱼 · 闲聊频道」（5 人闲聊独立频道）：上线入院封面、五人酒馆 Veo 动态无缝循环侧栏视频、全套光学饱满缩放螺旋眼图标，窗口标题升级为「艾泽拉斯异常个体收容站」。"
+        ],
+        [
+          "新增",
+          "发布站（debuff.ningye.win）全面焕新为翡翠浅色主题「艾泽拉斯异常个体收容站」，新增五视图导览、心电监护互动、3D 挂号/化验单翻卡、语音病房演示与三端一键校验指引。"
+        ],
+        [
+          "修复",
+          "彻底修复 Windows 任务栏白纸图标与系统托盘图标过小发糊问题：快捷方式图标同步新增引用保护集绝不误删仍在使用的图标，托盘与主窗直连多分辨率原生 ICO；补齐主窗全局「减弱动态效果」兜底与触控端 hover 粘滞修复。"
+        ],
+        [
+          "优化",
+          "统一全端 7 处危险徽章与按钮色源至 --badge-danger / --danger，恢复聊天与私信输入框全局高对比焦点环，登录按钮新增按压反馈，官网小字对比度全面达 WCAG AA 标准。"
+        ],
+        [
+          "安全",
+          "服务端同步平滑升级（零踢人热交接）：state / 聊天历史 / 私聊 / 流量账本四处装载全部升级为先读判错 + 严格 JSON 重复键/禁键校验 + 拒写保护，加固聊天附件配额记账、邀请码一次性消费与热点状态异步防抖落盘（162 项双平台回归测试全绿）。"
+        ]
+      ]
+    },
     {
       "version": "2.1.7",
       "date": "2026-12-29",
@@ -439,387 +464,1791 @@ const fallback = {
   ]
 };
 
-const $ = selector => document.querySelector(selector);
-const $$ = selector => document.querySelectorAll(selector);
-const PLATFORM_ORDER = ['win32-x64', 'darwin-arm64', 'android-apk'];
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.prototype.slice.call((r || document).querySelectorAll(s));
+const ORDER = ["win32-x64", "darwin-arm64", "android-apk"];
+const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const finePointer = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
 const preferred = /Android/i.test(navigator.userAgent)
-  ? 'android-apk'
+  ? "android-apk"
   : /Macintosh/i.test(navigator.userAgent)
-    ? 'darwin-arm64'
-    : 'win32-x64';
-function platformIcon(os) {
-  return os === 'win32-x64' ? 'windows' : os === 'darwin-arm64' ? 'apple' : 'android';
-}
+    ? "darwin-arm64"
+    : "win32-x64";
 
-function element(tag, className, label) {
-  const node = document.createElement(tag);
-  if (className) node.className = className;
-  if (label !== undefined) node.textContent = label;
-  return node;
-}
+const SHORT_NAME = {
+  "win32-x64": "Windows 版",
+  "darwin-arm64": "macOS 版",
+  "android-apk": "Android 版"
+};
+const BED_LABEL = {
+  "win32-x64": "一号诊室",
+  "darwin-arm64": "二号诊室",
+  "android-apk": "移动巡诊"
+};
 
-function icon(id) {
-  const svg = $('.notice svg').cloneNode(true);
-  svg.firstElementChild.setAttribute('href', '#' + id);
-  return svg;
+function iconId(os) {
+  return os === "win32-x64" ? "ic-windows" : os === "darwin-arm64" ? "ic-apple" : "ic-android";
 }
-
-let toastTimeout;
-function notify(message) {
-  const toast = $('#toast');
-  toast.textContent = message;
-  toast.classList.add('visible');
-  clearTimeout(toastTimeout);
-  toastTimeout = setTimeout(() => toast.classList.remove('visible'), 3200);
+function osCls(os) {
+  return os === "win32-x64" ? "win" : os === "darwin-arm64" ? "mac" : "and";
 }
-
-async function copyText(node, label) {
+function el(tag, cls, text) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = text;
+  return n;
+}
+function svgIcon(id, cls) {
+  const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  s.setAttribute("class", "ic" + (cls ? " " + cls : ""));
+  s.setAttribute("aria-hidden", "true");
+  const u = document.createElementNS("http://www.w3.org/2000/svg", "use");
+  u.setAttribute("href", "#" + id);
+  s.appendChild(u);
+  return s;
+}
+function safeVibrate(pattern) {
   try {
-    await navigator.clipboard.writeText(node.textContent);
-  } catch {
-    const range = document.createRange();
-    range.selectNodeContents(node);
-    const selection = window.getSelection();
-    selection.removeAllRanges();
-    selection.addRange(range);
-    try {
-      if (!document.execCommand('copy')) throw new Error();
-      selection.removeAllRanges();
-    } catch {
-      notify('已选中文字，请使用系统复制功能');
-      return;
+    if (navigator.vibrate && navigator.userActivation && navigator.userActivation.hasBeenActive) {
+      navigator.vibrate(pattern);
+    }
+  } catch (e) {}
+}
+
+/* ---------- toast / copy morph / particles ---------- */
+let toastTimer;
+function notify(msg) {
+  const t = $("#toast");
+  if (!t) return;
+  t.classList.remove("visible");
+  void t.offsetWidth;
+  t.textContent = msg;
+  t.classList.add("visible");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.classList.remove("visible"); }, 3400);
+}
+function burst(host, glyphs, count, dist) {
+  if (reduced || !host) return;
+  count = Math.min(count || 12, 16);
+  for (let i = 0; i < count; i++) {
+    const p = el("span", "particle", glyphs[i % glyphs.length]);
+    p.style.fontSize = (11 + Math.random() * 9) + "px";
+    host.appendChild(p);
+    const ang = (i / count) * Math.PI * 2 + Math.random() * .55;
+    const d = (dist || 52) + Math.random() * 34;
+    const dx = Math.cos(ang) * d;
+    const dy = Math.sin(ang) * d * .72 - 30;
+    const rot = Math.random() * 260 - 130;
+    const fall = 34 + Math.random() * 36;
+    const anim = p.animate([
+      { transform: "translate(-50%,-50%) scale(.5) rotate(0deg)", opacity: 1, offset: 0 },
+      { transform: `translate(calc(-50% + ${dx * .82}px),calc(-50% + ${dy}px)) scale(1.18) rotate(${rot * .62}deg)`, opacity: 1, offset: .48 },
+      { transform: `translate(calc(-50% + ${dx}px),calc(-50% + ${dy + fall}px)) scale(.82) rotate(${rot}deg)`, opacity: 0, offset: 1 }
+    ], { duration: 780 + Math.random() * 360, easing: "cubic-bezier(.22,1,.36,1)" });
+    anim.onfinish = () => { p.remove(); };
+  }
+}
+function pop(node, scale) {
+  if (reduced || !node || !node.animate) return;
+  node.animate([
+    { transform: "scale(1)" },
+    { transform: `scale(${scale || 1.12})`, offset: .38 },
+    { transform: "scale(.97)", offset: .68 },
+    { transform: "scale(1)" }
+  ], { duration: 460, easing: "cubic-bezier(.34,1.56,.64,1)" });
+}
+function copyText(text, label, btn) {
+  function done() {
+    notify(label + "已复制，化验结果无误");
+    if (btn) {
+      const span = btn.querySelector("span");
+      const use = btn.querySelector("use");
+      const old = span ? span.textContent : "";
+      btn.classList.add("done");
+      if (use) use.setAttribute("href", "#ic-check");
+      if (span) span.textContent = "已复制";
+      pop(btn, 1.1);
+      burst(btn, ["✚", "✓"], 7, 36);
+      setTimeout(() => {
+        btn.classList.remove("done");
+        if (use) use.setAttribute("href", "#ic-copy");
+        if (span) span.textContent = old;
+      }, 1900);
     }
   }
-  notify(label + '已复制');
-}
-
-function directUrl(value) {
-  if (typeof value !== 'string' || value.length > 2048 ||
-      !/^https:\/\/[^/\\\s@?#]+(?:[/?#]|$)/i.test(value) ||
-      /[\\\x00-\x20\x7f\u202a-\u202e\u2066-\u2069]|%(?:0a|0d|00)/i.test(value)) return '';
-  try {
-    const url = new URL(value);
-    return url.username || url.password ? '' : url.href;
-  } catch {
-    return '';
+  function fallbackCopy() {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      if (!document.execCommand("copy")) throw new Error();
+      done();
+    } catch (e) {
+      notify("复制失败，请长按或手动选中复制");
+    }
+    ta.remove();
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done, fallbackCopy);
+  } else {
+    fallbackCopy();
   }
 }
 
-// 仅在点击时探测。部分跨域文件托管不允许 HEAD，此时保留浏览器原生下载。
-async function checkDownload(event) {
+/* ---------- NumberFlow（默认直接显示真实数值，避免 000.0 假加载） ---------- */
+function numberFlow(text) {
+  const wrap = el("span", "nf");
+  wrap.setAttribute("aria-label", text);
+  String(text).split("").forEach((ch) => {
+    if (/\d/.test(ch)) {
+      const d = el("span", "d");
+      d.setAttribute("aria-hidden", "true");
+      const strip = el("span", "strip");
+      for (let n = 0; n <= 9; n++) strip.appendChild(el("span", "", String(n)));
+      strip.dataset.target = ch;
+      strip.style.transform = `translateY(-${ch}em)`;
+      d.appendChild(strip);
+      wrap.appendChild(d);
+    } else {
+      const s = el("span", "", ch);
+      s.setAttribute("aria-hidden", "true");
+      wrap.appendChild(s);
+    }
+  });
+  return wrap;
+}
+function rollNumbers(root) {
+  $$(".nf .strip", root || document).forEach((strip) => {
+    strip.style.transform = `translateY(-${strip.dataset.target}em)`;
+  });
+}
+function countTo(node, target, dur) {
+  if (reduced) { node.textContent = String(target); return; }
+  const start = performance.now();
+  const from = Number(node.textContent) || 0;
+  (function tick(now) {
+    const t = Math.min(1, (now - start) / (dur || 750));
+    const e = 1 - Math.pow(1 - t, 3) + Math.sin(t * Math.PI) * .04 * (1 - t);
+    node.textContent = String(Math.round(from + (target - from) * e));
+    if (t < 1) requestAnimationFrame(tick);
+  })(start);
+}
+
+/* ---------- segmented switch (spring thumb) ---------- */
+function switchGroup(sel, initial, render) {
+  const box = $(sel);
+  const buttons = $$("button", box);
+  const thumb = $(".thumb", box);
+  function move(btn) {
+    if (!btn || !thumb) return;
+    thumb.style.width = btn.offsetWidth + "px";
+    thumb.style.transform = `translateX(${btn.offsetLeft}px)`;
+    if (!reduced) {
+      box.classList.add("moving");
+      clearTimeout(box._moveT);
+      box._moveT = setTimeout(() => { box.classList.remove("moving"); }, 300);
+    }
+  }
+  function choose(value) {
+    buttons.forEach((b) => {
+      const on = (b.dataset.os || b.textContent) === value;
+      b.setAttribute("aria-pressed", String(on));
+      if (on) requestAnimationFrame(() => move(b));
+    });
+    render(value);
+  }
+  buttons.forEach((b) => {
+    b.addEventListener("click", () => choose(b.dataset.os || b.textContent));
+  });
+  window.addEventListener("resize", () => {
+    const on = buttons.find((b) => b.getAttribute("aria-pressed") === "true");
+    if (on) move(on);
+  });
+  choose(initial);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      const on = buttons.find((b) => b.getAttribute("aria-pressed") === "true");
+      if (on) move(on);
+    });
+  }
+  return choose;
+}
+
+/* ---------- downloads ---------- */
+function directUrl(value) {
+  if (
+    typeof value !== "string" ||
+    value.length > 2048 ||
+    !/^https:\/\/[^/\\\s@?#]+(?:[/?#]|$)/i.test(value) ||
+    /[\\\x00-\x20\x7f\u202a-\u202e\u2066-\u2069]|%(?:0a|0d|00)/i.test(value)
+  ) return "";
+  try {
+    const u = new URL(value);
+    return (u.username || u.password) ? "" : u.href;
+  } catch (e) {
+    return "";
+  }
+}
+function checkDownload(event) {
   const link = event.currentTarget;
   if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
-  if (link.hasAttribute('aria-busy')) return;
-  link.setAttribute('aria-busy', 'true');
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 3000);
-  let response;
-  try {
-    response = await fetch(link.href, {
-      method: 'HEAD', credentials: 'omit', referrerPolicy: 'no-referrer', signal: controller.signal
-    });
-  } catch {
-    // CORS 限制或超时无法判断文件状态。
-  } finally {
+  if (link.hasAttribute("aria-busy")) return;
+  link.setAttribute("aria-busy", "true");
+  link.classList.add("checking");
+  const controller = ("AbortController" in window) ? new AbortController() : null;
+  const timer = setTimeout(() => { if (controller) controller.abort(); }, 3000);
+  const opts = { method: "HEAD", credentials: "omit", referrerPolicy: "no-referrer" };
+  if (controller) opts.signal = controller.signal;
+  fetch(link.href, opts).then((res) => {
     clearTimeout(timer);
-    link.removeAttribute('aria-busy');
+    link.removeAttribute("aria-busy");
+    link.classList.remove("checking");
+    if (res && (res.status === 404 || res.status === 410)) {
+      notify("药房暂时缺货，请稍后重试或联系主治医师（会长）");
+      return;
+    }
+    notify("正在发药，请稍候…");
+    link.cloneNode(true).click();
+  }, () => {
+    clearTimeout(timer);
+    link.removeAttribute("aria-busy");
+    link.classList.remove("checking");
+    notify("正在发药，请稍候…");
+    link.cloneNode(true).click();
+  });
+}
+function downloadButton(pkg, os, cls) {
+  const url = directUrl(pkg.downloadUrl);
+  const a = el(url ? "a" : "button", cls + (cls === "get" || cls === "hero-get" ? " magnetic" : ""));
+  if (os === preferred && cls === "get") a.classList.add("preferred");
+  const sizeMb = (pkg.bytes / 1048576).toFixed(1);
+  const text = url
+    ? (cls === "hero-get"
+      ? `一键下载 ${SHORT_NAME[os] || pkg.name} · ${sizeMb} MB`
+      : cls === "big-get"
+        ? "立即下载 " + (SHORT_NAME[os] || pkg.name)
+        : "领取此药 · 下载")
+    : "药房待补货";
+  a.appendChild(svgIcon("ic-get"));
+  a.appendChild(el("span", "", text));
+  a.setAttribute("aria-label", pkg.name + " " + text);
+  if (url) {
+    a.href = url;
+    a.download = pkg.file;
+    a.rel = "noreferrer noopener";
+    a.addEventListener("click", checkDownload);
+  } else {
+    a.addEventListener("click", () => { notify("管理员挂载下载链接后立即启用"); });
   }
-  if (response && [404, 410].includes(response.status)) {
-    notify('暂时找不到该安装包，请稍后重试或联系会长');
-    return;
-  }
-  link.cloneNode(true).click();
+  return a;
 }
 
-function downloadButton(pkg, os, hero) {
-  const url = directUrl(pkg.downloadUrl);
-  const action = element(url ? 'a' : 'button', 'action');
-  if (os === preferred) action.classList.add('preferred');
-  const label = url ? '下载安装包' : '下载链接待挂载';
-  if (hero) {
-    const words = element('span');
-    words.append(element('strong', '', pkg.name.split(' ')[0]), element('small', '', label));
-    action.append(icon(platformIcon(os)), words, icon('get'));
-  } else {
-    action.append(icon('get'), element('span', '', label));
+let chooseGuide = null;
+let DATA = null;
+let selectedOs = preferred;
+
+function selectPlatform(os) {
+  const changed = DATA && selectedOs !== os;
+  selectedOs = os;
+  $$(".prow").forEach((r) => {
+    r.classList.toggle("sel", r.dataset.os === os);
+    if (changed && r.dataset.os === os) pop($(".pic", r), 1.22);
+  });
+  const pkg = DATA.platforms[os];
+  if (!pkg) return;
+  $("#sel-file").textContent = `${pkg.file} · ${(pkg.bytes / 1048576).toFixed(1)} MB`;
+  $("#sel-hash").textContent = pkg.sha256;
+  const holder = $("#sel-download");
+  holder.textContent = "";
+  holder.appendChild(downloadButton(pkg, os, "big-get"));
+  bindMagnetic(holder);
+  if (changed && !reduced) {
+    const ticket = $("#admission-ticket");
+    if (ticket && ticket.animate) {
+      const flipped = ticket.classList.contains("flipped");
+      ticket.animate([
+        { transform: flipped ? "rotateY(180deg) scale(.965)" : "scale(.965)" },
+        { transform: flipped ? "rotateY(180deg) scale(1.012)" : "scale(1.012)", offset: .55 },
+        { transform: flipped ? "rotateY(180deg)" : "scale(1)" }
+      ], { duration: 500, easing: "cubic-bezier(.34,1.56,.64,1)" });
+    }
+    [$("#sel-file"), $("#sel-hash")].forEach((n) => {
+      if (n && n.animate) {
+        n.animate(
+          [{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }],
+          { duration: 400, easing: "cubic-bezier(.22,1,.36,1)" }
+        );
+      }
+    });
   }
-  action.setAttribute('aria-label', pkg.name + ' ' + label);
-  if (url) {
-    action.href = url;
-    action.download = pkg.file;
-    action.rel = 'noreferrer noopener';
-    action.addEventListener('click', checkDownload);
-  } else {
-    action.addEventListener('click', () => notify('管理员挂载 R2 或 GitHub Releases 下载链接后立即启用'));
-  }
-  return action;
+}
+
+function platformRow(pkg, os) {
+  const row = el("div", "prow " + osCls(os));
+  row.dataset.os = os;
+  row.setAttribute("role", "button");
+  row.setAttribute("tabindex", "0");
+  row.setAttribute("aria-label", `挂号 ${pkg.name}，可拖动手柄排序`);
+  const pic = el("span", "pic");
+  pic.appendChild(svgIcon(iconId(os), "fill"));
+  row.appendChild(pic);
+
+  const who = el("span");
+  who.appendChild(el("span", "bed-no", BED_LABEL[os]));
+  who.appendChild(el("br"));
+  who.appendChild(el("span", "who", pkg.name));
+  who.appendChild(el("span", "what", pkg.requirements.split("·")[0].trim()));
+  row.appendChild(who);
+
+  const sz = el("span", "sz");
+  const num = el("span", "num");
+  num.appendChild(numberFlow((pkg.bytes / 1048576).toFixed(1)));
+  num.appendChild(el("em", "", " MB"));
+  sz.appendChild(num);
+  const thermo = el("span", "thermo");
+  const fill = el("i");
+  fill.dataset.w = String(Math.min(100, Math.max(9, (pkg.bytes / 1048576) / 1.5)));
+  thermo.appendChild(fill);
+  sz.appendChild(thermo);
+  row.appendChild(sz);
+
+  const grip = el("span", "grip");
+  grip.setAttribute("aria-hidden", "true");
+  for (let i = 0; i < 6; i++) grip.appendChild(el("i"));
+  row.appendChild(grip);
+
+  row.addEventListener("click", () => selectPlatform(os));
+  row.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      selectPlatform(os);
+    }
+    if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+      e.preventDefault();
+      const sib = e.key === "ArrowUp" ? row.previousElementSibling : row.nextElementSibling;
+      if (!sib) return;
+      if (e.key === "ArrowUp") row.parentNode.insertBefore(row, sib);
+      else row.parentNode.insertBefore(sib, row);
+      row.focus();
+    }
+  });
+  return row;
 }
 
 function packageCard(pkg, os) {
-  const card = element('article', 'glass package');
-  const head = element('div', 'package-head');
-  const title = element('div');
-  title.append(element('h3', '', pkg.name), element('p', '', pkg.requirements));
-  const size = element('div', 'size', (pkg.bytes / 1048576).toFixed(1) + ' MB');
-  size.append(element('p', '', pkg.bytes.toLocaleString('en-US') + ' 字节'));
-  head.append(icon(platformIcon(os)), title, size);
-  const hashHead = element('div', 'hash-head', 'SHA-256');
-  const hash = element('code', 'hash', pkg.sha256);
-  const copy = element('button', 'copy', '复制校验值');
-  copy.prepend(icon('copy'));
-  copy.addEventListener('click', () => copyText(hash, '校验值'));
-  hashHead.append(copy);
-  card.append(head, element('p', 'filename', pkg.file), downloadButton(pkg, os, false));
-  if (os === 'darwin-arm64') {
-    const tip = element('p', 'pkg-tip');
-    tip.append('拖进「应用程序」后首次若提示已损坏，前往下方 ');
-    const guideLink = element('a', '', '安装指引 → macOS');
-    guideLink.href = '#guide';
-    guideLink.addEventListener('click', () => {
-      const macBtn = $('#system button[data-os="darwin-arm64"]');
-      if (macBtn) macBtn.click();
+  const card = el("article", "card package " + osCls(os));
+  card.dataset.os = os;
+  card.appendChild(el("span", "rx", "℞"));
+
+  const top = el("div", "top");
+  const picon = el("span", "picon");
+  picon.appendChild(svgIcon(iconId(os), "fill"));
+  const title = el("div");
+  title.appendChild(el("h3", "", pkg.name));
+  title.appendChild(el("p", "req", pkg.requirements));
+  const size = el("div", "size");
+  const num = el("div", "num");
+  num.appendChild(numberFlow((pkg.bytes / 1048576).toFixed(1)));
+  num.appendChild(el("em", "", " MB"));
+  const bytes = el("div", "bytes mono");
+  bytes.appendChild(numberFlow(pkg.bytes.toLocaleString("en-US")));
+  bytes.appendChild(el("span", "", " 字节"));
+  size.appendChild(num);
+  size.appendChild(bytes);
+  top.appendChild(picon);
+  top.appendChild(title);
+  top.appendChild(size);
+  card.appendChild(top);
+
+  const thermo = el("div", "thermo");
+  const fill = el("i");
+  fill.dataset.w = String(Math.min(100, Math.max(9, (pkg.bytes / 1048576) / 1.5)));
+  thermo.appendChild(fill);
+  card.appendChild(thermo);
+
+  const lab = el("div", "thermo-lab");
+  lab.appendChild(el("span", "", "剂量"));
+  lab.appendChild(el("span", "", "轻症 ←→ 重症"));
+  card.appendChild(lab);
+
+  card.appendChild(el("p", "filename mono", pkg.file));
+  card.appendChild(downloadButton(pkg, os, "get"));
+
+  if (os === "darwin-arm64") {
+    const tip = el("p", "pkg-tip");
+    tip.appendChild(document.createTextNode("拖进「应用程序」后首次若提示已损坏，前往 "));
+    const link = el("a", "", "处方指引 → macOS");
+    link.href = "#guide";
+    link.addEventListener("click", (e) => {
+      e.preventDefault();
+      showView("guide", {
+        focus: "#steps",
+        action: () => { if (chooseGuide) chooseGuide("darwin-arm64"); }
+      });
     });
-    tip.append(guideLink, ' 一键复制 xattr 命令执行一次即可永久正常打开。');
-    card.append(tip);
-  } else if (os === 'android-apk') {
-    const tip = element('p', 'pkg-tip');
-    tip.append('下载完成后在手机/平板「文件管理 → 下载」中点击安装即可，覆盖升级保留原登录状态。');
-    card.append(tip);
+    tip.appendChild(link);
+    tip.appendChild(document.createTextNode(" 一键复制 xattr 命令执行一次即可永久正常打开。"));
+    card.appendChild(tip);
+  } else if (os === "android-apk") {
+    card.appendChild(el("p", "pkg-tip", "下载完成后在手机/平板「文件管理 → 下载」中点击安装即可，覆盖升级保留原登录状态。"));
   }
-  card.append(hashHead, hash);
+
+  const hashHead = el("div", "hash-head", "成分表 · SHA-256");
+  const copy = el("button", "copy");
+  copy.appendChild(svgIcon("ic-copy"));
+  copy.appendChild(el("span", "", "复制校验值"));
+  copy.addEventListener("click", () => copyText(pkg.sha256, "校验值", copy));
+  hashHead.appendChild(copy);
+  card.appendChild(hashHead);
+  card.appendChild(el("code", "hash mono", pkg.sha256));
   return card;
 }
 
+function matchesFilter(type, filter) {
+  if (filter === "全部") return true;
+  if (filter === "新增") return type === "新增" || type === "更新";
+  if (filter === "优化") return type === "优化" || type === "升级" || type === "提速";
+  return type === filter;
+}
+
 function renderChanges(data, filter) {
-  const timeline = $('#timeline');
-  const entries = [];
-  for (const release of data.releases) {
-    const changes = release.changes.filter(([tag]) => tag !== '安全' && (filter === '全部' || tag === filter));
-    if (!changes.length) continue;
+  const timeline = $("#timeline");
+  timeline.textContent = "";
+  let idx = 0;
+  let any = false;
+  data.releases.forEach((release) => {
+    const changes = release.changes.filter((c) => c[0] !== "安全" && matchesFilter(c[0], filter));
+    if (!changes.length) return;
+    any = true;
     const latest = release.version === data.latest;
-    const item = element('details', 'entry');
-    item.open = latest || filter !== '全部';
-    const head = element('summary');
-    head.append(element('strong', '', 'v' + release.version));
-    if (latest) head.append(element('span', 'badge', '最新'));
-    const arrow = icon('chevron');
-    arrow.classList.add('arrow');
-    head.append(element('time', '', release.date), arrow);
-    const list = element('ul');
-    for (const [tag, text] of changes) {
-      const line = element('li');
-      const badge = element('span', 'badge', tag);
-      badge.dataset.type = tag;
-      line.append(badge, element('span', '', text));
-      list.append(line);
+    const item = el("div", "entry enter" + (latest ? " latest" : ""));
+    item.style.setProperty("--i", String(Math.min(idx++, 10)));
+    const head = el("button");
+    head.setAttribute("aria-expanded", String(latest || filter !== "全部"));
+    head.appendChild(el("span", "v mono", "v" + release.version));
+    if (latest) {
+      const b = el("span", "badge", "最新医嘱");
+      b.dataset.type = "最新";
+      head.appendChild(b);
     }
-    item.append(head, list);
-    entries.push(item);
-  }
-  timeline.replaceChildren(...(entries.length ? entries : [element('p', '', '暂无对应更新')]));
+    head.appendChild(el("time", "mono", release.date));
+    const arrow = svgIcon("ic-chevron");
+    arrow.classList.add("arrow");
+    head.appendChild(arrow);
+
+    const body = el("div", "body");
+    const inner = el("div");
+    const list = el("ul");
+    changes.forEach((c, ci) => {
+      const li = el("li");
+      li.style.setProperty("--li", String(ci));
+      const badge = el("span", "badge", c[0]);
+      badge.dataset.type = c[0];
+      li.appendChild(badge);
+      li.appendChild(el("span", "", c[1]));
+      list.appendChild(li);
+    });
+    inner.appendChild(list);
+    body.appendChild(inner);
+    if (latest || filter !== "全部") item.classList.add("open");
+    head.addEventListener("click", () => {
+      const open = item.classList.toggle("open");
+      head.setAttribute("aria-expanded", String(open));
+    });
+    item.appendChild(head);
+    item.appendChild(body);
+    timeline.appendChild(item);
+  });
+  if (!any) timeline.appendChild(el("p", "empty", "暂无对应病历记录"));
 }
 
-function switchGroup(selector, initial, render) {
-  const buttons = [...$$(selector + ' button')];
-  function choose(value) {
-    for (const button of buttons) {
-      button.setAttribute('aria-pressed', String((button.dataset.os || button.textContent) === value));
-    }
-    render(value);
-  }
-  for (const button of buttons) {
-    button.addEventListener('click', () => choose(button.dataset.os || button.textContent));
-  }
-  choose(initial);
-}
-
-function showVerifier() {
-  if (location.hash === '#verify') $('#verify').open = true;
+function verifyCommand(data, os) {
+  const pkg = data.platforms[os];
+  if (!pkg) return "";
+  const cmd = os === "darwin-arm64"
+    ? "shasum -a 256 "
+    : os === "android-apk"
+      ? "sha256sum "
+      : "Get-FileHash -Algorithm SHA256 -LiteralPath ";
+  return cmd + "'" + pkg.file + "'";
 }
 
 function render(data) {
-  const current = data.releases.find(item => item.version === data.latest);
-  $$('[data-version]').forEach(node => { node.textContent = 'v' + data.latest; });
-  $$('.release time, footer time').forEach(node => { node.textContent = current.date; });
-  $('#channel').textContent = data.channel === 'stable' ? '稳定版' : data.channel;
-  for (const os of PLATFORM_ORDER) {
-    const pkg = data.platforms[os];
-    if (!pkg) continue;
-    $('#actions').append(downloadButton(pkg, os, true));
-    $('#packages').append(packageCard(pkg, os));
-  }
-  switchGroup('#shell', preferred, os => {
+  DATA = data;
+  const current = data.releases.find((r) => r.version === data.latest) || data.releases[0];
+  $$("[data-version]").forEach((n) => { n.textContent = "v" + data.latest; });
+  $$("[data-date]").forEach((n) => { n.textContent = current.date; });
+  $("#channel").textContent = data.channel === "stable" ? "稳定版" : data.channel;
+  $("#plist").textContent = "";
+  $("#packages").textContent = "";
+  ORDER.forEach((os) => {
     const pkg = data.platforms[os];
     if (!pkg) return;
-    const command = os === 'darwin-arm64'
-      ? 'shasum -a 256 '
-      : os === 'android-apk'
-        ? 'sha256sum '
-        : 'Get-FileHash -Algorithm SHA256 -LiteralPath ';
-    $('#verify code').textContent = command + "'" + pkg.file + "'";
+    $("#plist").appendChild(platformRow(pkg, os));
+    $("#packages").appendChild(packageCard(pkg, os));
+    const slot = document.querySelector(`[data-menu-size="${os}"]`);
+    if (slot) slot.textContent = `${pkg.requirements.split("·")[0].trim()} · ${(pkg.bytes / 1048576).toFixed(1)} MB`;
   });
-  switchGroup('#system', preferred, os => {
-    $$('.steps ol').forEach(list => { list.hidden = list.id !== os; });
-    $('.shortcuts').hidden = os === 'android-apk';
-    $('.shortcuts').classList.toggle('mac', os === 'darwin-arm64');
-  });
-  $$('.command button').forEach(button => {
-    button.addEventListener('click', () => copyText(button.previousElementSibling, '命令'));
-  });
-  switchGroup('#filters', '全部', filter => renderChanges(data, filter));
-  $('nav a[href="#verify"]').addEventListener('click', () => { $('#verify').open = true; });
-  window.addEventListener('hashchange', showVerifier);
-  showVerifier();
-  const target = [...$$('nav a')].find(link => link.hash === location.hash);
-  if (target) $(target.hash).scrollIntoView({ behavior: 'instant' });
-}
-
-async function getReleases() {
-  if (location.protocol === 'file:') return fallback;
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 4000);
-  try {
-    const response = await fetch('./releases.json', { cache: 'no-cache', signal: controller.signal });
-    if (!response.ok) return fallback;
-    const data = await response.json();
-    if (data.releases.some(entry => entry.version === data.latest) &&
-        data.releases.every(entry => Array.isArray(entry.changes) && entry.changes.every(Array.isArray)) &&
-        Object.keys(fallback.platforms).every(key => {
-          const p = data.platforms?.[key];
-          const ext = key === 'win32-x64' ? '\\.exe' : key === 'darwin-arm64' ? '\\.dmg' : '\\.apk';
-          return p && typeof p.name === 'string' && typeof p.file === 'string'
-            && new RegExp(`^[A-Za-z0-9._-]{1,120}${ext}$`).test(p.file)
-            && Number.isSafeInteger(p.bytes) && p.bytes > 0
-            && /^[a-f0-9]{64}$/i.test(p.sha256);
-        })) {
-      return data;
-    }
-  } catch {
-    // 离线、超时或清单格式异常时使用随站发布的完整副本。
-  } finally {
-    clearTimeout(timeout);
+  const heroSlot = $("#hero-download");
+  const prefPkg = data.platforms[preferred] || data.platforms["win32-x64"];
+  if (heroSlot && prefPkg) {
+    heroSlot.textContent = "";
+    heroSlot.appendChild(downloadButton(prefPkg, preferred, "hero-get"));
   }
-  return fallback;
+  selectPlatform(preferred);
+  initDrag();
+  bindTilt();
+  bindMagnetic(document);
+  requestAnimationFrame(() => {
+    $$(".thermo i").forEach((f, i) => {
+      f.style.transitionDelay = (i * 80) + "ms";
+      f.style.width = f.dataset.w + "%";
+    });
+  });
+  switchGroup("#shell", preferred, (os) => {
+    $("#verify-code").textContent = verifyCommand(data, os);
+  });
+  chooseGuide = switchGroup("#system", preferred, (os) => {
+    $$("#steps ol").forEach((list) => { list.hidden = list.id !== os; });
+    const sc = $("#shortcuts");
+    sc.hidden = os === "android-apk";
+    sc.classList.toggle("mac", os === "darwin-arm64");
+    const steps = $("#steps");
+    steps.classList.remove("swap");
+    void steps.offsetWidth;
+    steps.classList.add("swap");
+  });
+  switchGroup("#filters", "全部", (filter) => { renderChanges(data, filter); });
 }
 
-function updateBar() {
-  $('.bar').classList.toggle('scrolled', window.scrollY > 12);
+function validData(data) {
+  if (!data || !Array.isArray(data.releases) || !data.platforms) return false;
+  if (!data.releases.some((r) => r.version === data.latest)) return false;
+  if (!data.releases.every((r) => Array.isArray(r.changes) && r.changes.every(Array.isArray))) return false;
+  return ORDER.every((key) => {
+    const p = data.platforms[key];
+    const ext = key === "win32-x64" ? "\\.exe" : key === "darwin-arm64" ? "\\.dmg" : "\\.apk";
+    return p && typeof p.name === "string" && typeof p.file === "string"
+      && new RegExp("^[A-Za-z0-9._-]{1,120}" + ext + "$").test(p.file)
+      && Number.isSafeInteger(p.bytes) && p.bytes > 0
+      && /^[a-f0-9]{64}$/i.test(p.sha256);
+  });
 }
-window.addEventListener('scroll', updateBar, { passive: true });
-updateBar();
-getReleases().then(data => {
-  render(data);
-  drawSky();
+
+function getReleases() {
+  const controller = ("AbortController" in window) ? new AbortController() : null;
+  const timer = setTimeout(() => { if (controller) controller.abort(); }, 4000);
+  const opts = { cache: "no-cache" };
+  if (controller) opts.signal = controller.signal;
+  return fetch("./releases.json", opts)
+    .then((res) => { if (!res.ok) throw new Error(res.status); return res.json(); })
+    .then((data) => (validData(data) ? data : fallback))
+    .catch(() => fallback)
+    .then((data) => { clearTimeout(timer); return data; });
+}
+
+/* ---------- drag reorder (FLIP spring) ---------- */
+function initDrag() {
+  const list = $("#plist");
+  if (!list) return;
+  $$(".prow", list).forEach((row) => {
+    const grip = $(".grip", row);
+    grip.addEventListener("pointerdown", (e) => {
+      if (e.button !== undefined && e.button !== 0) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const startY = e.clientY;
+      const baseTop = row.offsetTop;
+      const startIndex = $$(".prow", list).indexOf(row);
+      let dy = 0, moved = false, lastY = e.clientY, tilt = 0;
+      try { grip.setPointerCapture(e.pointerId); } catch (err) {}
+      function onMove(ev) {
+        dy = ev.clientY - startY;
+        tilt = Math.max(-2.4, Math.min(2.4, (ev.clientY - lastY) * .16));
+        lastY = ev.clientY;
+        if (Math.abs(dy) > 4 && !moved) {
+          moved = true;
+          row.classList.add("dragging");
+          list.classList.add("dragging-list");
+          row.style.transition = "none";
+          safeVibrate(6);
+        }
+        if (!moved) return;
+        row.style.transform = `translateY(${baseTop - row.offsetTop + dy}px) scale(1.035) rotate(${-.6 + tilt}deg)`;
+        const siblings = $$(".prow", list).filter((n) => n !== row);
+        const center = baseTop + dy + row.offsetHeight / 2;
+        let target = null;
+        siblings.forEach((s) => { if (center > s.offsetTop + s.offsetHeight / 2) target = s; });
+        if ((target && target.nextElementSibling !== row) || (!target && list.firstElementChild !== row)) {
+          const tops = siblings.map((s) => s.offsetTop);
+          if (target) list.insertBefore(row, target.nextElementSibling);
+          else list.insertBefore(row, list.firstElementChild);
+          siblings.forEach((s, i) => {
+            const delta = tops[i] - s.offsetTop;
+            if (delta) {
+              s.style.transition = "none";
+              s.style.transform = `translateY(${delta}px)`;
+              requestAnimationFrame(() => {
+                s.style.transition = "transform .6s cubic-bezier(.34,1.56,.64,1)";
+                s.style.transform = "";
+              });
+            }
+          });
+          row.style.transform = `translateY(${baseTop - row.offsetTop + dy}px) scale(1.035) rotate(${-.6 + tilt}deg)`;
+        }
+      }
+      function onUp() {
+        grip.removeEventListener("pointermove", onMove);
+        grip.removeEventListener("pointerup", onUp);
+        grip.removeEventListener("pointercancel", onUp);
+        if (moved) {
+          row.style.transition = "transform .62s cubic-bezier(.34,1.56,.64,1)";
+          row.style.transform = "";
+          list.classList.remove("dragging-list");
+          const endIndex = $$(".prow", list).indexOf(row);
+          setTimeout(() => {
+            row.classList.remove("dragging");
+            row.style.transition = "";
+            row.classList.remove("land");
+            void row.offsetWidth;
+            row.classList.add("land");
+            setTimeout(() => { row.classList.remove("land"); }, 640);
+          }, 430);
+          safeVibrate(endIndex !== startIndex ? [8, 40, 12] : 8);
+          if (endIndex !== startIndex) notify("排队顺序已调整，护士已记录");
+        }
+      }
+      grip.addEventListener("pointermove", onMove);
+      grip.addEventListener("pointerup", onUp);
+      grip.addEventListener("pointercancel", onUp);
+    });
+    grip.addEventListener("click", (e) => { e.stopPropagation(); });
+  });
+}
+
+/* ---------- 分类视图路由 + Radix 导航 ---------- */
+let currentView = "hall";
+const VIEW_ORDER = ["hall", "pharmacy", "ward", "records", "guide"];
+const HASH_VIEW = {
+  "#hall": "hall", "#top": "hall",
+  "#pharmacy": "pharmacy", "#download": "pharmacy",
+  "#ward": "ward",
+  "#records": "records", "#changelog": "records",
+  "#guide": "guide", "#verify": "guide"
+};
+
+function pulseFocus(sel) {
+  const node = typeof sel === "string" ? $(sel) : sel;
+  if (!node) return;
+  setTimeout(() => {
+    node.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
+    node.classList.remove("focus-pulse");
+    void node.offsetWidth;
+    node.classList.add("focus-pulse");
+    setTimeout(() => { node.classList.remove("focus-pulse"); }, 2100);
+  }, reduced ? 0 : 90);
+}
+
+let openMenuKey = null;
+let menuCloseTimer = null;
+function panelOf(key) { return $(`.rn-panel[data-panel="${key}"]`); }
+function triggerOf(key) { return $(`.rn-trigger[data-menu="${key}"]`); }
+
+function sizeViewport(key) {
+  const vp = $("#rn-viewport");
+  const panel = panelOf(key);
+  const bar = $(".bar-in");
+  const trig = triggerOf(key);
+  if (!vp || !panel || !bar || !trig) return;
+  if (window.innerWidth <= 940) {
+    vp.style.width = "";
+    vp.style.height = "";
+    vp.style.left = "";
+    return;
+  }
+  const wasHidden = getComputedStyle(vp).display === "none";
+  if (wasHidden) { vp.style.display = "block"; vp.style.visibility = "hidden"; }
+  const widths = { hall: 392, pharmacy: 404, ward: 372, records: 364, guide: 392 };
+  const w = Math.min(widths[key] || 380, bar.clientWidth - 16);
+  const prevW = panel.style.width, prevPos = panel.style.position, prevVis = panel.style.visibility;
+  panel.style.width = w + "px";
+  panel.style.position = "absolute";
+  panel.style.visibility = "hidden";
+  panel.style.opacity = "0";
+  const h = panel.scrollHeight;
+  panel.style.width = prevW;
+  panel.style.position = prevPos;
+  panel.style.visibility = prevVis;
+  panel.style.opacity = "";
+  const barR = bar.getBoundingClientRect();
+  const trigR = trig.getBoundingClientRect();
+  const center = trigR.left - barR.left + trigR.width / 2;
+  const left = Math.max(8, Math.min(center - w / 2, bar.clientWidth - w - 8));
+  vp.style.width = w + "px";
+  vp.style.height = h + "px";
+  vp.style.left = left + "px";
+  if (wasHidden) { vp.style.display = ""; vp.style.visibility = ""; }
+}
+
+function openMenu(key) {
+  clearTimeout(menuCloseTimer);
+  const vp = $("#rn-viewport");
+  if (openMenuKey === key) { sizeViewport(key); return; }
+  const prevKey = openMenuKey;
+  const dir = prevKey ? (VIEW_ORDER.indexOf(key) > VIEW_ORDER.indexOf(prevKey) ? 1 : -1) : 0;
+  openMenuKey = key;
+  $$(".rn-trigger").forEach((t) => {
+    const on = t.dataset.menu === key;
+    t.classList.toggle("open", on);
+    t.setAttribute("aria-expanded", String(on));
+  });
+  const next = panelOf(key);
+  const prev = prevKey ? panelOf(prevKey) : null;
+  sizeViewport(key);
+  if (prev && prev !== next && !reduced) {
+    prev.style.transform = `translateX(${-dir * 26}px)`;
+    prev.style.opacity = "0";
+    setTimeout(() => { prev.style.transform = ""; prev.style.opacity = ""; }, 400);
+  }
+  if (next && dir !== 0 && !reduced) {
+    next.style.transition = "none";
+    next.style.transform = `translateX(${dir * 26}px)`;
+    next.style.opacity = "0";
+    void next.offsetWidth;
+    next.style.transition = "";
+    next.style.transform = "";
+    next.style.opacity = "";
+  }
+  $$(".rn-panel").forEach((pn) => { pn.classList.toggle("active", pn === next); });
+  clearTimeout(vp._closeT);
+  vp.classList.remove("closing");
+  vp.classList.add("open");
+  const mb = $("#menu-btn");
+  if (mb) mb.setAttribute("aria-expanded", "true");
+}
+
+function closeMenu() {
+  clearTimeout(menuCloseTimer);
+  const wasOpen = !!openMenuKey;
+  openMenuKey = null;
+  const vp = $("#rn-viewport");
+  if (vp && wasOpen && vp.classList.contains("open") && !reduced) {
+    vp.classList.remove("open");
+    vp.classList.add("closing");
+    clearTimeout(vp._closeT);
+    vp._closeT = setTimeout(() => { vp.classList.remove("closing"); }, 190);
+  } else if (vp) {
+    vp.classList.remove("open", "closing");
+  }
+  $$(".rn-trigger").forEach((t) => {
+    t.classList.remove("open");
+    t.setAttribute("aria-expanded", "false");
+  });
+  const mb = $("#menu-btn");
+  if (mb) mb.setAttribute("aria-expanded", "false");
+}
+
+function scheduleClose() {
+  clearTimeout(menuCloseTimer);
+  menuCloseTimer = setTimeout(closeMenu, 140);
+}
+
+function scrollToTopNow() {
+  try { window.scrollTo({ top: 0, behavior: "instant" }); } catch (e) { window.scrollTo(0, 0); }
+}
+
+function showView(view, opts) {
+  opts = opts || {};
+  if (VIEW_ORDER.indexOf(view) < 0) view = "hall";
+  const changed = view !== currentView;
+  currentView = view;
+  document.body.dataset.view = view;
+  $$(".rn-trigger").forEach((t) => { t.classList.toggle("current", t.dataset.menu === view); });
+  closeMenu();
+  if (!opts.keepHash) {
+    try { history.replaceState(null, "", "#" + view); } catch (e) {}
+  }
+  if (!opts.focus) {
+    scrollToTopNow();
+    requestAnimationFrame(scrollToTopNow);
+  }
+  if (changed && !reduced) {
+    $$(`[data-view="${view}"]`).forEach((node, i) => {
+      node.classList.remove("view-enter");
+      void node.offsetWidth;
+      node.style.animationDelay = (i * 70) + "ms";
+      node.classList.add("view-enter");
+      setTimeout(() => { node.classList.remove("view-enter"); node.style.animationDelay = ""; }, 950);
+    });
+  }
+  setTimeout(() => { window.dispatchEvent(new Event("resize")); }, 60);
+  if (typeof window.__syncMonitor === "function") window.__syncMonitor();
+  if (opts.action) opts.action();
+  if (opts.focus) pulseFocus(opts.focus);
+}
+
+(function initNav() {
+  const nav = $("#radix-nav");
+  const vp = $("#rn-viewport");
+  const verify = $("#verify");
+  const guide = $("#guide");
+  if (verify && guide) guide.appendChild(verify);
+
+  $$(".rn-trigger").forEach((trig) => {
+    const key = trig.dataset.menu;
+    trig.addEventListener("pointerenter", (e) => {
+      if (e.pointerType === "touch") return;
+      openMenu(key);
+    });
+    trig.addEventListener("click", () => {
+      if (openMenuKey === key && window.innerWidth > 940) showView(key);
+      else openMenu(key);
+    });
+    trig.addEventListener("focus", () => { if (window.innerWidth > 940) openMenu(key); });
+  });
+  nav.addEventListener("pointerleave", (e) => {
+    if (e.pointerType === "touch") return;
+    if (window.innerWidth > 940) scheduleClose();
+  });
+  vp.addEventListener("pointerenter", () => { clearTimeout(menuCloseTimer); });
+  document.addEventListener("pointerdown", (e) => {
+    if (openMenuKey && !e.target.closest("#radix-nav,#menu-btn")) closeMenu();
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMenu(); });
+  window.addEventListener("resize", () => { if (openMenuKey) sizeViewport(openMenuKey); });
+
+  $("#menu-btn").addEventListener("click", () => {
+    if (openMenuKey) closeMenu();
+    else openMenu(currentView);
+  });
+  $("#sheet-heart").addEventListener("click", () => {
+    closeMenu();
+    const hb = $("#heart-btn");
+    if (hb) hb.click();
+  });
+  $("#cta-admit").addEventListener("click", () => {
+    showView("pharmacy");
+    notify("药房已开门，选一味药带回家");
+  });
+  const heroAll = $("#hero-all");
+  if (heroAll) {
+    heroAll.addEventListener("click", () => {
+      showView("pharmacy");
+    });
+  }
+  $(".brand").addEventListener("click", (e) => {
+    e.preventDefault();
+    showView("hall");
+  });
+
+  $$(".rn-item").forEach((item) => {
+    item.addEventListener("click", () => {
+      const view = item.dataset.goto;
+      let focus = item.dataset.focus || null;
+      let action = null;
+      if (item.dataset.os) {
+        const os = item.dataset.os;
+        focus = window.innerWidth > 940 ? `.package[data-os="${os}"]` : null;
+        action = () => { if (DATA) selectPlatform(os); };
+      }
+      if (item.dataset.filter) {
+        const f = item.dataset.filter;
+        action = () => {
+          $$("#filters button").forEach((b) => { if (b.textContent === f) b.click(); });
+        };
+      }
+      if (item.dataset.openVerify) {
+        action = () => { const v = $("#verify"); if (v) v.open = true; };
+      }
+      showView(view, { focus, action });
+    });
+  });
+
+  function fromHash() {
+    const view = HASH_VIEW[location.hash];
+    if (!view) return;
+    const opts = { keepHash: true };
+    if (location.hash === "#verify") {
+      opts.focus = "#verify";
+      opts.action = () => { const v = $("#verify"); if (v) v.open = true; };
+    }
+    showView(view, opts);
+  }
+  window.addEventListener("hashchange", fromHash);
+  if (HASH_VIEW[location.hash] && location.hash !== "#hall") fromHash();
+  else showView("hall", { keepHash: true });
+})();
+
+/* ---------- heart / 锦旗 ---------- */
+(function initHeart() {
+  const heart = $("#heart-btn");
+  if (!heart) return;
+  let loved = false;
+  heart.addEventListener("click", () => {
+    loved = !loved;
+    heart.classList.toggle("loved", loved);
+    heart.setAttribute("aria-pressed", String(loved));
+    if (loved) {
+      pop(heart, 1.18);
+      burst(heart, ["♥", "✚", "💊"], 14, 56);
+      notify("锦旗已送达主治医师办公室");
+    }
+  });
+})();
+
+/* ---------- ECG monitor + diagnosis + stamp ---------- */
+let monitorOn = true;
+let dose = 30;
+let mouseBoost = 0;
+
+(function initMonitor() {
+  const canvas = $("#ecg");
+  const ctx = canvas.getContext("2d");
+  const bpmNum = $("#bpm-num");
+  const bpmState = $("#bpm-state");
+  const arc = $("#bpm-arc");
+  const heartIc = $("#bpm-heart");
+  const monitor = $("#monitor");
+  let W = 0, H = 0;
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+
+  function resize() {
+    const r = canvas.parentNode.getBoundingClientRect();
+    W = r.width;
+    H = r.height;
+    canvas.width = W * dpr;
+    canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize();
+  window.addEventListener("resize", resize);
+  if ("ResizeObserver" in window) new ResizeObserver(resize).observe(canvas.parentNode);
+
+  function beat(t) {
+    function g(c, w, a) { const d = (t - c) / w; return a * Math.exp(-d * d); }
+    return g(.16, .035, .16) + g(.30, .012, -.14) + g(.335, .010, 1) + g(.37, .013, -.28) + g(.56, .05, .30);
+  }
+  let phase = 0, last = performance.now(), bpm = 72, shownBpm = 72, lastUi = 0;
+  let prevFrac = 0, ectopicBeat = 14 + Math.floor(Math.random() * 10), easterUntil = 0;
+  const ringEl = heartIc.parentNode;
+
+  function targetBpm() {
+    if (!monitorOn) return 0;
+    return 68 + dose * .38 + mouseBoost;
+  }
+  function tracePath(now, mid, amp, beatsVisible) {
+    const frenzy = monitorOn ? Math.max(0, Math.min(1, (bpm - 110) / 34)) + (dose >= 88 ? .45 : 0) : 0;
+    ctx.beginPath();
+    for (let x = 0; x <= W; x += 1.6) {
+      const total = phase - (W - x) / W * beatsVisible;
+      const idx = Math.floor(total);
+      const t = total - idx;
+      const scale = (idx === ectopicBeat) ? 1.42 : 1;
+      let v = beat(t) * scale;
+      if (idx === ectopicBeat) v -= Math.exp(-Math.pow((t - .68) / .045, 2)) * .34;
+      if (frenzy > 0) v += Math.sin(total * 127.1) * .032 * frenzy + Math.sin(total * 311.7) * .014 * frenzy;
+      const y = monitorOn ? mid - v * amp : mid + Math.sin(x * .05 + now * .002) * .7;
+      if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+  }
+  let monitorInView = true;
+  let ecgRaf = null;
+
+  function canAnimate() {
+    return !reduced && monitorOn && !document.hidden && currentView === "hall" && monitorInView;
+  }
+  function draw(now) {
+    ecgRaf = null;
+    const dt = Math.min(.05, (now - last) / 1000);
+    last = now;
+    const tb = targetBpm();
+    bpm += (tb - bpm) * Math.min(1, dt * 2.6);
+    if (monitorOn) phase += dt * (bpm / 60);
+    const frac = phase % 1;
+    if (monitorOn && prevFrac < .335 && frac >= .335) {
+      const isEctopic = Math.floor(phase) === ectopicBeat;
+      if (!reduced && ringEl.animate) {
+        ringEl.animate([
+          { transform: "scale(1)" },
+          { transform: `scale(${isEctopic ? 1.24 : 1.13})`, offset: .32 },
+          { transform: "scale(.985)", offset: .62 },
+          { transform: "scale(1)" }
+        ], { duration: 440, easing: "cubic-bezier(.34,1.56,.64,1)" });
+      }
+      if (isEctopic) {
+        easterUntil = now + 1900;
+        ectopicBeat = Math.floor(phase) + 11 + Math.floor(Math.random() * 14);
+      }
+    }
+    prevFrac = frac;
+    ctx.clearRect(0, 0, W, H);
+    const mid = H * .56;
+    const amp = H * (.20 + dose / 100 * .30);
+    const beatsVisible = 3.2;
+    ctx.lineJoin = "round";
+    ctx.lineCap = "round";
+    if (monitorOn && W > 0 && H > 0) {
+      tracePath(now, mid, amp, beatsVisible);
+      ctx.strokeStyle = "rgba(94,234,212,.13)";
+      ctx.lineWidth = 9;
+      ctx.shadowColor = "rgba(94,234,212,.5)";
+      ctx.shadowBlur = 18;
+      ctx.stroke();
+      tracePath(now, mid, amp, beatsVisible);
+      ctx.strokeStyle = "rgba(94,234,212,.42)";
+      ctx.lineWidth = 4.6;
+      ctx.shadowBlur = 12;
+      ctx.stroke();
+      tracePath(now, mid, amp, beatsVisible);
+      ctx.strokeStyle = bpm > 124 ? "#ffc2cc" : "#a7f3e8";
+      ctx.lineWidth = 2.1;
+      ctx.shadowBlur = 6;
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+      const curScale = (Math.floor(phase) === ectopicBeat) ? 1.42 : 1;
+      const hy = mid - beat(frac) * amp * curScale;
+      const halo = ctx.createRadialGradient(W - 3, hy, 0, W - 3, hy, 17);
+      halo.addColorStop(0, "rgba(255,92,114,.85)");
+      halo.addColorStop(.4, "rgba(226,58,78,.32)");
+      halo.addColorStop(1, "rgba(226,58,78,0)");
+      ctx.beginPath();
+      ctx.arc(W - 3, hy, 17, 0, Math.PI * 2);
+      ctx.fillStyle = halo;
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(W - 3, hy, 3.8, 0, Math.PI * 2);
+      ctx.fillStyle = "#fff1f3";
+      ctx.fill();
+    } else if (W > 0 && H > 0) {
+      tracePath(now, mid, amp, beatsVisible);
+      ctx.strokeStyle = "rgba(148,184,172,.55)";
+      ctx.lineWidth = 2.2;
+      ctx.stroke();
+    }
+    if (now - lastUi > 150) {
+      lastUi = now;
+      const nextBpm = Math.round(bpm);
+      if (nextBpm !== shownBpm && monitorOn && !reduced && bpmNum.animate) {
+        bpmNum.animate([
+          { transform: `translateY(${nextBpm > shownBpm ? -3 : 3}px) scale(1.045)` },
+          { transform: "none" }
+        ], { duration: 300, easing: "cubic-bezier(.34,1.56,.64,1)" });
+      }
+      shownBpm = nextBpm;
+      bpmNum.textContent = monitorOn ? String(shownBpm) : "--";
+      arc.style.strokeDashoffset = String(201 * (1 - Math.min(1, Math.max(0, (shownBpm - 40) / 120))));
+      arc.style.stroke = now < easterUntil ? "#ff5c72" : shownBpm > 118 ? "#ff5c72" : shownBpm > 94 ? "#f5b83d" : "#5eead4";
+      heartIc.style.setProperty("--beat", monitorOn ? (60 / Math.max(40, shownBpm)).toFixed(2) + "s" : "2.4s");
+      bpmState.textContent = !monitorOn ? "监测暂停 · 静养中"
+        : now < easterUntil ? "波形狂乱 · 精神崩溃预警"
+        : shownBpm > 122 ? "癫狂峰值 · 精神崩溃边缘"
+        : shownBpm > 100 ? "开黑亢奋 · 心率上升"
+        : shownBpm > 84 ? "轻度兴奋 · 集合石已就位"
+        : "静息状态 · 波形平稳";
+      bpmState.style.color = (now < easterUntil || shownBpm > 118) ? "#ff8fa0" : shownBpm > 94 ? "#f5cf7d" : "#5eead4";
+    }
+    if (canAnimate()) ecgRaf = requestAnimationFrame(draw);
+  }
+  function syncMonitorLoop() {
+    document.body.classList.toggle("page-hidden", document.hidden);
+    if (canAnimate()) {
+      if (!ecgRaf) {
+        last = performance.now();
+        ecgRaf = requestAnimationFrame(draw);
+      }
+    } else {
+      if (ecgRaf) {
+        cancelAnimationFrame(ecgRaf);
+        ecgRaf = null;
+      }
+      if (!monitorOn || reduced) {
+        lastUi = 0;
+        draw(performance.now());
+      }
+    }
+  }
+  window.__syncMonitor = syncMonitorLoop;
+  document.addEventListener("visibilitychange", syncMonitorLoop);
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver((entries) => {
+      monitorInView = entries[0].isIntersecting;
+      syncMonitorLoop();
+    }, { threshold: 0.02 }).observe(monitor);
+  }
+  if (reduced) { bpm = 72; draw(performance.now()); }
+  else syncMonitorLoop();
+
+  if (finePointer) {
+    document.addEventListener("pointermove", (e) => {
+      const r = monitor.getBoundingClientRect();
+      const cx = r.left + r.width / 2;
+      const cy = r.top + r.height / 2;
+      const dist = Math.hypot(e.clientX - cx, e.clientY - cy);
+      const near = Math.max(0, 1 - dist / 720);
+      mouseBoost = near * near * 52;
+    }, { passive: true });
+  }
+
+  const range = $("#dose-range");
+  const val = $("#dose-val");
+  range.addEventListener("input", () => {
+    dose = Number(range.value);
+    val.textContent = dose + "%";
+    if (!reduced && val.animate) {
+      val.animate([{ transform: "scale(1.22)" }, { transform: "scale(1)" }], { duration: 260, easing: "cubic-bezier(.34,1.56,.64,1)" });
+    }
+  });
+  range.addEventListener("change", () => {
+    pop(val, 1.3);
+    if (dose >= 88) notify("剂量拉满：心率起飞，家属请扶稳");
+    else if (dose <= 6) notify("剂量归零：病人进入贤者模式");
+    else notify("用药剂量已调整为 " + dose + "%");
+  });
+
+  const DIAGNOSES = [
+    "确诊：开黑依赖症（晚期）。医嘱：每晚语音会诊一次，忌单排，忌装掉线。",
+    "确诊：集合石条件反射。听到拉人声即心率飙升，属正常病理现象，无需治疗。",
+    "确诊：闭麦失语综合征。病因多为队友太吵，处方：Debuff 悬浮窗常开，音量自调。",
+    "确诊：团灭复盘强迫症。凌晨三点仍在分析走位，建议把复盘搬进语音频道当面聊。",
+    "确诊：橙装心悸。见橙字装备心跳过速，本中心不予干预，祝早日出货。",
+    "确诊：周三维护失眠。服务器维护期间辗转反侧，医嘱：来大厅挂机打卡领经验。",
+    "确诊：指挥上瘾症。开口即报技能轴，队友表示：听你的。继续保持。",
+    "确诊：典型异常个体（长期不稳定级）。各项指标均异于常人，唯独开黑时一切正常。",
+    "精神崩溃指数 98%。阴暗值拉满，癫狂值溢出——医嘱：立刻进语音频道，别一个人崩溃。",
+    "确诊：阴暗爬行综合征。白天沉默寡言，夜里在频道里癫狂指挥，前后判若两人。",
+    "确诊：精神崩溃前兆。症状为反复看集合石、听见拉人声就手抖，处方：Debuff 常开，队友常伴。"
+  ];
+  const diagText = $("#diag-text");
+  const stamp = $("#stamp");
+  let typing = null, diagIdx = -1, diagBag = [];
+
+  function nextDiagnosis() {
+    if (!diagBag.length) {
+      diagBag = DIAGNOSES.map((_, i) => i).filter((i) => i !== diagIdx);
+      for (let i = diagBag.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = diagBag[i];
+        diagBag[i] = diagBag[j];
+        diagBag[j] = tmp;
+      }
+    }
+    diagIdx = diagBag.pop();
+    return DIAGNOSES[diagIdx];
+  }
+  function landStamp(fromUser) {
+    stamp.classList.remove("landed");
+    void stamp.offsetWidth;
+    stamp.classList.add("landed");
+    monitor.classList.remove("shake");
+    void monitor.offsetWidth;
+    monitor.classList.add("shake");
+    const paper = diagText.closest(".diag");
+    if (paper) {
+      paper.classList.remove("paper-shake");
+      void paper.offsetWidth;
+      paper.classList.add("paper-shake");
+    }
+    if (fromUser) safeVibrate(10);
+  }
+  function diagnose() {
+    const text = nextDiagnosis();
+    stamp.classList.remove("landed");
+    if (typing) clearTimeout(typing);
+    if (reduced) { diagText.textContent = text; stamp.classList.add("landed"); return; }
+    diagText.textContent = "";
+    let i = 0;
+    (function typeNext() {
+      if (i >= text.length) { typing = null; setTimeout(() => landStamp(false), 300); return; }
+      const ch = text.charAt(i++);
+      diagText.appendChild(el("span", "dch", ch));
+      const pause = /[。！？]/.test(ch) ? 280 : /[，、：；]/.test(ch) ? 155 : 42;
+      typing = setTimeout(typeNext, pause);
+    })();
+  }
+  $("#diag-btn").addEventListener("click", function () { diagnose(); burst(this, ["✚", "🩺"], 8, 44); });
+  $("#stamp-btn").addEventListener("click", () => { landStamp(true); notify("诊断书已盖章，家属请签字"); });
+  setTimeout(diagnose, reduced ? 0 : 650);
+
+  const toggle = $("#monitor-toggle");
+  toggle.addEventListener("click", () => {
+    monitorOn = !monitorOn;
+    toggle.setAttribute("aria-checked", String(monitorOn));
+    monitor.classList.toggle("off", !monitorOn);
+    pop(toggle, 1.07);
+    notify(monitorOn ? "心电监测已恢复，病人状态良好" : "心电监测已暂停，仪器静养中");
+    syncMonitorLoop();
+  });
+})();
+
+/* ---------- ticket flip + hash copy ---------- */
+(function initTicket() {
+  const ticket = $("#admission-ticket");
+  const btn = $("#flip-btn");
+  if (!ticket || !btn) return;
+  btn.addEventListener("click", () => {
+    const flipped = ticket.classList.toggle("flipped");
+    btn.setAttribute("aria-pressed", String(flipped));
+    btn.textContent = flipped ? "翻回挂号单 ⟲" : "翻看背面化验单 ⟳";
+    pop(btn, 1.06);
+    safeVibrate(5);
+  });
+  $("#sel-hash-copy").addEventListener("click", function () {
+    if (DATA) copyText(DATA.platforms[selectedOs].sha256, "校验值", this);
+  });
+})();
+
+/* ---------- ward beds ---------- */
+(function initWard() {
+  const STATES = [
+    { cls: "speaking", label: "会诊中 · 正在说话", icon: "ic-person" },
+    { cls: "muted", label: "静养 · 已闭麦", icon: "ic-mic-off" },
+    { cls: "deafened", label: "隔离 · 已闭耳机", icon: "ic-ear-off" }
+  ];
+  const NAMES = ["主坦克", "治疗位", "输出位"];
+  const bedState = [0, 1, 2];
+  let active = 0;
+  let playing = true;
+  const bedsBox = $("#beds");
+  const wave = $("#waveform");
+  const note = $("#ward-note");
+  const heights = [10, 18, 26, 38, 30, 20, 34, 42, 28, 16, 24, 36, 44, 32, 18, 12, 22, 30, 40, 26, 15, 21, 33, 41, 27, 17, 11, 19, 29, 37, 25, 14];
+  heights.forEach((h, i) => {
+    const bar = el("i");
+    bar.style.height = h + "px";
+    bar.style.animationDelay = (-((i * 137) % 1150)) + "ms";
+    if (i < heights.length * .62) bar.classList.add("hot");
+    wave.appendChild(bar);
+  });
+
+  const bedEls = NAMES.map((name, i) => {
+    const bed = el("button", "bed " + STATES[bedState[i]].cls);
+    bed.setAttribute("aria-label", `${i + 1} 床 ${name}，点击切换状态`);
+    const info = el("span");
+    info.appendChild(el("span", "bed-no", `0${i + 1} 床 · BED 0${i + 1}`));
+    info.appendChild(el("br"));
+    const orb = el("span", "orb");
+    orb.appendChild(svgIcon("ic-person"));
+    bed.appendChild(info);
+    bed.appendChild(orb);
+    const meta = el("span");
+    meta.appendChild(el("span", "b-name", name));
+    meta.appendChild(el("br"));
+    const st = el("span", "b-state");
+    meta.appendChild(st);
+    bed.appendChild(meta);
+
+    const mini = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    mini.setAttribute("class", "mini-ecg");
+    mini.setAttribute("viewBox", "0 0 52 22");
+    mini.setAttribute("aria-hidden", "true");
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", "M0 11 H12 l4-8 5 15 4-7 H38 l4-8 5 15 5-7");
+    mini.appendChild(path);
+    bed.appendChild(mini);
+
+    bed._state = st;
+    bed._orb = orb;
+    bed.addEventListener("click", () => {
+      bedState[i] = (bedState[i] + 1) % 3;
+      active = i;
+      sync();
+      pop(bed._orb, 1.24);
+      pop(bed._state, 1.14);
+      burst(bed, ["✚", "♥"], 6, 40);
+      safeVibrate(6);
+    });
+    bedsBox.appendChild(bed);
+    return bed;
+  });
+
+  function sync() {
+    let anySpeaking = false;
+    bedEls.forEach((bed, i) => {
+      const s = STATES[bedState[i]];
+      bed.className = "bed " + s.cls + (i === active ? " active" : "");
+      bed._state.textContent = s.label;
+      bed._orb.textContent = "";
+      bed._orb.appendChild(svgIcon(s.icon));
+      if (bedState[i] === 0) anySpeaking = true;
+    });
+    const speaking = playing && anySpeaking;
+    wave.classList.toggle("live", speaking);
+    $$("i", wave).forEach((bar, i) => {
+      const base = heights[i];
+      bar.style.height = (speaking ? Math.max(5, base * (0.72 + ((i * 37 + active * 13) % 10) / 16)) : Math.max(4, base * .34)) + "px";
+      bar.style.animationDuration = speaking ? (0.82 + ((i * 29) % 7) * 0.09) + "s" : "";
+    });
+    const a = STATES[bedState[active]];
+    note.textContent = `0${active + 1} 床${NAMES[active]} · ${a.label}${playing ? "" : "（演示已暂停）"}`;
+  }
+
+  const playBtn = $("#p-play");
+  const playIcon = $("#p-play-icon");
+  function setPlaying(on) {
+    playing = on;
+    playBtn.setAttribute("aria-pressed", String(on));
+    playBtn.setAttribute("aria-label", on ? "暂停会诊演示" : "开始会诊演示");
+    playIcon.setAttribute("href", on ? "#ic-pause" : "#ic-play");
+    sync();
+  }
+  playBtn.addEventListener("click", () => { setPlaying(!playing); pop(playBtn, 1.14); });
+  $("#p-prev").addEventListener("click", () => { active = (active + 2) % 3; sync(); pop(bedEls[active]._orb, 1.2); });
+  $("#p-next").addEventListener("click", () => { active = (active + 1) % 3; sync(); pop(bedEls[active]._orb, 1.2); });
+
+  if (finePointer && !reduced) {
+    let waveRaf = null, waveX = null;
+    wave.addEventListener("pointermove", (e) => {
+      waveX = e.clientX;
+      if (waveRaf) return;
+      waveRaf = requestAnimationFrame(() => {
+        waveRaf = null;
+        const r = wave.getBoundingClientRect();
+        const bars = $$("i", wave);
+        const pos = (waveX - r.left) / r.width * (bars.length - 1);
+        bars.forEach((bar, i) => {
+          const d = i - pos;
+          const boost = 1 + .52 * Math.exp(-(d * d) / (2 * 2.7 * 2.7));
+          bar.style.setProperty("--boost", boost.toFixed(3));
+          bar.classList.toggle("near", Math.abs(d) < 2.3);
+        });
+      });
+    }, { passive: true });
+    wave.addEventListener("pointerleave", () => {
+      $$("i", wave).forEach((bar) => {
+        bar.style.setProperty("--boost", "1");
+        bar.classList.remove("near");
+      });
+    });
+  }
+  if (reduced) playing = false;
+  sync();
+  if (reduced) setPlaying(false);
+})();
+
+/* ---------- symptom self-test (阴暗癫狂彩蛋区) ---------- */
+(function initSymptom() {
+  const SYMPTOMS = [
+    ["阴暗爬行等集合石", 18],
+    ["不开麦浑身难受", 16],
+    ["癫狂复盘到凌晨", 20],
+    ["看见橙装心率飙升", 14],
+    ["精神崩溃边缘假装掉线", 12],
+    ["周三维护阴暗失眠", 20]
+  ];
+  const grid = $("#sym-grid");
+  const fill = $("#gauge-fill");
+  const num = $("#gauge-num");
+  const label = $("#gauge-label");
+  const chosen = SYMPTOMS.map(() => false);
+  function score() { return SYMPTOMS.reduce((s, sym, i) => s + (chosen[i] ? sym[1] : 0), 0); }
+  function sync() {
+    const sc = score();
+    fill.style.width = sc + "%";
+    countTo(num, sc, 700);
+    label.textContent = sc === 0 ? "尚未自测，先点症状"
+      : sc <= 30 ? "阴暗初显 · 多喝热水"
+      : sc <= 55 ? "癫狂中度 · 建议入院"
+      : sc <= 80 ? "精神崩溃预警 · 立即会诊"
+      : "精神崩溃 · 本院 VIP 终身床位";
+    label.style.color = sc > 80 ? "#ff8fa0" : sc > 55 ? "#ffb37d" : sc > 30 ? "#f5cf7d" : "#5eead4";
+    pop(label, 1.09);
+    pop(num, 1.07);
+  }
+  SYMPTOMS.forEach((sym, i) => {
+    const b = el("button", "sym", sym[0]);
+    b.setAttribute("aria-pressed", "false");
+    b.addEventListener("click", () => {
+      chosen[i] = !chosen[i];
+      b.classList.toggle("on", chosen[i]);
+      b.setAttribute("aria-pressed", String(chosen[i]));
+      pop(b, 1.13);
+      if (chosen[i]) burst(b, ["✚"], 5, 30);
+      sync();
+    });
+    grid.appendChild(b);
+  });
+  const pill = $("#pill-btn");
+  const pillLabel = $("#pill-label");
+  pill.addEventListener("click", () => {
+    pill.classList.remove("spinning");
+    void pill.offsetWidth;
+    pill.classList.add("spinning");
+    setTimeout(() => { pill.classList.remove("spinning"); }, 820);
+    burst(pill, ["💊", "✚", "♥", "💉"], 15, 72);
+    safeVibrate([8, 50, 14]);
+    const sc = score();
+    pill.classList.add("done");
+    pillLabel.textContent = "已服药 · 语音畅通，心情舒畅";
+    notify(sc > 55 ? "药效显著：今晚会诊准时参加" : "已服用 Debuff，预防胜于治疗");
+    setTimeout(() => {
+      pill.classList.remove("done");
+      pillLabel.textContent = "服用 Debuff · 一次见效";
+    }, 2400);
+  });
+})();
+
+/* ---------- magnetic / tilt / cursor glow (auto-idle) / parallax ---------- */
+function springLoop(state, apply) {
+  if (state.raf) return;
+  (function tick() {
+    let settled = true;
+    ["x", "y"].forEach((k) => {
+      let v = state["v" + k];
+      const target = state["t" + k];
+      v += (target - state[k]) * .16;
+      v *= .72;
+      state["v" + k] = v;
+      state[k] += v;
+      if (Math.abs(target - state[k]) > .04 || Math.abs(v) > .04) settled = false;
+    });
+    apply(state);
+    if (settled) {
+      state.x = state.tx;
+      state.y = state.ty;
+      state.vx = state.vy = 0;
+      apply(state);
+      state.raf = null;
+      return;
+    }
+    state.raf = requestAnimationFrame(tick);
+  })();
+}
+function bindMagnetic(root) {
+  if (!finePointer || reduced) return;
+  $$(".magnetic", root).forEach((node) => {
+    if (node._magnet) return;
+    node._magnet = true;
+    const st = { x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, raf: null };
+    function apply(s) {
+      node.style.transform = (Math.abs(s.x) < .05 && Math.abs(s.y) < .05 && s.tx === 0 && s.ty === 0)
+        ? ""
+        : `translate(${s.x.toFixed(2)}px,${s.y.toFixed(2)}px)`;
+    }
+    node.addEventListener("pointermove", (e) => {
+      const r = node.getBoundingClientRect();
+      const dx = e.clientX - r.left - r.width / 2;
+      const dy = e.clientY - r.top - r.height / 2;
+      const dist = Math.hypot(dx / (r.width / 2), dy / (r.height / 2));
+      const falloff = Math.max(.25, 1 - dist * .42);
+      st.tx = dx * .18 * falloff;
+      st.ty = dy * .3 * falloff - 2;
+      node.style.transition = "box-shadow .42s cubic-bezier(.22,1,.36,1),background .24s,color .24s";
+      springLoop(st, apply);
+    });
+    node.addEventListener("pointerleave", () => {
+      st.tx = 0;
+      st.ty = 0;
+      springLoop(st, apply);
+      setTimeout(() => { node.style.transition = ""; }, 700);
+    });
+  });
+}
+function bindTilt() {
+  if (!finePointer || reduced) return;
+  $$(".package").forEach((card) => {
+    if (card._tilt) return;
+    card._tilt = true;
+    const st = { x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, raf: null };
+    function apply(s) {
+      if (s.tx === 0 && s.ty === 0 && Math.abs(s.x) < .03 && Math.abs(s.y) < .03) {
+        card.style.transform = "";
+        return;
+      }
+      card.style.transform = `rotateX(${s.y.toFixed(3)}deg) rotateY(${s.x.toFixed(3)}deg) translateY(-4px)`;
+    }
+    card.addEventListener("pointermove", (e) => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width;
+      const y = (e.clientY - r.top) / r.height;
+      card.style.setProperty("--mx", (x * 100) + "%");
+      card.style.setProperty("--my", (y * 100) + "%");
+      st.tx = (x - .5) * 6.4;
+      st.ty = (.5 - y) * 5.2;
+      card.style.transition = "box-shadow .45s cubic-bezier(.22,1,.36,1)";
+      springLoop(st, apply);
+    });
+    card.addEventListener("pointerleave", () => {
+      st.tx = 0;
+      st.ty = 0;
+      springLoop(st, apply);
+      setTimeout(() => { card.style.transition = ""; }, 760);
+    });
+  });
+}
+
+(function initAtmosphere() {
+  const glow = $("#cursor-glow");
+  if (finePointer && !reduced && glow) {
+    let gx = innerWidth / 2, gy = innerHeight / 3, tx = gx, ty = gy;
+    let shown = false, gScale = 1, gTarget = 1, pressed = false, glowRaf = null;
+    function stepGlow() {
+      const px = gx, py = gy;
+      gx += (tx - gx) * .085;
+      gy += (ty - gy) * .085;
+      const speed = Math.hypot(gx - px, gy - py);
+      gScale += (gTarget + Math.min(.3, speed / 110) - gScale) * .09;
+      glow.style.transform = `translate(${(gx - 210).toFixed(1)}px,${(gy - 210).toFixed(1)}px) scale(${gScale.toFixed(3)})`;
+      if (Math.abs(tx - gx) < .3 && Math.abs(ty - gy) < .3 && Math.abs(gTarget - gScale) < .005) {
+        glowRaf = null;
+        return;
+      }
+      glowRaf = requestAnimationFrame(stepGlow);
+    }
+    function ensureGlow() { if (!glowRaf) glowRaf = requestAnimationFrame(stepGlow); }
+    document.addEventListener("pointermove", (e) => {
+      tx = e.clientX;
+      ty = e.clientY;
+      if (!shown) { shown = true; glow.style.opacity = ".55"; }
+      const hot = e.target && e.target.closest && e.target.closest("a,button,.prow,.bed,input[type=range]");
+      gTarget = pressed ? .72 : hot ? 1.28 : 1;
+      ensureGlow();
+    }, { passive: true });
+    document.addEventListener("pointerdown", () => { pressed = true; gTarget = .72; ensureGlow(); }, { passive: true });
+    document.addEventListener("pointerup", () => { pressed = false; gTarget = 1; ensureGlow(); }, { passive: true });
+    document.addEventListener("pointerleave", () => { glow.style.opacity = "0"; shown = false; });
+  }
+
+  const crosses = $("#crosses");
+  const spots = [[4, 12, 28], [92, 6, 22], [86, 64, 34], [58, 88, 18], [16, 78, 22], [70, 20, 16]];
+  const nodes = spots.map((s) => {
+    const i = el("i", "", "✚");
+    i.style.left = s[0] + "%";
+    i.style.top = s[1] + "%";
+    i.style.fontSize = s[2] + "px";
+    crosses.appendChild(i);
+    return i;
+  });
+  if (finePointer && !reduced) {
+    $("#hero").addEventListener("pointermove", function (e) {
+      const r = this.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - .5;
+      const y = (e.clientY - r.top) / r.height - .5;
+      nodes.forEach((n, i) => {
+        const depth = (i % 3 + 1) * 9;
+        n.style.transform = `translate(${x * depth}px,${y * depth}px) rotate(${x * 24}deg)`;
+      });
+    });
+  }
+})();
+
+/* ---------- cute syringe cursor ---------- */
+(function initSyringeCursor() {
+  const syr = $("#syringe-cursor");
+  if (!syr) return;
+  let injectCount = 0, lastInjectToast = 0;
+  const TOASTS = [
+    "注射成功 · 药效立竿见影",
+    "这一针下去，今晚稳稳上麦",
+    "护士手法娴熟，病人毫无察觉",
+    "药液已注入，精神状态稳定中"
+  ];
+
+  function spawnFx(x, y, big) {
+    if (reduced) return;
+    const old = $$(".inject-fx");
+    if (old.length > 5) old[0].remove();
+    const fx = el("div", "inject-fx");
+    fx.setAttribute("aria-hidden", "true");
+    fx.style.transform = `translate(${x}px,${y}px)`;
+    document.body.appendChild(fx);
+    const ring = el("span", "inject-ring");
+    fx.appendChild(ring);
+    ring.animate(
+      [{ transform: "scale(.35)", opacity: .95 }, { transform: `scale(${big ? 3.1 : 2.4})`, opacity: 0 }],
+      { duration: 580, easing: "cubic-bezier(.22,1,.36,1)" }
+    );
+    const ring2 = el("span", "inject-ring");
+    ring2.style.borderColor = "rgba(226,58,78,.7)";
+    fx.appendChild(ring2);
+    ring2.animate([
+      { transform: "scale(.25)", opacity: 0, offset: 0 },
+      { transform: "scale(.8)", opacity: .8, offset: .25 },
+      { transform: "scale(1.9)", opacity: 0, offset: 1 }
+    ], { duration: 640, delay: 80, easing: "cubic-bezier(.22,1,.36,1)" });
+
+    const dropCls = ["", "red", "amber", ""];
+    for (let i = 0; i < 7; i++) {
+      const d = el("span", "inject-drop " + dropCls[i % dropCls.length]);
+      fx.appendChild(d);
+      const ang = -Math.PI / 2 + (i - 3) * .5 + (Math.random() - .5) * .35;
+      const dist = (big ? 40 : 30) + Math.random() * 26;
+      const dx = Math.cos(ang) * dist;
+      const dy = Math.sin(ang) * dist;
+      d.animate([
+        { transform: "translate(0,0) rotate(0deg) scale(.5)", opacity: 1, offset: 0 },
+        { transform: `translate(${dx * .8}px,${dy}px) rotate(${dx * 2.4}deg) scale(1.1)`, opacity: 1, offset: .5 },
+        { transform: `translate(${dx}px,${dy + 30 + Math.random() * 16}px) rotate(${dx * 3.4}deg) scale(.75)`, opacity: 0, offset: 1 }
+      ], { duration: 700 + Math.random() * 280, easing: "cubic-bezier(.22,1,.36,1)" });
+    }
+    ["✚", "✚", "♥"].forEach((g, i) => {
+      const c = el("span", "inject-cross", g);
+      if (i === 2) c.style.color = "var(--emerald-d)";
+      fx.appendChild(c);
+      const dx = (i - 1) * 34 + (Math.random() - .5) * 12;
+      const dy = -34 - Math.random() * 20;
+      c.animate([
+        { transform: "translate(0,0) scale(.4) rotate(0deg)", opacity: 1 },
+        { transform: `translate(${dx}px,${dy}px) scale(1.15) rotate(${(i - 1) * 38}deg)`, opacity: 0 }
+      ], { duration: 760 + i * 90, easing: "cubic-bezier(.22,1.28,.36,1)" });
+    });
+    setTimeout(() => { fx.remove(); }, 1050);
+  }
+
+  if (!finePointer || reduced) {
+    if (!reduced) {
+      let tap = null;
+      document.addEventListener("pointerdown", (e) => {
+        if (e.pointerType === "touch") tap = { x: e.clientX, y: e.clientY, t: performance.now() };
+      }, { passive: true });
+      document.addEventListener("pointerup", (e) => {
+        if (e.pointerType !== "touch" || !tap) return;
+        if (performance.now() - tap.t < 380 && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) < 14) {
+          spawnFx(e.clientX, e.clientY, false);
+        }
+        tap = null;
+      }, { passive: true });
+    }
+    return;
+  }
+
+  document.documentElement.classList.add("syringe-on");
+  document.body.classList.add("syringe-on");
+  let x = innerWidth / 2, y = innerHeight / 3, tx = x, ty = y;
+  let rot = 0, slosh = 0, visible = false, raf = null;
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function loop() {
+    const px = x, py = y;
+    x += (tx - x) * .44;
+    y += (ty - y) * .44;
+    const vx = x - px, vy = y - py;
+    const speed = Math.hypot(vx, vy);
+    const rotT = clamp(vx * .55, -15, 15) + clamp(vy * .16, -6, 6);
+    rot += (rotT - rot) * .13;
+    slosh += (clamp(-vx * .5, -14, 14) - slosh) * .11;
+    const stretch = 1 + Math.min(speed * .0016, .07);
+    syr.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${rot.toFixed(2)}deg) scale(${stretch.toFixed(3)})`;
+    syr.style.setProperty("--slosh", slosh.toFixed(2) + "deg");
+    if (Math.abs(tx - x) < .12 && Math.abs(ty - y) < .12 && Math.abs(rot) < .12 && Math.abs(slosh) < .12) {
+      x = tx; y = ty; rot = 0; slosh = 0;
+      syr.style.transform = `translate3d(${x}px,${y}px,0)`;
+      syr.style.setProperty("--slosh", "0deg");
+      raf = null;
+      return;
+    }
+    raf = requestAnimationFrame(loop);
+  }
+  function ensureLoop() { if (!raf) raf = requestAnimationFrame(loop); }
+
+  document.addEventListener("pointermove", (e) => {
+    if (e.pointerType === "touch") return;
+    tx = e.clientX;
+    ty = e.clientY;
+    const inText = e.target && e.target.closest && e.target.closest("code,pre,.hash,.hash-sm");
+    syr.classList.toggle("is-text", !!inText);
+    if (!visible) { visible = true; x = tx; y = ty; syr.style.opacity = "1"; }
+    const hot = e.target && e.target.closest && e.target.closest("a,button,summary,.prow,.bed,.sym,input,label,kbd");
+    syr.classList.toggle("is-hot", !!hot && !inText);
+    ensureLoop();
+  }, { passive: true });
+  document.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "touch" || e.button > 0) return;
+    if (e.target && e.target.closest && e.target.closest("code,pre,.hash,.hash-sm")) return;
+    tx = e.clientX;
+    ty = e.clientY;
+    if (!visible) { visible = true; x = tx; y = ty; syr.style.opacity = "1"; }
+    syr.classList.add("is-injecting");
+    if (e.target && e.target.closest && e.target.closest(".grip,input[type=range]")) syr.classList.add("is-dragging");
+    spawnFx(e.clientX, e.clientY, syr.classList.contains("is-hot"));
+    injectCount++;
+    const now = performance.now();
+    const toast = $("#toast");
+    if (injectCount % 14 === 0 && now - lastInjectToast > 22000 && toast && !toast.classList.contains("visible")) {
+      lastInjectToast = now;
+      notify(TOASTS[(injectCount / 14 - 1) % TOASTS.length]);
+    }
+    ensureLoop();
+  }, { passive: true });
+  function release() { syr.classList.remove("is-injecting", "is-dragging"); }
+  document.addEventListener("pointerup", release, { passive: true });
+  document.addEventListener("pointercancel", release, { passive: true });
+  document.addEventListener("contextmenu", release);
+  document.addEventListener("pointerleave", () => { visible = false; syr.style.opacity = "0"; release(); });
+  window.addEventListener("blur", () => { visible = false; syr.style.opacity = "0"; release(); });
+})();
+
+/* ---------- static copy buttons & ripple ---------- */
+$$("[data-copy-target]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    copyText(document.getElementById(btn.dataset.copyTarget).textContent, btn.dataset.copyLabel || "命令", btn);
+  });
 });
 
-// 在本地按可视宽度绘制一次星空与极光，缓动只移动整层画布。
-function drawSky() {
-  const canvas = $('.sky canvas');
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
-  const w = canvas.clientWidth;
-  const h = canvas.clientHeight;
-  const scale = Math.min(devicePixelRatio, 2, 3200 / w);
-  canvas.width = w * scale;
-  canvas.height = h * scale;
-  ctx.scale(scale, scale);
-  ctx.globalCompositeOperation = 'lighter';
-  let seed = 127;
-  const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-  const mobile = matchMedia('(max-width: 760px)').matches;
-  const demo = $('.overlay-demo');
-  const center = demo.getBoundingClientRect().top - canvas.parentElement.getBoundingClientRect().top
-    + demo.clientHeight * .51;
-  const span = demo.clientWidth;
-  const left = demo.getBoundingClientRect().left;
-  const at = f => left + f * span;
+document.addEventListener("pointerdown", (e) => {
+  if (reduced || e.button > 0) return;
+  const host = e.target.closest && e.target.closest(".btn,.big-get,.hero-get,.get,.copy,.sym,.flip-btn,.p-btn,.switch button,.cta");
+  if (!host || host.hasAttribute("aria-busy")) return;
+  const r = host.getBoundingClientRect();
+  const size = Math.max(r.width, r.height) * 2.1;
+  const wrap = el("span", "ripple-wrap");
+  wrap.setAttribute("aria-hidden", "true");
+  const rip = el("span", "ripple");
+  rip.style.width = rip.style.height = size + "px";
+  rip.style.left = (e.clientX - r.left - size / 2) + "px";
+  rip.style.top = (e.clientY - r.top - size / 2) + "px";
+  wrap.appendChild(rip);
+  host.appendChild(wrap);
+  const anim = rip.animate(
+    [{ transform: "scale(.12)", opacity: .95 }, { transform: "scale(1)", opacity: 0 }],
+    { duration: 540, easing: "cubic-bezier(.22,1,.36,1)" }
+  );
+  anim.onfinish = () => { wrap.remove(); };
+}, { passive: true });
 
-  function star(x, y, r, alpha, color) {
-    ctx.fillStyle = color;
-    ctx.globalAlpha = alpha;
-    ctx.beginPath();
-    ctx.arc(x, y, r, 0, Math.PI * 2);
-    ctx.fill();
-    if (r < 1.15) return;
-    const halo = ctx.createRadialGradient(x, y, 0, x, y, r * 8);
-    halo.addColorStop(0, color);
-    halo.addColorStop(1, 'transparent');
-    ctx.globalAlpha *= .35;
-    ctx.fillStyle = halo;
-    ctx.fillRect(x - r * 8, y - r * 8, r * 16, r * 16);
-    ctx.fillStyle = color;
-    ctx.fillRect(x - .4, y - r * 4, .8, r * 8);
-    ctx.fillRect(x - r * 3, y - .4, r * 6, .8);
-  }
-  for (let i = 0; i < w * h / 910; i++) {
-    const x = random() * w;
-    const y = random() * h;
-    const quiet = mobile ? y < center - span * .4 : x < left && y < center + span * .43;
-    star(x, y, .22 + Math.pow(random(), 6) * 1.24, (.16 + random() * .68) * (quiet ? .44 : .82), random() < .35 ? '#fde68a' : '#ffd1e3');
-  }
-
-  // 用低分辨率的连续亮度场绘制柔光，避免低透明度笔触累加产生网纹（绯红 -> 玫瑰金 -> 暮紫）。
-  const glow = document.createElement('canvas');
-  glow.width = Math.ceil(w / 2);
-  glow.height = Math.ceil(h / 2);
-  const brush = glow.getContext('2d');
-  const pixels = brush.createImageData(glow.width, glow.height);
-  const mix = (a, b, t) => a + (b - a) * Math.max(0, Math.min(1, t));
-  const beam = (dist, radius) => 1 / (1 + (dist / radius) ** 2);
-  for (let x = 0; x < glow.width; x++) {
-    const f = (x * 2 - left) / span;
-    const fade = mobile ? .82 : mix(.14, .92, (f + .38) * 1.7);
-    const goldBand = (f - .16) * 2.4;
-    const violetBand = (f - .58) * 2.2;
-    const red = mix(mix(242, 250, goldBand), 192, violetBand);
-    const green = mix(mix(54, 136, goldBand), 98, violetBand);
-    const blue = mix(mix(108, 128, goldBand), 240, violetBand);
-    const main = .18 - .48 * f + .083 * Math.sin(f * 6.8 + 2.1);
-    const split = .1 * Math.sin(f * 5.6 + .5);
-    for (let y = 0; y < glow.height; y++) {
-      const d = (y * 2 - center) / span - main;
-      const light = fade * (.2 * beam(d, .23) + .17 * beam(d, .06) +
-        .19 * beam(d + split, .033) + .14 * beam(d - split * .72, .016) +
-        .25 * beam(d, .008) + .15 * beam(d - .065 + split, .11));
-      const i = (y * glow.width + x) * 4;
-      pixels.data[i] = red * light;
-      pixels.data[i + 1] = green * light;
-      pixels.data[i + 2] = blue * light;
-      pixels.data[i + 3] = 255;
-    }
-  }
-  brush.putImageData(pixels, 0, 0);
-  ctx.globalAlpha = 1;
-  ctx.drawImage(glow, 0, 0, w, h);
-  const spectrum = ctx.createLinearGradient(at(-.5), 0, at(1.2), 0);
-  spectrum.addColorStop(0, 'transparent');
-  spectrum.addColorStop(.3, '#ff3366');
-  spectrum.addColorStop(.62, '#fb923c');
-  spectrum.addColorStop(1, '#c084fc');
-  ctx.strokeStyle = spectrum;
-  for (let i = 0; i < 48; i++) {
-    const offset = (random() - .5) * .22;
-    const fan = (random() - .5) * .35;
-    ctx.beginPath();
-    ctx.moveTo(at(-.5), center + span * (.51 + offset));
-    ctx.bezierCurveTo(at(.28), center + span * (.47 + fan),
-      at(.12), center + span * (-.09 + offset), at(.67), center + span * (-.12 + offset));
-    ctx.bezierCurveTo(at(.93), center + span * (-.14 + offset),
-      at(1.12), center + span * (-.36 + fan), at(1.65), center + span * (-.73 + fan));
-    ctx.lineWidth = random() + .25;
-    ctx.globalAlpha = .04 + random() * .16;
-    ctx.stroke();
-  }
-  for (let i = 0; i < span * 1.65; i++) {
-    const f = random() * 1.55 - .36;
-    const scatter = (random() - .5) * random() * .47;
-    const y = center + span * (.18 - .48 * f + Math.sin(f * 6.8 + 2.1) * .083 + scatter);
-    star(at(f), y, .2 + random() ** 4 * 1.2, .2 + random() * .65, random() < .28 ? '#fde68a' : '#ff9ebb');
+/* ---------- scroll progress + parallax + reveal ---------- */
+let scrollTicking = false;
+function onScrollFrame() {
+  scrollTicking = false;
+  const y = window.scrollY;
+  $("#bar").classList.toggle("scrolled", y > 12);
+  const max = document.documentElement.scrollHeight - innerHeight;
+  const bar = $("#scroll-progress");
+  if (bar) bar.style.width = (max > 0 ? Math.min(100, y / max * 100) : 0) + "%";
+  if (!reduced && y < 900) {
+    const ecg = $(".hero-ecg");
+    const crosses = $("#crosses");
+    if (ecg) ecg.style.transform = `translateY(${y * .06}px)`;
+    if (crosses) crosses.style.transform = `translateY(${-y * .04}px)`;
   }
 }
-let resizeTimeout;
-window.addEventListener('resize', () => {
-  clearTimeout(resizeTimeout);
-  resizeTimeout = setTimeout(drawSky, 140);
-});
+window.addEventListener("scroll", () => {
+  if (!scrollTicking) { scrollTicking = true; requestAnimationFrame(onScrollFrame); }
+}, { passive: true });
+onScrollFrame();
+
+if ("IntersectionObserver" in window && !reduced) {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) {
+        e.target.classList.add("in");
+        io.unobserve(e.target);
+        setTimeout(() => { e.target.style.transitionDelay = ""; }, 1000);
+      }
+    });
+  }, { threshold: .04, rootMargin: "0px 0px -6% 0px" });
+  $$(".reveal").forEach((n, i) => {
+    n.style.transitionDelay = ((i % 4) * 80) + "ms";
+    io.observe(n);
+  });
+  setTimeout(() => {
+    $$(".reveal:not(.in)").forEach((n) => { n.classList.add("in"); });
+  }, 5000);
+} else {
+  $$(".reveal").forEach((n) => { n.classList.add("in"); });
+}
+
+bindMagnetic(document);
+getReleases().then(render);

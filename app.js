@@ -468,7 +468,10 @@ const $ = (s, r) => (r || document).querySelector(s);
 const $$ = (s, r) => Array.prototype.slice.call((r || document).querySelectorAll(s));
 const ORDER = ["win32-x64", "darwin-arm64", "android-apk"];
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const finePointer = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+const isTouchDevice = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
+  || window.matchMedia("(hover: none), (pointer: coarse)").matches;
+const finePointer = !isTouchDevice && window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+if (isTouchDevice) document.documentElement.classList.add("is-touch");
 const preferred = /Android/i.test(navigator.userAgent)
   ? "android-apk"
   : /Macintosh/i.test(navigator.userAgent)
@@ -663,7 +666,10 @@ function switchGroup(sel, initial, render) {
   buttons.forEach((b) => {
     b.addEventListener("click", () => choose(b.dataset.os || b.textContent));
   });
-  window.addEventListener("resize", () => {
+  let lastWinW = window.innerWidth;
+  window.addEventListener("resize", (e) => {
+    if (e && e.isTrusted && window.innerWidth === lastWinW) return;
+    lastWinW = window.innerWidth;
     const on = buttons.find((b) => b.getAttribute("aria-pressed") === "true");
     if (on) move(on);
   });
@@ -1396,7 +1402,12 @@ function showView(view, opts) {
     if (openMenuKey && !e.target.closest("#radix-nav,#menu-btn")) closeMenu();
   });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMenu(); });
-  window.addEventListener("resize", () => { if (openMenuKey) sizeViewport(openMenuKey); });
+  let navLastW = window.innerWidth;
+  window.addEventListener("resize", (e) => {
+    if (e && e.isTrusted && window.innerWidth === navLastW) return;
+    navLastW = window.innerWidth;
+    if (openMenuKey) sizeViewport(openMenuKey);
+  });
 
   $("#menu-btn").addEventListener("click", () => {
     if (openMenuKey) closeMenu();
@@ -1491,14 +1502,17 @@ let mouseBoost = 0;
   const heartIc = $("#bpm-heart");
   const monitor = $("#monitor");
   let W = 0, H = 0;
-  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const dpr = Math.min(isTouchDevice ? 1.5 : 2, window.devicePixelRatio || 1);
+  const ecgStep = isTouchDevice ? 2.4 : 1.6;
 
   function resize() {
     const r = canvas.parentNode.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    if (Math.abs(r.width - W) < 0.5 && Math.abs(r.height - H) < 0.5) return;
     W = r.width;
     H = r.height;
-    canvas.width = W * dpr;
-    canvas.height = H * dpr;
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
   resize();
@@ -1520,7 +1534,7 @@ let mouseBoost = 0;
   function tracePath(now, mid, amp, beatsVisible) {
     const frenzy = monitorOn ? Math.max(0, Math.min(1, (bpm - 110) / 34)) + (dose >= 88 ? .45 : 0) : 0;
     ctx.beginPath();
-    for (let x = 0; x <= W; x += 1.6) {
+    for (let x = 0; x <= W; x += ecgStep) {
       const total = phase - (W - x) / W * beatsVisible;
       const idx = Math.floor(total);
       const t = total - idx;
@@ -1570,22 +1584,15 @@ let mouseBoost = 0;
     ctx.lineCap = "round";
     if (monitorOn && W > 0 && H > 0) {
       tracePath(now, mid, amp, beatsVisible);
-      ctx.strokeStyle = "rgba(94,234,212,.13)";
-      ctx.lineWidth = 9;
-      ctx.shadowColor = "rgba(94,234,212,.5)";
-      ctx.shadowBlur = 18;
+      ctx.strokeStyle = "rgba(94,234,212,.14)";
+      ctx.lineWidth = 9.5;
       ctx.stroke();
-      tracePath(now, mid, amp, beatsVisible);
-      ctx.strokeStyle = "rgba(94,234,212,.42)";
+      ctx.strokeStyle = "rgba(94,234,212,.38)";
       ctx.lineWidth = 4.6;
-      ctx.shadowBlur = 12;
       ctx.stroke();
-      tracePath(now, mid, amp, beatsVisible);
       ctx.strokeStyle = bpm > 124 ? "#ffc2cc" : "#a7f3e8";
       ctx.lineWidth = 2.1;
-      ctx.shadowBlur = 6;
       ctx.stroke();
-      ctx.shadowBlur = 0;
       const curScale = (Math.floor(phase) === ectopicBeat) ? 1.42 : 1;
       const hy = mid - beat(frac) * amp * curScale;
       const halo = ctx.createRadialGradient(W - 3, hy, 0, W - 3, hy, 17);
@@ -1720,9 +1727,11 @@ let mouseBoost = 0;
     stamp.classList.remove("landed");
     void stamp.offsetWidth;
     stamp.classList.add("landed");
-    monitor.classList.remove("shake");
-    void monitor.offsetWidth;
-    monitor.classList.add("shake");
+    if (fromUser) {
+      monitor.classList.remove("shake");
+      void monitor.offsetWidth;
+      monitor.classList.add("shake");
+    }
     const paper = diagText.closest(".diag");
     if (paper) {
       paper.classList.remove("paper-shake");
@@ -2287,18 +2296,28 @@ document.addEventListener("pointerdown", (e) => {
 
 /* ---------- scroll progress + parallax + reveal ---------- */
 let scrollTicking = false;
+let lastScrolled = null;
+const barEl = $("#bar");
+const progressEl = $("#scroll-progress");
+const heroEcgEl = $(".hero-ecg");
+const crossesEl = $("#crosses");
+
 function onScrollFrame() {
   scrollTicking = false;
   const y = window.scrollY;
-  $("#bar").classList.toggle("scrolled", y > 12);
-  const max = document.documentElement.scrollHeight - innerHeight;
-  const bar = $("#scroll-progress");
-  if (bar) bar.style.width = (max > 0 ? Math.min(100, y / max * 100) : 0) + "%";
-  if (!reduced && y < 900) {
-    const ecg = $(".hero-ecg");
-    const crosses = $("#crosses");
-    if (ecg) ecg.style.transform = `translateY(${y * .06}px)`;
-    if (crosses) crosses.style.transform = `translateY(${-y * .04}px)`;
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  const scrolled = y > 12;
+  if (barEl && scrolled !== lastScrolled) {
+    lastScrolled = scrolled;
+    barEl.classList.toggle("scrolled", scrolled);
+  }
+  if (progressEl) {
+    const ratio = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+    progressEl.style.transform = `scaleX(${ratio.toFixed(4)})`;
+  }
+  if (finePointer && !reduced && y < 900) {
+    if (heroEcgEl) heroEcgEl.style.transform = `translate3d(0,${(y * .06).toFixed(1)}px,0)`;
+    if (crossesEl) crossesEl.style.transform = `translate3d(0,${(-y * .04).toFixed(1)}px,0)`;
   }
 }
 window.addEventListener("scroll", () => {
@@ -2306,7 +2325,7 @@ window.addEventListener("scroll", () => {
 }, { passive: true });
 onScrollFrame();
 
-if ("IntersectionObserver" in window && !reduced) {
+if ("IntersectionObserver" in window && !reduced && !isTouchDevice) {
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
       if (e.isIntersecting) {

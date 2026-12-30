@@ -762,6 +762,24 @@ function closeWinNoticeModal(restoreFocus) {
 (function initWinNoticeModal() {
   const modal = $("#win-notice-modal");
   if (!modal) return;
+  $$("[data-open-win-modal]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const pkg = (DATA && DATA.platforms && DATA.platforms["win32-x64"]) || fallback.platforms["win32-x64"];
+      const existing = document.querySelector('a[data-os="win32-x64"]');
+      let link = existing;
+      if (!link && pkg) {
+        const url = directUrl(pkg.downloadUrl);
+        if (url) {
+          link = document.createElement("a");
+          link.href = url;
+          link.download = pkg.file;
+          link.dataset.os = "win32-x64";
+          link.rel = "noreferrer noopener";
+        }
+      }
+      openWinNoticeModal(link, pkg);
+    });
+  });
   $$("[data-close-win-modal]", modal).forEach((el) => {
     el.addEventListener("click", () => closeWinNoticeModal(true));
   });
@@ -935,9 +953,7 @@ function packageCard(pkg, os) {
   const num = el("div", "num");
   num.appendChild(numberFlow((pkg.bytes / 1048576).toFixed(1)));
   num.appendChild(el("em", "", " MB"));
-  const bytes = el("div", "bytes mono");
-  bytes.appendChild(numberFlow(pkg.bytes.toLocaleString("en-US")));
-  bytes.appendChild(el("span", "", " 字节"));
+  const bytes = el("div", "bytes mono", pkg.bytes.toLocaleString("en-US") + " 字节");
   size.appendChild(num);
   size.appendChild(bytes);
   top.appendChild(picon);

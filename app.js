@@ -23,11 +23,11 @@ const fallback = {
     },
     "android-apk": {
       "name": "Android APK",
-      "file": "wow-voice-android-2.1.7.apk",
+      "file": "wow-voice-android-2.2.0.apk",
       "requirements": "Android 10+ · 手机与平板通用（正式签名版）",
-      "bytes": 20569500,
-      "sha256": "61d75aeda28d4e4dcb8d2c80cda584a164cb8052e3b710dea82898d9a8a13c80",
-      "downloadUrl": "https://github.com/Oldning418/wow-voice-releases/releases/download/v2.1.7/wow-voice-android-2.1.7.apk"
+      "bytes": 20466544,
+      "sha256": "354add5939d3585fd8b46fdf4a2d190222e4b228aabf9f7087346e6f0e883f51",
+      "downloadUrl": "https://github.com/Oldning418/wow-voice-releases/releases/download/v2.2.0/wow-voice-android-2.2.0.apk"
     }
   },
   "releases": [

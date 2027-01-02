@@ -2,35 +2,61 @@
 
 const fallback = {
   "_hostNote": "发布时将各平台的 downloadUrl 填为 GitHub Releases、R2 或 dl.ningye.win 的真实 HTTPS 文件直链。留空时显示「下载链接待挂载」。如需直接预览同步更新，请将本文件内容同步到 app.js 的 fallback。跨域托管请配置附件下载响应头，允许跨域 HEAD 请求可启用失效链接提示。",
-  "latest": "2.2.0",
+  "latest": "2.3.0",
   "channel": "stable",
   "platforms": {
     "win32-x64": {
       "name": "Windows x64",
-      "file": "wow-voice-win-x64-setup-2.2.0.exe",
+      "file": "wow-voice-win-x64-setup-2.3.0.exe",
       "requirements": "Windows 10 / 11 · x64 一键安装版（免管理员 · 秒开）",
-      "bytes": 113164089,
-      "sha256": "7340de8d79b863d5090fda464f9f887b570093276f02aeb3ff28f392a56de5b8",
-      "downloadUrl": "https://nyx-594a.obs.cn-north-4.myhuaweicloud.com/releases/v2.2.0/wow-voice-win-x64-setup-2.2.0.exe"
+      "bytes": 116429581,
+      "sha256": "644546c87729ce6151b9134fd54c4680c70c7c2463de967ca5beddb620bde793",
+      "downloadUrl": "https://nyx-594a.obs.cn-north-4.myhuaweicloud.com/releases/v2.3.0/wow-voice-win-x64-setup-2.3.0.exe"
     },
     "darwin-arm64": {
       "name": "macOS Apple Silicon",
-      "file": "wow-voice-2.2.0-arm64.dmg",
+      "file": "wow-voice-2.3.0-arm64.dmg",
       "requirements": "macOS 12+ · Apple Silicon",
-      "bytes": 140760202,
-      "sha256": "57cc8b2401ff10fa3c0dce14844c233abdac2ba9474cf0f48468a03587ff781c",
-      "downloadUrl": "https://nyx-594a.obs.cn-north-4.myhuaweicloud.com/releases/v2.2.0/wow-voice-2.2.0-arm64.dmg"
+      "bytes": 141263164,
+      "sha256": "90b3a4f831256581915a01fa650957610f28dcb9a0e2c971be0d4ea1d19a33bf",
+      "downloadUrl": "https://nyx-594a.obs.cn-north-4.myhuaweicloud.com/releases/v2.3.0/wow-voice-2.3.0-arm64.dmg"
     },
     "android-apk": {
       "name": "Android APK",
-      "file": "wow-voice-android-2.2.0.apk",
+      "file": "wow-voice-android-2.3.0.apk",
       "requirements": "Android 10+ · 手机与平板通用（正式签名版）",
-      "bytes": 20466544,
-      "sha256": "354add5939d3585fd8b46fdf4a2d190222e4b228aabf9f7087346e6f0e883f51",
-      "downloadUrl": "https://github.com/Oldning418/wow-voice-releases/releases/download/v2.2.0/wow-voice-android-2.2.0.apk"
+      "bytes": 20852775,
+      "sha256": "1fb6630d5dd1e601980001bdbe2361a4bed8545f4cbad3cb5dbae96df7bdb8ef",
+      "downloadUrl": "https://github.com/Oldning418/wow-voice-releases/releases/download/v2.3.0/wow-voice-android-2.3.0.apk"
     }
   },
   "releases": [
+    {
+      "version": "2.3.0",
+      "date": "2027-01-02",
+      "changes": [
+        [
+          "新增",
+          "上线正式服 12.1.7（MN Season 2）全 13 职业 × 40 专精攻略与大秘境路线模块：涵盖属性阈值、附魔宝石、美化、消耗品、BiS 饰品、IO 前 50 英雄天赋分布及暴雪一键导入天赋码。"
+        ],
+        [
+          "新增",
+          "全 40 专精支持大秘境 / 团本双环境同步的 3D 双面翻转主循环卡片（正面单体 / 背面 AOE），6 大坦克背面集成 4 步拉怪聚怪 / 团本换坦接 Add 手法；按专精精确隔离英雄天赋协同机制，杜绝跨专精串分支。"
+        ],
+        [
+          "新增",
+          "8 大现役大秘境副本分档路线（10-12 / 13-15 / 16-25 严格匹配）与无损 !~MDT2~ 黄点中文重编码：一键导入游戏内 MDT 插件即直接显示简体中文注意事项（含中文黄点数量徽标）。"
+        ],
+        [
+          "新增",
+          "支持车队定制路线 CRUD、拖拽排序（optimistic revision 锁）、路线图上传以及频道内液态玻璃攻略卡片分享（老客户端自动降级文字提示）。"
+        ],
+        [
+          "优化",
+          "卡片与控件升级 Liquid Glass 液态玻璃质感、Motion 弹簧物理动效、NumberFlow 数字滚动、复制光束微交互与深浅双主题 AA 高对比度（通过 Codex 多轮跨模型独立审计，P0/P1 清零）。"
+        ]
+      ]
+    },
     {
       "version": "2.2.0",
       "date": "2026-12-30",
